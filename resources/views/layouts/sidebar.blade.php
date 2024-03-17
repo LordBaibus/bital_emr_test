@@ -1,0 +1,93 @@
+<div class="sidebar">
+    <div class="user-panel mt-3 pb-3 mb-1 d-flex">
+        <div class="image">
+            <img src="{{ asset('images/user-placeholder.png') }}" alt="User Profile"
+                class="img-circle elevation-2">
+        </div>
+        <div class="info">
+            <a href="#" class="d-block">{{ Auth::user()->username }}</a>
+        </div>
+    </div>
+
+    <nav>
+        <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview" role="menu" data-accordion="false">
+            <li class="nav-header font-weight-bold text-white-50">MAIN NAVIGATION</li>
+
+            <li class="nav-item">
+                <a href="{{ route('dashboard') }}" class="nav-link {{ Request::path() === '/' ? 'active' : ''}}">
+                    <i class="nav-icon fas fa-th"></i>
+                    <p>
+                        Dashboard
+                    </p>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="{{ route('patients.index') }}" class="nav-link {{ str_contains(Request::path(), 'patients') ? 'active' : ''}}">
+                    <i class="nav-icon fas fa-wheelchair"></i>
+                    <p>
+                        Patient Information
+                    </p>
+                </a>
+            </li>
+
+            <li class="nav-item">
+                <a href="#" class="nav-link ">
+                    <i class="nav-icon fas fa-chart-pie"></i>
+                    <p>
+                        References
+                        <i class="right fas fa-angle-left"></i>
+                    </p>
+                </a>
+                <ul class="nav nav-treeview nav-child-indent">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link ">
+                            <i class="nav-icon fas fa-file"></i>
+                            <p>Services Description</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link ">
+                            <i class="nav-icon fas fa-wrench"></i>
+                            <p>Services</p>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="nav-item">
+                <a href="#" class="nav-link {{ str_contains(Request::path(), 'users') ? 'active' : '' }}">
+                    <i class="nav-icon fas fa-user"></i>
+                    <p>
+                        Users
+                        <i class="right fas fa-angle-left"></i>
+                    </p>
+                </a>
+                <ul class="nav nav-treeview nav-child-indent">
+                    <li class="nav-item">
+                        <a href="{{ route('user_groups.index') }}" class="nav-link {{ str_contains(Request::path(), 'users/groups/') ? 'active' : ''}}">
+                            <i class="nav-icon fas fa-users"></i>
+                            <p>User Groups</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('user_accounts.index') }}" class="nav-link {{ str_contains(Request::path(), 'users/accounts/') ? 'active' : ''}}">
+                            <i class="nav-icon fas fa-user"></i>
+                            <p>User Accounts</p>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="nav-item">
+                <a href="{{ route('settings') }}" class="nav-link {{ Request::path() === 'settings' ? 'active' : ' ' }}">
+                    <i class="nav-icon fas fa-cog"></i>
+                    <p>
+                        Settings
+                    </p>
+                </a>
+            </li>
+
+        </ul>
+    </nav>
+</div>

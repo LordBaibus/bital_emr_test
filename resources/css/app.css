@@ -1,0 +1,11 @@
+
+@import '../adminlte/plugins/fontawesome-free/css/all.css';
+@import '../adminlte/plugins/bootstrap/css/bootstrap.css';
+@import '../adminlte/dist/css/adminlte.css';
+@import '../adminlte/plugins/datatables-bs4/css/dataTables.bootstrap4.css';
+@import '../adminlte/plugins/sweetalert2/sweetalert2.css';
+@import '../adminlte/plugins/jquery-ui/jquery-ui.css';
+
+
+@import './login.css';
+@import './main.css';

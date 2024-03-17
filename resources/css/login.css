@@ -1,0 +1,80 @@
+/* Login CSS */
+@import url('https://fonts.cdnfonts.com/css/web-serveroff');
+
+@media (max-width: 575.98px) {
+    .w-sm-100 {
+        width: 100% !important;
+        margin-left: 0!important;
+    }
+}
+
+.diffFont {
+    font-family: 'Web Serveroff', sans-serif;
+}
+
+.guest-html {
+    background-image: url('/public/images/LoginBackground.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+}
+
+#login-form .btn:hover {
+    background-color: #27ae60 ;
+}
+
+#login-form .form-control {
+    background-color: transparent;
+    border-right: none;
+    border-top-left-radius: 5px;
+    border-bottom-left-radius: 5px;
+    color: white;
+    font-weight: bold;
+}
+
+
+#login-form .input-group-append .input-group-text {
+    border-left: none;
+    background-color: transparent;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    color: white;
+}
+
+#login-form .form-control:focus {
+    background-color: #27ae60;
+    border: 1px solid white;
+    border-right: none;
+    transition: background-color .15s ease;
+    color: white;
+    box-shadow: none;
+}
+#login-form .form-control:focus ~ .input-group-append .input-group-text {
+    background-color: #27ae60;
+    border: 1px solid white;
+    color: white;
+    transition: background-color .15s ease;
+}
+
+#login-form .form-control:autofill ~ .input-group-append .input-group-text {
+    background-color: rgb(232, 240, 254) ;
+    color: black;
+}
+
+#login-form .form-control::placeholder {
+    color: lightgray;
+    font-weight: 400;
+}
+
+#login-form {
+    border: none;
+    box-shadow: 5px 5px 50px black;
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+#login-form:hover {
+    box-shadow: 5px 5px 50px white;
+    transition: box-shadow 0.15s ease-in-out;
+}
+
+/* End of login css */

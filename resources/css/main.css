@@ -1,0 +1,51 @@
+/* Start of main css */
+
+.bg-alphamed, .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+    background-color: #ad3029;
+}
+
+.card-alphamed.card-outline {
+    border-top: 3px solid #ad3029;
+}
+
+.dataTables_paginate .page-item.active .page-link {
+    background-color: #ad3029;
+    border-color: #ad3029;
+}
+
+.custom-error-page {
+    height: 70vh;
+}
+/* 
+.input-group-prepend {
+    width : 15%; 
+}
+  
+.input-group-prepend .input-group-text {
+    justify-content: center;
+    width: 100%;
+    overflow: hidden;
+} */
+
+.nav-link {
+    color: white;
+}
+
+.nav-link:hover:not([role="button"]):not(.selected-patient) {
+    color: black;
+    background-color: white;
+}
+
+.patient-name:hover {
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.selected-patient:hover{
+    cursor: pointer;
+}
+
+#remove-btn:hover {
+    cursor: pointer;
+    border: 1px solid white;
+}

@@ -1,0 +1,119 @@
+@extends('layouts.main')
+
+
+
+@section('content')
+<div class="content-header p-2">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-6">
+                <h3 class="m-0 p-0 font-weight-bold"><i class="fas fa-users px-2"></i>{{ __('Patient General Information') }}</h3>
+            </div>
+            <div class="col-sm-6">
+                <ol class="breadcrumb float-sm-right">
+                    <li class="breadcrumb-item">
+                        <a href="{{ route('dashboard') }}">
+                            {{ __('Dashboard') }}
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item {{ str_contains(Request::path(), 'patients/index') ? 'active' : ''}}">
+                        {{ __('Patients') }}
+                    </li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="card card-outline card-alphamed">
+                    <div class="card-header py-2">
+                        <a href="{{ route('patients.create') }}" class="btn btn-sm btn-dark">
+                            <i class="fas fa-plus-circle mx-1"></i>
+                            {{ __('Add New Patient') }}
+                        </a>
+                    </div>
+                    <div class="card-body">
+                        <table id="patientsList" class="table table-responsive-sm table-striped table-bordered nowrap">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>Fullname</th>
+                                    <th>Birthdate</th>
+                                    <th>Sex</th>
+                                    <th>Telephone</th>
+                                    <th>Mobile</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="table-sm">
+                                @foreach($patients as $patient)
+                                    <tr>
+                                        <td>
+                                            <a href="{{ route('patients.select', $patient) }}" class="patient-name text-dark">
+                                                {{ strtoupper($patient->first_name . ' ' . $patient->middle_name . ' ' . $patient->last_name) }}
+                                            </a>
+                                        </td>
+                                        <td>{{ $patient->birthdate->format('m/d/Y') }}</td>
+                                        <td>{{ $patient->gender }}</td>
+                                        <td>{{ $patient->telephone }}</td>
+                                        <td>{{ $patient->mobile }}</td>
+                                        <td class="text-center">
+                                            <a href="{{ route('patients.edit', $patient) }}" class="btn btn-success btn-sm" data-toggle="tooltip" data-placement="bottom" data-title="Edit Record">
+                                                <i class="fas fa-edit"></i>
+                                            </a>
+
+                                            <button onclick="deletePatient({{$patient->id}})" class="btn btn-danger btn-sm" data-toggle="tooltip" data-placement="bottom" data-title="Delete Record">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                            @include('patients.patient-information.delete')
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection {{-- / content section --}}
+
+
+@section('scripts')
+<script type="module">
+    $(function() {
+        $('#patientsList').DataTable({
+            autoWidth: false,
+            responsive: true,
+            order: [],
+            columnDefs: [{ orderable: false, targets: 5,}]
+        })
+    })
+</script>
+
+<script>
+    function deletePatient(patientId) {
+        Swal.fire({
+            title: 'Delete Patient?',
+            icon: 'warning',
+            text: 'Are you sure you want to delete this patient ?',
+            showConfirmButton: true,
+            confirmButtonColor: '#dc3545',
+            confirmButtonText: 'Delete',
+            showCancelButton: true,
+            cancelButtonText: 'Cancel',
+            focusCancel: true,
+            allowOutsideClick: false,
+        }).then((result) => {
+            if(result.isConfirmed) {
+                $(`#delete-patient-form-${patientId}`).submit()
+            }
+        })
+    }
+</script>
+@endsection
