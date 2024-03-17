@@ -20,10 +20,7 @@
         </div>
     </div>
 
-    {{-- @vite('resources/js/app.js') --}}
-
-    <script src="{{ resource_path('adminlte\plugins\popper\popper.js') }}"></script>
-    <script src="{{ resource_path('adminlte\plugins\jquery\jquery.js') }}"></script>
+    @vite('resources/js/app.js')
 
 </body>
 </html>

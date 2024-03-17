@@ -38,6 +38,9 @@
                 <div class="card card-outline card-alphamed">
                     <div class="card-header py-2">
                         <span class="font-weight-bold">Patients List</span>
+                        <a href="{{ route('patients.index') }}" class="btn btn-light rounded-circle py-1 float-right">
+                            <i class="fas fa-times"></i>
+                        </a>
                     </div>
                     <div class="card-body">
                         <table id="patientsList" class="table table-sm table-responsive-sm table-striped table-bordered nowrap">

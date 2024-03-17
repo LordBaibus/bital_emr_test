@@ -37,13 +37,17 @@
             <div class="col-lg-12">
                 <div class="card card-outline card-alphamed">
                     <div class="card-header py-2">
-                        <button class="btn btn-sm btn-dark" @if(auth()->user()->can('create', \App\Models\VisitingRecord::class)) data-toggle="modal" data-target="#new-user-account" @else onclick="noAccess()" @endif>
+                        <button class="btn btn-sm btn-dark" 
+                            @if(auth()->user()->can('create', \App\Models\VisitingRecord::class)) data-toggle="modal" data-target="#new-visit-record-modal" @else onclick="noAccess()" @endif>
                             <i class="fas fa-plus-circle mx-1"></i>
                             {{ __('Add New Record') }}
                         </button>
-                        <button class="btn btn-light rounded-circle py-1 float-right">
+                        @if(auth()->user()->can('create', \App\Models\VisitingRecord::class))
+                            @include('patients.visiting-records.create')
+                        @endif
+                        <a href="{{ session()->has('patient') ? route('patients.index') : route('visiting_records.index') }}" class="btn btn-light rounded-circle py-1 float-right">
                             <i class="fas fa-times"></i>
-                        </button>
+                        </a>
                     </div>
                     <div class="card-body ">
                         <div class="row mb-4">
@@ -130,8 +134,23 @@
             columnDefs: [{ orderable: false, targets: 3,}]
         })
     })
-</script>
 
+    $('#date').datepicker()
+    $('#next-visit').datepicker()
+
+</script>
+<script>
+    function noAccess() {
+        Swal.fire({
+            title: 'Error!',
+            icon: 'error',
+            text: 'You do not have permission to perform this action!',
+            showConfirmButton: true,
+            confirmButtonColor: '#ad3029',
+            timer: 5000
+        })
+    }
+</script>
 @endsection
 
 @else

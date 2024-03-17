@@ -15,12 +15,12 @@ return new class extends Migration
             $table->id();
             $table->foreignId('patient_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();
             $table->date('date');
-            $table->date('next_visit');
+            $table->date('next_visit')->nullable();
             $table->text('subjective');
-            $table->text('objective');
-            $table->text('assessment');
-            $table->text('plan');
-            $table->text('remarks');
+            $table->text('objective')->nullable();
+            $table->text('assessment')->nullable();
+            $table->text('plan')->nullable();
+            $table->text('remarks')->nullable();
             $table->timestamps();
         });
     }

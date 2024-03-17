@@ -94,7 +94,7 @@
                                                     <div class="input-group-prepend">
                                                         <span class="input-group-text"><i class="fas fa-calendar mx-1"></i></span>
                                                     </div>
-                                                    <input type="text" id="birthdate" name="birthdate" class="form-control @if($errors->has('store')) @error('birthdate') is-invalid @enderror @endif" placeholder="mm/dd/yyy" value="{{ $errors->has('store') ? old('birthdate') : '' }}">
+                                                    <input type="text" id="birthdate" name="birthdate" class="form-control @if($errors->has('store')) @error('birthdate') is-invalid @enderror @endif" placeholder="mm/dd/yyy" value="{{ $errors->has('store') ? old('birthdate') : '' }}" autocomplete="off">
                                                     
                                                 </div>
                                             </div>
