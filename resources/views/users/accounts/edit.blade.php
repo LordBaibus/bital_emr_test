@@ -1,5 +1,5 @@
 <div class="modal fade" id="edit-user-account-{{$user->id}}" data-backdrop="static" keyboard="false" tab-index="-1">
-    <div class="modal-dialog">
+    <div class="modal-dialog modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header bg-alphamed p-2 text-white align-items-center">
                 <h5 class="modal-title">Edit User Account</h5>

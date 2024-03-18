@@ -59,30 +59,30 @@
                 <form id="new-out-patient-form" method="POST" action="{{ route('medical_certificates.out_patient.save') }}">
                     @csrf
                     <div class="form-group row mb-1">
-                        <label for="date_of_consult" class="col-sm-12 col-form-label col-form-label-sm">Date of Consult:</label>
+                        <label for="date_of_consult" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Date of Consult:</label>
                         <div class="col-sm-6 input-group input-group-sm">
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-calendar"></i></span>
                             </div>
-                            <input type="text" id="date_of_consult" name="date_of_consult" class="form-control @if($errors->has('store')) @error('date_of_consult') is-invalid @enderror @endif" placeholder="mm/dd/yyyy" value="{{ $errors->has('store') ? old('date_of_consult') : '' }}">
+                            <input type="text" id="date_of_consult" name="date_of_consult" required class="form-control @if($errors->has('store')) @error('date_of_consult') is-invalid @enderror @endif" placeholder="mm/dd/yyyy" value="{{ $errors->has('store') ? old('date_of_consult') : '' }}" autocomplete="off">
                         </div>
                     </div>
                     <div class="form-group row mb-1">
-                        <label for="diagnosis" class="col-sm-12 col-form-label col-form-label-sm">Diagnosis:</label>
+                        <label for="diagnosis" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Diagnosis:</label>
                         <div class="col-sm-12 input-group input-group-sm">
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-file"></i></span>
                             </div>
-                            <textarea type="text" id="diagnosis" name="diagnosis" class="form-control @if($errors->has('store')) @error('diagnosis') is-invalid @enderror @endif" placeholder="Diagnosis" value="{{ $errors->has('store') ? old('diagnosis') : '' }}"></textarea>
+                            <textarea type="text" id="diagnosis" name="diagnosis" required class="form-control @if($errors->has('store')) @error('diagnosis') is-invalid @enderror @endif" placeholder="Diagnosis" value="{{ $errors->has('store') ? old('diagnosis') : '' }}"></textarea>
                         </div>
                     </div>
                     <div class="form-group row mb-1">
-                        <label for="operation" class="col-sm-12 col-form-label col-form-label-sm">Operation:</label>
+                        <label for="operation" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Operation:</label>
                         <div class="col-sm-12 input-group input-group-sm">
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-file"></i></span>
                             </div>
-                            <textarea type="text" id="operation" name="operation" class="form-control @if($errors->has('store')) @error('operation') is-invalid @enderror @endif" placeholder="Operation" value="{{ $errors->has('store') ? old('operation') : '' }}"></textarea>
+                            <textarea type="text" id="operation" name="operation" required class="form-control @if($errors->has('store')) @error('operation') is-invalid @enderror @endif" placeholder="Operation" value="{{ $errors->has('store') ? old('operation') : '' }}"></textarea>
                         </div>
                     </div>
                     <div class="form-group row mb-1">
@@ -95,14 +95,34 @@
                         </div>
                     </div>
                     <div class="form-group row mb-1">
-                        <label for="physician" class="col-sm-12 col-form-label col-form-label-sm">Physician:</label>
+                        <label for="physician" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Physician:</label>
                         <div class="col-sm-12 input-group input-group-sm">
                             <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="fas fa-file"></i></span>
+                                <span class="input-group-text"><i class="fas fa-user"></i></span>
                             </div>
-                            <input type="text" id="physician" name="physician" class="form-control @if($errors->has('store')) @error('physician') is-invalid @enderror @endif" placeholder="Physician" value="{{ $errors->has('store') ? old('physician') : '' }}">
+                            <input type="text" id="physician" name="physician" required class="form-control @if($errors->has('store')) @error('physician') is-invalid @enderror @endif" placeholder="Physician" value="{{ $errors->has('store') ? old('physician') : '' }}">
                         </div>
                     </div>
+                    <div class="form-group row mb-1">
+                        <label for="license_number" class="col-sm-6 col-form-label col-form-label-sm">License No.:</label>
+                        <label for="ptr" class="col-sm-6 col-form-label col-form-label-sm">PTR:</label>
+                    </div>
+                    <div class="form-group row mb-1">
+                        <div class="col-sm-6 input-group input-group-sm">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fas fa-credit-card"></i></span>
+                            </div>
+                            <input type="text" id="license_number" name="license_number" class="form-control @if($errors->has('store')) @error('license_number') is-invalid @enderror @endif" placeholder="License Number" value="{{ $errors->has('store') ? old('license_number') : '' }}">
+                        </div>
+                        <div class="col-sm-6 input-group input-group-sm">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fas fa-credit-card"></i></span>
+                            </div>
+                            <input type="text" id="ptr" name="ptr" class="form-control @if($errors->has('store')) @error('ptr') is-invalid @enderror @endif" placeholder="PTR" value="{{ $errors->has('store') ? old('ptr') : '' }}">
+                        </div>
+                    </div>
+
+                    <input type="hidden" name="patient" value="{{ $patient->id }}">
                 </form>
             </div>
             <div class="modal-footer py-2">

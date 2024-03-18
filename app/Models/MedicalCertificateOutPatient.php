@@ -11,20 +11,16 @@ class MedicalCertificateOutPatient extends Model
     use HasFactory;
 
     protected $fillable = [
+        'count',
         'certificate_number',
         'date_of_consult',
         'diagnosis',
         'operation',
         'remarks',
-        'physician'
+        'physician',
+        'license_number',
+        'ptr'
     ];
-
-    protected function casts(): array
-    {
-        return [
-            'physician => array'
-        ];
-    }
 
     public function patient(): BelongsTo
     {

@@ -98,36 +98,23 @@
 </div>
 
 
-    {{-- <script>
-        if (typeof module === 'object') {window.module = module; module = undefined;}
-    </script> --}}
+@vite('resources/js/app.js')
 
-    {{-- @vite('resources/adminlte/plugins/popper/popper.js') --}}
-    {{-- @vite('resources/adminlte/plugins/jquery/jquery.js')
-    @vite('resources/adminlte/plugins/jquery-ui/jquery-ui.js')
-    @vite('resources/adminlte/plugins/jquery-validation/jquery.validate.js')
-    @vite('resources/adminlte/plugins/bootstrap/js/bootstrap.bundle.js')
-    @vite('resources/adminlte/dist/js/adminlte.js')
-    @vite('resources/adminlte/plugins/datatables/jquery.dataTables.js')
-    @vite('resources/adminlte/plugins/datatables-bs4/js/dataTables.bootstrap4.js') --}}
-    @vite('resources/js/app.js')
-    
-    @yield('scripts')
-    <script type="module">
-        $(function() {
-            $('li[data-toggle="tooltip"], #remove-btn').tooltip({
-                container: '.navbar',
-                trigger: 'hover'
-            })
-
-            $('button[data-toggle="tooltip"], a[data-toggle="tooltip"]').tooltip({
-                container: '.table',
-                trigger: 'hover'
-            })
+@yield('scripts')
+<script type="module">
+    $(function() {
+        $('li[data-toggle="tooltip"], #remove-btn').tooltip({
+            container: '.navbar',
+            trigger: 'hover'
         })
-    </script>
 
-    {{-- <script>if (window.module) module = window.module;</script> --}}
+        $('button[data-toggle="tooltip"], a[data-toggle="tooltip"]').tooltip({
+            container: '.table',
+            trigger: 'hover'
+        })
+    })
+</script>
+
 </body>
 </html>
 

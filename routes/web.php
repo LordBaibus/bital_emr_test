@@ -93,6 +93,7 @@ Route::middleware('auth')->group(function(){
                     Route::get('index', 'index')->name('medical_certificates.out_patient.index');
                     Route::get('view/{patient}', 'show')->name('medical_certificates.out_patient.view');
                     Route::post('save', 'store')->can('create', MedicalCertificateOutPatient::class)->name('medical_certificates.out_patient.save');
+                    Route::delete('delete/{record}', 'destroy')->can('delete', 'record')->name('medical_certificates.out_patient.delete');
                 });
             });
 

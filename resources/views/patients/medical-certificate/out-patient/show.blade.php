@@ -38,13 +38,13 @@
                 <div class="card card-outline card-alphamed">
                     <div class="card-header py-2">
                         <button class="btn btn-sm btn-dark" 
-                            @if(auth()->user()->can('create', \App\Models\MedicalCertificateOutPatient::class)) data-toggle="modal" data-target="#new-out-patient-modal" @else onclick="noAccess()" @endif>
+                            @can('create', \App\Models\MedicalCertificateOutPatient::class) data-toggle="modal" data-target="#new-out-patient-modal" @else onclick="noAccess()" @endcan>
                             <i class="fas fa-plus-circle mx-1"></i>
                             {{ __('Add New Record') }}
                         </button>
-                        @if(auth()->user()->can('create', \App\Models\MedicalCertificateOutPatient::class))
+                        @can('create', \App\Models\MedicalCertificateOutPatient::class)
                             @include('patients.medical-certificate.out-patient.create')
-                        @endif
+                        @endcan
                         <a href="{{ session()->has('patient') ? route('patients.index') : route('medical_certificates.out_patient.index') }}" class="btn btn-light rounded-circle py-1 float-right">
                             <i class="fas fa-times"></i>
                         </a>
@@ -97,19 +97,23 @@
                             <tbody>
                                 @foreach($medicalCertificates as $record)
                                     <tr>
-                                        <td>{{ $record->certificate_number }}</td>
+                                        <td>
+                                            <i class="fas fa-print px-2"></i>
+                                            {{ $record->certificate_number }}
+                                        </td>
                                         <td>{{ $record->date_of_consult }}</td>
                                         <td>{{ $record->diagnosis }}</td>
                                         <td class="text-center">
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 
-                                            onclick="@if(auth()->user()->can('update', $record)) editRecordModal({{$record->id}}) @else noAccess() @endif">
+                                            onclick="@can('update', $record) editOutPatientModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-edit"></i>
                                             </button>
 
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Delete Record" type="button" class="btn btn-danger btn-sm" 
-                                            onclick="@if(auth()->user()->can('delete', $user)) deleteRecordModal({{$record->id}}) @else noAccess() @endif">
+                                            onclick="@can('delete', $record) deleteOutPatientModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-trash"></i>
                                             </button>
+                                            @can('delete', $record) @include('patients.medical-certificate.out-patient.delete') @endcan
                                         </td>
                                     </tr>
                                 @endforeach
@@ -149,7 +153,51 @@
     }
 
     function sendNewOutPatient() {
-        $('#new-out-patient-form').submit()
+        const newOutPatientForm = $('#new-out-patient-form')
+
+        newOutPatientForm.validate({
+            errorPlacement: $.noop
+        })
+
+        const Toast = Swal.mixin({
+            toast: true,
+            position: "top-end",
+            showConfirmButton: false,
+            timer: 3000,
+            timerProgressBar: true,
+            didOpen: (toast) => {
+                toast.onmouseenter = Swal.stopTimer;
+                toast.onmouseleave = Swal.resumeTimer;
+            }
+        })
+        
+        if(newOutPatientForm.valid()) {
+            newOutPatientForm.submit()
+        } else {
+            Toast.fire({
+                icon: "error",
+                title: "Please fill the necessary information!"
+            })
+        }
+    }
+
+    function deleteOutPatientModal(recordId) {
+        Swal.fire({
+            title: 'Delete Record?',
+            icon: 'warning',
+            text: 'Are you sure you want to delete this medical certificate record?',
+            allowOutsideClick: false,
+            showConfirmButton: true,
+            confirmButtonText: 'Delete',
+            confirmButtonColor: '#dc3545',
+            showCancelButton: true,
+            focusCancel: true,
+        }).then(result => {
+            if(result.isConfirmed) {
+                $(`#delete-out-patient-form-${recordId}`).submit()
+            }
+        })
+        
     }
 </script>
 @endsection

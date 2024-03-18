@@ -21,14 +21,27 @@ class MedicalCertificateOutPatientRequest extends FormRequest
      */
     public function rules(): array
     {
-        dd($this);
+        //dd($this);
         if($this->method() === 'POST') {
             return [
+                'date_of_consult' => 'required',
+                'diagnosis' => 'required|string',
+                'operation' => 'required|string',
+                'remarks' => 'sometimes|nullable|string',
+                'physician' => 'required|string',
+                'license_number' => 'sometimes|nullable|string',
+                'ptr' => 'sometimes|nullable|string'
 
             ];
         } else if ($this->method() === 'PUT') {
             return [
-
+                'date_of_consult' => 'required',
+                'diagnosis' => 'required|string',
+                'operation' => 'required|string',
+                'remarks' => 'sometimes|nullable|string',
+                'physician' => 'required|string',
+                'license_number' => 'sometimes|nullable|string',
+                'ptr' => 'sometimes|nullable|string'
             ];
         }
     }
