@@ -38,7 +38,7 @@
                         </a>
                     </div>
                     <div class="card-body">
-                        <table id="patientsList" class="table table-responsive-sm table-striped table-bordered nowrap">
+                        <table id="patientsList" class="table table-sm table-responsive-sm table-striped table-bordered nowrap">
                             <thead class="table-dark">
                                 <tr>
                                     <th>Fullname</th>

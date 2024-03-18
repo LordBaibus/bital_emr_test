@@ -7,7 +7,7 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-sm-6">
-                <h3 class="m-0 p-0 font-weight-bold"><i class="fas fa-users px-2"></i>{{ __('Patients List') }}</h3>
+                <h3 class="m-0 p-0 font-weight-bold"><i class="fas fa-file-alt px-2"></i>{{ __('Patient Visiting Records') }}</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
@@ -36,9 +36,9 @@
         <div class="row">
             <div class="col-lg-12">
                 <div class="card card-outline card-alphamed">
-                    <div class="card-header py-2">
+                    <div class="card-header py-2 d-flex align-items-center">
                         <span class="font-weight-bold">Patients List</span>
-                        <a href="{{ route('patients.index') }}" class="btn btn-light rounded-circle py-1 float-right">
+                        <a href="{{ route('patients.index') }}" class="btn btn-light rounded-circle py-1 ml-auto">
                             <i class="fas fa-times"></i>
                         </a>
                     </div>

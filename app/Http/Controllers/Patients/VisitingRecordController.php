@@ -3,10 +3,9 @@
 namespace App\Http\Controllers\Patients;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\VisitingRecordRequest;
+use App\Http\Requests\Patients\VisitingRecordRequest;
 use App\Models\Patient;
 use App\Models\VisitingRecord;
-use Illuminate\Http\Request;
 
 class VisitingRecordController extends Controller
 {

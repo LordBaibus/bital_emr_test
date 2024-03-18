@@ -3,9 +3,8 @@
 namespace App\Http\Controllers\Patients;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\PatientRequest;
+use App\Http\Requests\Patients\PatientRequest;
 use App\Models\Patient;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class PatientController extends Controller

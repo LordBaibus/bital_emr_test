@@ -56,13 +56,13 @@
                                         <td>{{ $role->description }}</td>
                                         <td class="text-center">
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 
-                                            onclick="@if(auth()->user()->can('update', $role)) openUpdateModal('{{$role->name}}', {{$role->id}}) @else noAccess() @endif">
+                                            onclick="@can('update', $role) openUpdateModal('{{$role->name}}', {{$role->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-edit"></i>
                                             </button>
                                             @include('users.groups.edit')
 
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Delete Record" type="button" class="btn btn-danger btn-sm" 
-                                            onclick="@if(auth()->user()->can('delete', $role)) openDeleteModal('{{$role->name}}', {{$role->id}}, '{{ $role->users()->exists() ? 'with-data' : 'no-data' }}') @else noAccess() @endif">
+                                            onclick="@can('delete', $role) openDeleteModal('{{$role->name}}', {{$role->id}}, '{{ $role->users()->exists() ? 'with-data' : 'no-data' }}') @else noAccess() @endcan">
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                             @include('users.groups.delete')

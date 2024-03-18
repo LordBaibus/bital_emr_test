@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Users;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\UserRequest;
+use App\Http\Requests\Users\UserRequest;
 use App\Models\Role;
 use App\Models\User;
 use App\Models\UserDetail;

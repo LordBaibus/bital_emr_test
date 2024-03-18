@@ -1,12 +1,28 @@
 <?php
 
+use App\Http\Controllers\Patients\AdmittingOrderController;
+use App\Http\Controllers\Patients\AppointmentController;
+use App\Http\Controllers\Patients\BillingController;
+use App\Http\Controllers\Patients\ClinicalAbstractController;
+use App\Http\Controllers\Patients\LaboratoryRecordController;
+use App\Http\Controllers\Patients\LaboratoryRequestController;
+use App\Http\Controllers\Patients\MedicalCertificateInPatientController;
+use App\Http\Controllers\Patients\MedicalCertificateOutPatientController;
+use App\Http\Controllers\Patients\MedicalClearanceController;
+use App\Http\Controllers\Patients\OperativeTechniqueController;
 use App\Http\Controllers\Patients\PatientController;
+use App\Http\Controllers\Patients\PrescriptionController;
+use App\Http\Controllers\Patients\ProcedureFormController;
+use App\Http\Controllers\Patients\ReferralFormController;
 use App\Http\Controllers\Patients\VisitingRecordController;
+use App\Http\Controllers\References\ServiceController;
+use App\Http\Controllers\References\ServiceDescriptionController;
 use App\Http\Controllers\Users\UserController;
 use App\Http\Controllers\Users\RoleController;
 use App\Models\Role;
 use App\Models\User;
 use App\Models\VisitingRecord;
+use App\Models\MedicalCertificateOutPatient;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
@@ -32,7 +48,6 @@ Route::middleware('auth')->group(function(){
             Route::put('update/{patient}', 'update')->name('patients.update');
             Route::delete('delete/{patient}', 'destroy')->name('patients.delete');
             
-            
             //route to set selected and remove selected patient in session 
             Route::get('/select-patient/{patient}', 'select')->name('patients.select');
             Route::get('/remove-patient', 'remove')->name('patients.remove');
@@ -48,9 +63,123 @@ Route::middleware('auth')->group(function(){
                 Route::delete('delete/{visitingrecord}', 'destroy')->can('delete', 'visitingrecord')->name('visiting_records.delete');
             });
         });
+
+        //Laboratory Records routes
+        Route::prefix('laboratory-records')->group(function() {
+            Route::controller(LaboratoryRecordController::class)->group(function() {
+                Route::get('index', 'index')->name('laboratory_records.index');
+            });
+        });
+
+        //Prescriptions routes
+        Route::prefix('prescriptions')->group(function() {
+            Route::controller(PrescriptionController::class)->group(function() {
+                Route::get('index', 'index')->name('prescriptions.index');
+            });
+        });
+
+        //Laboratory requests routes
+        Route::prefix('laboratory-requests')->group(function() {
+            Route::controller(LaboratoryRequestController::class)->group(function() {
+                Route::get('index', 'index')->name('laboratory_requests.index');
+            });
+        });
+
+        //Medical Certificate routes
+        Route::prefix('medical-certificate')->group(function() {
+            //out-patient routes
+            Route::prefix('out-patient')->group(function() {
+                Route::controller(MedicalCertificateOutPatientController::class)->group(function() {
+                    Route::get('index', 'index')->name('medical_certificates.out_patient.index');
+                    Route::get('view/{patient}', 'show')->name('medical_certificates.out_patient.view');
+                    Route::post('save', 'store')->can('create', MedicalCertificateOutPatient::class)->name('medical_certificates.out_patient.save');
+                });
+            });
+
+            //in-patient routes
+            Route::prefix('in-patient')->group(function() {
+                Route::controller(MedicalCertificateInPatientController::class)->group(function() {
+                    Route::get('index', 'index')->name('medical_certificates.in_patient.index');
+                });
+            });
+        });
+
+        //Referral forms routes
+        Route::prefix('referral-forms')->group(function() {
+            Route::controller(ReferralFormController::class)->group(function() {
+                Route::get('index', 'index')->name('referral_forms.index');
+            });
+        });
+
+        //Admitting orders routes
+        Route::prefix('admitting-orders')->group(function() {
+            Route::controller(AdmittingOrderController::class)->group(function() {
+                Route::get('index', 'index')->name('admitting_orders.index');
+            });
+        });
+
+        //Procedure forms routes
+        Route::prefix('procedure-forms')->group(function() {
+            Route::controller(ProcedureFormController::class)->group(function() {
+                Route::get('index', 'index')->name('procedure_forms.index');
+            });
+        });
+
+        //Operative technique routes
+        Route::prefix('operative-techniques')->group(function() {
+            Route::controller(OperativeTechniqueController::class)->group(function() {
+                Route::get('index', 'index')->name('operative_techniques.index');
+            });
+        });
+
+        //Medical clearance routes
+        Route::prefix('medical-clearance')->group(function() {
+            Route::controller(MedicalClearanceController::class)->group(function() {
+                Route::get('index', 'index')->name('medical_clearance.index');
+            });
+        });
+
+        //Clinical abstract routes
+        Route::prefix('clinical-abstract')->group(function() {
+            Route::controller(ClinicalAbstractController::class)->group(function() {
+                Route::get('index', 'index')->name('clinical_abstract.index');
+            });
+        });
+
+        //Billing routes
+        Route::prefix('billing')->group(function() {
+            Route::controller(BillingController::class)->group(function() {
+                Route::get('index', 'index')->name('billing.index');
+            });
+        });
+
+        //Appointments routes
+        Route::prefix('appointments')->group(function() {
+            Route::controller(AppointmentController::class)->group(function() {
+                Route::get('index', 'index')->name('appointments.index');
+            });
+        });
+
     });
 
-    //Users routes || Routes using users prefix
+    //References routes
+    Route::prefix('references')->group(function() {
+        //services description routes
+        Route::prefix('service-description')->group(function() {
+            Route::controller(ServiceDescriptionController::class)->group(function() {
+                Route::get('index', 'index')->name('service_description.index');
+            });
+        });
+
+        //services routes
+        Route::prefix('services')->group(function() {
+            Route::controller(ServiceController::class)->group(function() {
+                Route::get('index', 'index')->name('services.index');
+            });
+        });
+    });
+
+    //Users routes
     Route::prefix('users')->group(function(){
 
         //Grouped routes using RoleController || User Groups routes

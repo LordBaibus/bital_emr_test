@@ -48,4 +48,9 @@ class Patient extends Model
         return $this->hasMany(VIsitingRecord::class);
     }
 
+    public function medicalCertificateOutPatient(): HasMany
+    {
+        return $this->hasMany(MedicalCertificateOutPatient::class);
+    }
+
 }
