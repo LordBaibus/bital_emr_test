@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\VisitingRecordRequest;
 use App\Models\Patients\Patient;
 use App\Models\Patients\VisitingRecord;
+use Carbon\Carbon;
 
 class VisitingRecordController extends Controller
 {
@@ -31,7 +32,25 @@ class VisitingRecordController extends Controller
      */
     public function store(VisitingRecordRequest $request)
     {
-        //
+        $year = Carbon::now()->format('Y');
+
+        $validated = $request->validated();
+
+        $patient = Patient::findOrFail($request->patient);
+
+        $count = $patient->documentCount->visiting_record_count;
+
+        $validated['visit_number'] = 'VR'. $year. str_pad($count + 1, 6, '0', STR_PAD_LEFT);
+
+        $visitingRecord = VisitingRecord::make($validated);
+        $visitingRecord->patient()->associate($patient);
+        $visitingRecord->save();
+
+        $patient->documentCount()->update([
+            'visiting_record_count' => $count + 1
+        ]);
+
+        return back();
     }
 
     /**

@@ -71,9 +71,10 @@
                         <label for="diagnosis" class="col-sm-3 col-form-label col-form-label-sm"><span class="text-danger">*</span> Diagnosis:</label>
                         <div class="col-sm-6 input-group input-group-sm mb-2">
                             <select type="text" id="visit-record-diagnosis-container" class="form-control form-control-sm">
+                                <option></option>
                                 @if($patient->visitingRecords()->exists())
                                     @foreach ($patient->visitingRecords()->latest()->get() as $value)
-                                        <option value="{{ $value->assessment }}" >{{ $value->assessment }}</option>
+                                        <option>{{ $value->visit_number }}</option>
                                     @endforeach
                                 @endif
                             </select>
@@ -103,9 +104,10 @@
                         <label for="remarks" class="col-sm-3 col-form-label col-form-label-sm">Remarks:</label>
                         <div class="col-sm-6 input-group input-group-sm mb-2">
                             <select type="text" id="visit-record-remarks-container" class="form-control form-control-sm">
+                                <option></option>
                                 @if($patient->visitingRecords()->exists())
                                     @foreach ($patient->visitingRecords()->latest()->get() as $value)
-                                        <option value="{{ $value->remarks }}" >{{ $value->remarks }}</option>
+                                        <option>{{ $value->visit_number }}</option>
                                     @endforeach
                                 @endif
                             </select>

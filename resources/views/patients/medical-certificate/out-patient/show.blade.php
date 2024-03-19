@@ -139,11 +139,11 @@
     $('#date_of_consult').datepicker()
 
     $('#visit-record-diagnosis-container').select2({
-        placeholder: 'Select from visiting records'
+        placeholder: 'Select record to retrieve diagnosis'
     })
 
     $('#visit-record-remarks-container').select2({
-        placeholder: 'Select from visiting records'
+        placeholder: 'Select record to retrieve remarks'
     })
 </script>
 <script>

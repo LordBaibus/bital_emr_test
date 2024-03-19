@@ -11,7 +11,8 @@ class VisitingRecord extends Model
     use HasFactory;
 
     protected $fillable = [
-        'date',
+        'visit_number',
+        'visit_date',
         'next_visit',
         'subjective',
         'objective',
@@ -23,7 +24,7 @@ class VisitingRecord extends Model
     protected function casts(): array 
     {
         return [
-            'date' => 'date',
+            'visit_date' => 'date',
             'next_visit' => 'date'
         ];
     } 

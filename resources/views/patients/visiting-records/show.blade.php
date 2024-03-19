@@ -86,7 +86,8 @@
                         <table id="recordList" class="table table-sm table-responsive-md table-responsive-sm table-striped table-bordered nowrap">
                             <thead class="table-dark">
                                 <tr>
-                                    <th>Date</th>
+                                    <th>Visit Number</th>
+                                    <th>Visit Date</th>
                                     <th>Assessment</th>
                                     <th>Remarks</th>
                                     <th>Action</th>
@@ -95,9 +96,13 @@
                             <tbody>
                                 @foreach($visitingRecords as $record)
                                     <tr>
-                                        <td></td>
-                                        <td></td>
-                                        <td></td>
+                                        <td>
+                                            <i class="fas fa-print mx-2"></i>
+                                            {{ $record->visit_number }}
+                                        </td>
+                                        <td>{{ $record->visit_date->format('m/d/Y') }}</td>
+                                        <td>{{ $record->assessment }}</td>
+                                        <td>{{ $record->remarks }}</td>
                                         <td class="text-center">
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 
                                             onclick="@can('update', $record) editRecordModal({{$record->id}}) @else noAccess() @endcan">
@@ -105,7 +110,7 @@
                                             </button>
 
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Delete Record" type="button" class="btn btn-danger btn-sm" 
-                                            onclick="@can('delete', $user) deleteRecordModal({{$record->id}}) @else noAccess() @endcan">
+                                            onclick="@can('delete', $record) deleteRecordModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                         </td>
@@ -133,7 +138,7 @@
         })
     })
 
-    $('#date').datepicker()
+    $('#visit_date').datepicker()
     $('#next-visit').datepicker()
 
 </script>
@@ -148,5 +153,22 @@
     //         timer: 5000
     //     })
     // }
+
+    function sendNewVisitingRecord(recordId) {
+        const newVisitRecordForm = $('#new-visiting-record-form')
+
+        newVisitRecordForm.validate({
+            errorPlacement: $.noop
+        })
+        
+        if(newVisitRecordForm.valid()) {
+            newVisitRecordForm.submit()
+        } else {
+            Toast.fire({
+                icon: "error",
+                title: "Please fill the necessary information!"
+            })
+        }
+    }
 </script>
 @endsection

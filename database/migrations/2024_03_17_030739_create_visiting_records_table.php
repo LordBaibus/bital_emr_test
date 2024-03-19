@@ -14,7 +14,8 @@ return new class extends Migration
         Schema::create('visiting_records', function (Blueprint $table) {
             $table->id();
             $table->foreignId('patient_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();
-            $table->date('date');
+            $table->string('visit_number');
+            $table->date('visit_date');
             $table->date('next_visit')->nullable();
             $table->text('subjective');
             $table->text('objective')->nullable();

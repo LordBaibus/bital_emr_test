@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Patients;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 
 class VisitingRecordRequest extends FormRequest
@@ -21,8 +22,42 @@ class VisitingRecordRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
-        ];
+        if ($this->method() === 'POST') {
+            return [
+                'visit_date' => 'required|string',
+                'next_visit' => 'sometimes|nullable|string',
+                'subjective' => 'required|string',
+                'objective' => 'sometimes|nullable|string',
+                'assessment' => 'sometimes|nullable|string',
+                'plan' => 'sometimes|nullable|string',
+                'remarks' => 'sometimes|nullable|string'
+            ];
+        } else if ($this->method() === 'PUT') {
+            return [
+                'visit_date' => 'required|string',
+                'next_visit' => 'sometimes|nullable|string',
+                'subjective' => 'required|string',
+                'objective' => 'sometimes|nullable|string',
+                'assessment' => 'sometimes|nullable|string',
+                'plan' => 'sometimes|nullable|string',
+                'remarks' => 'sometimes|nullable|string'
+            ];
+        }
+    }
+
+
+    protected function failedValidation(Validator $validator)
+    {
+        if($this->method() === 'POST') {
+            $validator->errors()->add(
+                'store',
+                'This request is using store method'
+            );
+        } else if($this->method() === 'PUT') {
+            $validator->errors()->add(
+                'update',
+                $this->visitingRecord->id
+            );
+        }
     }
 }
