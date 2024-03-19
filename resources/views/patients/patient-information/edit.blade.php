@@ -388,21 +388,21 @@
 
 @if($errors->has('update'))
 <script type="module">
-    const Toast = Swal.mixin({
-            toast: true,
-            position: "top-end",
-            showConfirmButton: false,
-            timer: 3000,
-            timerProgressBar: true,
-            didOpen: (toast) => {
-                toast.onmouseenter = Swal.stopTimer;
-                toast.onmouseleave = Swal.resumeTimer;
-            }
-        });
-        Toast.fire({
-            icon: "error",
-            title: "Please fill all invalid inputs!"
-        })
+    // const Toast = Swal.mixin({
+    //     toast: true,
+    //     position: "top-end",
+    //     showConfirmButton: false,
+    //     timer: 3000,
+    //     timerProgressBar: true,
+    //     didOpen: (toast) => {
+    //         toast.onmouseenter = Swal.stopTimer;
+    //         toast.onmouseleave = Swal.resumeTimer;
+    //     }
+    // });
+    Toast.fire({
+        icon: "error",
+        title: "Please fill all invalid inputs!"
+    })
 </script>
 <script>
     let oldInput = `{{ old('type_of_transaction')}}`

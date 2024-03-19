@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Patients;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class ReferralForm extends Model
+class Appointment extends Model
 {
     use HasFactory;
 }

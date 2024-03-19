@@ -4,7 +4,7 @@ namespace App\Http\Controllers\References;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\References\ServiceDescriptionRequest;
-use App\Models\ServiceDescription;
+use App\Models\References\ServiceDescription;
 
 class ServiceDescriptionController extends Controller
 {

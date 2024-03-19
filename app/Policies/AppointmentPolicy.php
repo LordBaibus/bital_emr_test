@@ -2,8 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\Appointment;
-use App\Models\User;
+use App\Models\Patients\Appointment;
+use App\Models\Users\User;
 use Illuminate\Auth\Access\Response;
 
 class AppointmentPolicy

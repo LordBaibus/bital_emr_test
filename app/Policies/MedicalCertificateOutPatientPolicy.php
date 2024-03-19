@@ -2,8 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\MedicalCertificateOutPatient;
-use App\Models\User;
+use App\Models\Patients\MedicalCertificateOutPatient;
+use App\Models\Users\User;
 use Illuminate\Auth\Access\Response;
 
 class MedicalCertificateOutPatientPolicy
@@ -13,7 +13,7 @@ class MedicalCertificateOutPatientPolicy
      */
     public function viewAny(User $user): bool
     {
-        return in_array('view-medical-certificate', $user->role->permission);
+        //
     }
 
     /**
@@ -21,7 +21,7 @@ class MedicalCertificateOutPatientPolicy
      */
     public function view(User $user, MedicalCertificateOutPatient $medicalCertificateOutPatient): bool
     {
-        //
+        return in_array('view-medical-certificate', $user->role->permission);
     }
 
     /**

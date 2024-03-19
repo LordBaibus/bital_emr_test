@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\References;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class OperativeTechnique extends Model
+class Service extends Model
 {
     use HasFactory;
 }

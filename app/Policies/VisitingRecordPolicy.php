@@ -2,8 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\User;
-use App\Models\VisitingRecord;
+use App\Models\Users\User;
+use App\Models\Patients\VisitingRecord;
 use Illuminate\Auth\Access\Response;
 
 class VisitingRecordPolicy

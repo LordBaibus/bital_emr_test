@@ -4,8 +4,9 @@ namespace App\Http\Controllers\Patients;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\ClinicalAbstractRequest;
-use App\Models\ClinicalAbstract;
-use App\Models\Patient;
+use App\Models\Patients\ClinicalAbstract;
+use App\Models\Patients\Patient;
+use Carbon\Carbon;
 
 class ClinicalAbstractController extends Controller
 {
@@ -31,15 +32,34 @@ class ClinicalAbstractController extends Controller
      */
     public function store(ClinicalAbstractRequest $request)
     {
-        //
+        $year = Carbon::now()->format('Y');
+
+        $validated = $request->validated();
+
+        $patient = Patient::findOrFail($request->patient);
+
+        $count = $patient->documentCount->clinical_abstract_count;
+
+        $validated['abstract_number'] = 'ABSTRACT' . $year . str_pad($count + 1, 6, '0', STR_PAD_LEFT);
+
+        $clinicalAbstract = ClinicalAbstract::make($validated);
+        $clinicalAbstract->patient()->associate($patient);
+        $clinicalAbstract->save();
+
+        $patient->documentCount()->update([
+            'clinical_abstract_count' => $count + 1
+        ]);
+
+        return back();
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(ClinicalAbstract $clinicalAbstract)
+    public function show(Patient $patient)
     {
-        //
+        $clinicalAbstracts = $patient->clinicalAbstracts()->latest()->get();
+        return view('patients.clinical-abstract.show', compact('clinicalAbstracts', 'patient'));
     }
 
     /**
@@ -55,7 +75,11 @@ class ClinicalAbstractController extends Controller
      */
     public function update(ClinicalAbstractRequest $request, ClinicalAbstract $clinicalAbstract)
     {
-        //
+        $validated = $request->validated();
+
+        $clinicalAbstract->update($validated);
+
+        return back();
     }
 
     /**
@@ -63,6 +87,8 @@ class ClinicalAbstractController extends Controller
      */
     public function destroy(ClinicalAbstract $clinicalAbstract)
     {
-        //
+        $clinicalAbstract->delete();
+
+        return back();
     }
 }

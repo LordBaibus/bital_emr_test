@@ -2,7 +2,7 @@
 
 namespace App\Policies;
 
-use App\Models\User;
+use App\Models\Users\User;
 use Illuminate\Auth\Access\Response;
 
 class UserPolicy
@@ -12,7 +12,7 @@ class UserPolicy
      */
     public function viewAny(User $user): bool
     {
-        return in_array('view-user-accounts', $user->role->permission);
+        //
     }
 
     /**
@@ -20,7 +20,7 @@ class UserPolicy
      */
     public function view(User $user, User $model): bool
     {
-        //
+        return in_array('view-user-accounts', $user->role->permission);
     }
 
     /**

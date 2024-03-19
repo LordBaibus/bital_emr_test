@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -31,13 +30,13 @@ class DatabaseSeeder extends Seeder
 
         foreach($roles as $role) {
             if($role === 'Super Admin') {
-                $superAdminRole = \App\Models\Role::create($superAdminDetails);
+                $superAdminRole = \App\Models\Users\Role::create($superAdminDetails);
             } else {
-                $adminRole = \App\Models\Role::create($adminDetails);
+                $adminRole = \App\Models\Users\Role::create($adminDetails);
             }
         }
 
-        $superAdmin = \App\Models\User::make([
+        $superAdmin = \App\Models\Users\User::make([
             'username' => 'superadmin',
             'email' => 'superadmin@email.com',
             'password' => Hash::make('password')
@@ -45,7 +44,7 @@ class DatabaseSeeder extends Seeder
         $superAdmin->role()->associate($superAdminRole);
         $superAdmin->save();
 
-        $admin = \App\Models\User::make([
+        $admin = \App\Models\Users\User::make([
             'username' => 'admin',
             'email' => 'admin@email.com',
             'password' => Hash::make('password')

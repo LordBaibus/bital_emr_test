@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Patients;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,7 +11,6 @@ class MedicalCertificateOutPatient extends Model
     use HasFactory;
 
     protected $fillable = [
-        'count',
         'certificate_number',
         'date_of_consult',
         'diagnosis',
@@ -21,6 +20,13 @@ class MedicalCertificateOutPatient extends Model
         'license_number',
         'ptr'
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'date_of_consult' => 'date'
+        ];
+    }
 
     public function patient(): BelongsTo
     {

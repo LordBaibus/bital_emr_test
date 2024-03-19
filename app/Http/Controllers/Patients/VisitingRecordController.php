@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Patients;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\VisitingRecordRequest;
-use App\Models\Patient;
-use App\Models\VisitingRecord;
+use App\Models\Patients\Patient;
+use App\Models\Patients\VisitingRecord;
 
 class VisitingRecordController extends Controller
 {

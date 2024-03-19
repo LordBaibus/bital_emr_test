@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Patients;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\MedicalCertificateInPatientRequest;
-use App\Models\MedicalCertificateInPatient;
-use App\Models\Patient;
+use App\Models\Patients\MedicalCertificateInPatient;
+use App\Models\Patients\Patient;
 
 class MedicalCertificateInPatientController extends Controller
 {

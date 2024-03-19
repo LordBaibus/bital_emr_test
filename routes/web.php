@@ -19,10 +19,11 @@ use App\Http\Controllers\References\ServiceController;
 use App\Http\Controllers\References\ServiceDescriptionController;
 use App\Http\Controllers\Users\UserController;
 use App\Http\Controllers\Users\RoleController;
-use App\Models\Role;
-use App\Models\User;
-use App\Models\VisitingRecord;
-use App\Models\MedicalCertificateOutPatient;
+use App\Models\Patients\ClinicalAbstract;
+use App\Models\Users\Role;
+use App\Models\Users\User;
+use App\Models\Patients\VisitingRecord;
+use App\Models\Patients\MedicalCertificateOutPatient;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
@@ -90,17 +91,18 @@ Route::middleware('auth')->group(function(){
             //out-patient routes
             Route::prefix('out-patient')->group(function() {
                 Route::controller(MedicalCertificateOutPatientController::class)->group(function() {
-                    Route::get('index', 'index')->name('medical_certificates.out_patient.index');
-                    Route::get('view/{patient}', 'show')->name('medical_certificates.out_patient.view');
-                    Route::post('save', 'store')->can('create', MedicalCertificateOutPatient::class)->name('medical_certificates.out_patient.save');
-                    Route::delete('delete/{record}', 'destroy')->can('delete', 'record')->name('medical_certificates.out_patient.delete');
+                    Route::get('index', 'index')->name('out_patient.index');
+                    Route::get('view/{patient}', 'show')->name('out_patient.view');
+                    Route::post('save', 'store')->can('create', MedicalCertificateOutPatient::class)->name('out_patient.save');
+                    Route::put('update/{medicalCertificateOutPatient}', 'update')->can('update', 'medicalCertificateOutPatient')->name('out_patient.update');
+                    Route::delete('delete/{medicalCertificateOutPatient}', 'destroy')->can('delete', 'medicalCertificateOutPatient')->name('out_patient.delete');
                 });
             });
 
             //in-patient routes
             Route::prefix('in-patient')->group(function() {
                 Route::controller(MedicalCertificateInPatientController::class)->group(function() {
-                    Route::get('index', 'index')->name('medical_certificates.in_patient.index');
+                    Route::get('index', 'index')->name('in_patient.index');
                 });
             });
         });
@@ -144,6 +146,10 @@ Route::middleware('auth')->group(function(){
         Route::prefix('clinical-abstract')->group(function() {
             Route::controller(ClinicalAbstractController::class)->group(function() {
                 Route::get('index', 'index')->name('clinical_abstract.index');
+                Route::get('view/{patient}', 'show')->name('clinical_abstract.view');
+                Route::post('save', 'store')->can('create', ClinicalAbstract::class)->name('clinical_abstract.save');
+                Route::put('update/{clinicalAbstract}', 'update')->can('update', 'clinicalAbstract')->name('clinical_abstract.edit');
+                Route::delete('delete/{clinicalAbstract}', 'destroy')->can('delete', 'clinicalAbstract')->name('clinical_abstract.delete');
             });
         });
 

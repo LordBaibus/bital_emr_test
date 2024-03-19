@@ -2,8 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\Prescription;
-use App\Models\User;
+use App\Models\Patients\Prescription;
+use App\Models\Users\User;
 use Illuminate\Auth\Access\Response;
 
 class PrescriptionPolicy

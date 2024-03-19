@@ -2,8 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\MedicalClearance;
-use App\Models\User;
+use App\Models\Patients\MedicalClearance;
+use App\Models\Users\User;
 use Illuminate\Auth\Access\Response;
 
 class MedicalClearancePolicy

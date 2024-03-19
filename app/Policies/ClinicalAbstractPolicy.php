@@ -2,8 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\ClinicalAbstract;
-use App\Models\User;
+use App\Models\Patients\ClinicalAbstract;
+use App\Models\Users\User;
 use Illuminate\Auth\Access\Response;
 
 class ClinicalAbstractPolicy
@@ -21,7 +21,7 @@ class ClinicalAbstractPolicy
      */
     public function view(User $user, ClinicalAbstract $clinicalAbstract): bool
     {
-        //
+        return in_array('view-clinical-abstract', $user->role->permission);
     }
 
     /**
@@ -29,7 +29,7 @@ class ClinicalAbstractPolicy
      */
     public function create(User $user): bool
     {
-        //
+        return in_array('create-clinical-abstract', $user->role->permission);
     }
 
     /**
@@ -37,7 +37,7 @@ class ClinicalAbstractPolicy
      */
     public function update(User $user, ClinicalAbstract $clinicalAbstract): bool
     {
-        //
+        return in_array('edit-clinical-abstract', $user->role->permission);
     }
 
     /**
@@ -45,7 +45,7 @@ class ClinicalAbstractPolicy
      */
     public function delete(User $user, ClinicalAbstract $clinicalAbstract): bool
     {
-        //
+        return in_array('delete-clinical-abstract', $user->role->permission);
     }
 
     /**

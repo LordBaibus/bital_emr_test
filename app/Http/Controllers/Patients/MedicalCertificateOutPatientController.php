@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Patients;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\MedicalCertificateOutPatientRequest;
-use App\Models\MedicalCertificateOutPatient;
-use App\Models\Patient;
+use App\Models\Patients\MedicalCertificateOutPatient;
+use App\Models\Patients\Patient;
 use Carbon\Carbon;
 
 class MedicalCertificateOutPatientController extends Controller
@@ -35,23 +35,21 @@ class MedicalCertificateOutPatientController extends Controller
         $year = Carbon::now()->format('Y');
 
         $validated = $request->validated();
+
         $patient = Patient::findOrFail($request->patient);
 
-        if ($patient->medicalCertificateOutPatient()->exists()) {
-            $count = $patient->medicalCertificateOutPatient()->latest()->take(1)->pluck('id')->first();
-        } else {
-            $count = 0;
-        }
+        $count = $patient->documentCount->medical_certificate_out_patient_count;
 
-        $validated['certificate_number'] = 'MC'.$year.str_pad($count + 1, 6, '0', STR_PAD_LEFT);
-        $validated['count'] = $count + 1;
+        $validated['certificate_number'] = 'MC' . $year . str_pad($count + 1, 6, '0', STR_PAD_LEFT);
 
         $medicalCertificateOutPatient = MedicalCertificateOutPatient::make($validated);
         $medicalCertificateOutPatient->patient()->associate($patient);
-
-        //dd($validated, $medicalCertificateOutPatient);
         $medicalCertificateOutPatient->save();
 
+        $patient->documentCount()->update([
+            'medical_certificate_out_patient_count' => $count + 1
+        ]);
+        
         return back();
     }
 
@@ -60,7 +58,7 @@ class MedicalCertificateOutPatientController extends Controller
      */
     public function show(Patient $patient)
     {
-        $medicalCertificates = $patient->medicalCertificateOutPatient()->latest()->get();
+        $medicalCertificates = $patient->medicalCertificateOutPatients()->latest()->get();
         return view('patients.medical-certificate.out-patient.show', compact('medicalCertificates', 'patient'));
     }
 
@@ -75,19 +73,23 @@ class MedicalCertificateOutPatientController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(MedicalCertificateOutPatientRequest $request, MedicalCertificateOutPatient $medicalCertificateOutPatient)
+    public function update(MedicalCertificateOutPatientRequest $request, MedicalCertificateOutPatient $record)
     {
-        //
+        $validated = $request->validated();
+
+        $record->update($validated);
+
+        return back();
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(MedicalCertificateOutPatient $record)
+    public function destroy(MedicalCertificateOutPatient $medicalCertificateOutPatient)
     {
 
         //$medicalCertificateOutPatient = MedicalCertificateOutPatient::findOrFail($id);
-        $record->delete();
+        $medicalCertificateOutPatient->delete();
 
         return back();
     }

@@ -2,8 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\AdmittingOrder;
-use App\Models\User;
+use App\Models\Patients\AdmittingOrder;
+use App\Models\Users\User;
 use Illuminate\Auth\Access\Response;
 
 class AdmittingOrderPolicy

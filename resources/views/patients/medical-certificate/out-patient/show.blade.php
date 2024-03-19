@@ -1,7 +1,5 @@
 @extends('layouts.main')
 
-@can('viewAny', \App\Models\MedicalCertificateOutPatient::class)
-
 @section('content')
 <div class="content-header p-2">
     <div class="container-fluid">
@@ -30,7 +28,6 @@
     </div>
 </div>
 
-
 <div class="content">
     <div class="container-fluid">
         <div class="row">
@@ -38,14 +35,14 @@
                 <div class="card card-outline card-alphamed">
                     <div class="card-header py-2">
                         <button class="btn btn-sm btn-dark" 
-                            @can('create', \App\Models\MedicalCertificateOutPatient::class) data-toggle="modal" data-target="#new-out-patient-modal" @else onclick="noAccess()" @endcan>
+                            @can('create', \App\Models\Patients\MedicalCertificateOutPatient::class) data-toggle="modal" data-target="#new-out-patient-modal" @else onclick="noAccess()" @endcan>
                             <i class="fas fa-plus-circle mx-1"></i>
                             {{ __('Add New Record') }}
                         </button>
-                        @can('create', \App\Models\MedicalCertificateOutPatient::class)
+                        @can('create', \App\Models\Patients\MedicalCertificateOutPatient::class)
                             @include('patients.medical-certificate.out-patient.create')
                         @endcan
-                        <a href="{{ session()->has('patient') ? route('patients.index') : route('medical_certificates.out_patient.index') }}" class="btn btn-light rounded-circle py-1 float-right">
+                        <a href="{{ session()->has('patient') ? route('patients.index') : route('out_patient.index') }}" class="btn btn-light rounded-circle py-1 float-right">
                             <i class="fas fa-times"></i>
                         </a>
                     </div>
@@ -77,11 +74,6 @@
                                             {{ $patient->birthdate->age . ' years old'}}
                                         @endif
                                     @endif
-                                    {{-- {{ $patient->birthdate->age < 1 
-                                            ? ($patient->birthdate->diffInMonths() < 1 
-                                                        ? ($patient->birthdate->diffInDays() < 2 ? $patient->birthdate->diffInDays() . ' day old' : $patient->birthdate->diffInDays() . ' days old') 
-                                                        : ($patient->birthdate->diffInMonths() < 2 ? $patient->birthdate->diffInMonths() . ' month old' : $patient->birthdate->diffInMonths() . ' months old')) 
-                                            : ($patient->birthdate->age < 2 ? $patient->birthdate->age . ' year old' : $patient->birthdate->age . ' years old') }} --}}
                                 </span>
                             </div>
                         </div>
@@ -104,10 +96,16 @@
                                         <td>{{ $record->date_of_consult }}</td>
                                         <td>{{ $record->diagnosis }}</td>
                                         <td class="text-center">
+                                            <button data-toggle="tooltip" data-placement="bottom" data-title="View Record" type="button" class="btn btn-primary btn-sm" 
+                                            onclick="@can('view', $record) viewOutPatientModal({{$record->id}}) @else noAccess() @endcan">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 
                                             onclick="@can('update', $record) editOutPatientModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-edit"></i>
                                             </button>
+                                            @can('update', $record) @include('patients.medical-certificate.out-patient.edit') @endcan
 
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Delete Record" type="button" class="btn btn-danger btn-sm" 
                                             onclick="@can('delete', $record) deleteOutPatientModal({{$record->id}}) @else noAccess() @endcan">
@@ -139,18 +137,26 @@
         })
     })
     $('#date_of_consult').datepicker()
+
+    $('#visit-record-diagnosis-container').select2({
+        placeholder: 'Select from visiting records'
+    })
+
+    $('#visit-record-remarks-container').select2({
+        placeholder: 'Select from visiting records'
+    })
 </script>
 <script>
-    function noAccess() {
-        Swal.fire({
-            title: 'Error!',
-            icon: 'error',
-            text: 'You do not have permission to perform this action!',
-            showConfirmButton: true,
-            confirmButtonColor: '#ad3029',
-            timer: 5000
-        })
-    }
+    // function noAccess() {
+    //     Swal.fire({
+    //         title: 'Error!',
+    //         icon: 'error',
+    //         text: 'You do not have permission to perform this action!',
+    //         showConfirmButton: true,
+    //         confirmButtonColor: '#ad3029',
+    //         timer: 5000
+    //     })
+    // }
 
     function sendNewOutPatient() {
         const newOutPatientForm = $('#new-out-patient-form')
@@ -159,17 +165,17 @@
             errorPlacement: $.noop
         })
 
-        const Toast = Swal.mixin({
-            toast: true,
-            position: "top-end",
-            showConfirmButton: false,
-            timer: 3000,
-            timerProgressBar: true,
-            didOpen: (toast) => {
-                toast.onmouseenter = Swal.stopTimer;
-                toast.onmouseleave = Swal.resumeTimer;
-            }
-        })
+        // const Toast = Swal.mixin({
+        //     toast: true,
+        //     position: "top-end",
+        //     showConfirmButton: false,
+        //     timer: 3000,
+        //     timerProgressBar: true,
+        //     didOpen: (toast) => {
+        //         toast.onmouseenter = Swal.stopTimer;
+        //         toast.onmouseleave = Swal.resumeTimer;
+        //     }
+        // })
         
         if(newOutPatientForm.valid()) {
             newOutPatientForm.submit()
@@ -179,6 +185,43 @@
                 title: "Please fill the necessary information!"
             })
         }
+    }
+
+    function sendUpdateOutPatient(recordId) {
+        const updateOutPatientForm = $(`#edit-out-patient-form-${recordId}`)
+
+        updateOutPatientForm.validate({
+            errorPlacement: $.noop
+        })
+
+        // const Toast = Swal.mixin({
+        //     toast: true,
+        //     position: "top-end",
+        //     showConfirmButton: false,
+        //     timer: 3000,
+        //     timerProgressBar: true,
+        //     didOpen: (toast) => {
+        //         toast.onmouseenter = Swal.stopTimer;
+        //         toast.onmouseleave = Swal.resumeTimer;
+        //     }
+        // })
+        
+        if(updateOutPatientForm.valid()) {
+            updateOutPatientForm.submit()
+        } else {
+            Toast.fire({
+                icon: "error",
+                title: "Please fill the necessary information!"
+            })
+        }
+    }
+
+    function viewOutPatientModal(recordId) {
+
+    }
+
+    function editOutPatientModal(recordId) {
+        $(`#edit-out-patient-modal-${recordId}`).modal('show')
     }
 
     function deleteOutPatientModal(recordId) {
@@ -201,11 +244,3 @@
     }
 </script>
 @endsection
-
-@else
-
-@section('content')
-    @include('exceptions.403')
-@endsection()
-
-@endcan

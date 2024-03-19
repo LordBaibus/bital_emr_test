@@ -2,8 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\Billing;
-use App\Models\User;
+use App\Models\Patients\Billing;
+use App\Models\Users\User;
 use Illuminate\Auth\Access\Response;
 
 class BillingPolicy

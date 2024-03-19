@@ -2,8 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\MedicalCertificateInPatient;
-use App\Models\User;
+use App\Models\Patients\MedicalCertificateInPatient;
+use App\Models\Users\User;
 use Illuminate\Auth\Access\Response;
 
 class MedicalCertificateInPatientPolicy

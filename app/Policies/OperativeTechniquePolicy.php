@@ -2,8 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\OperativeTechnique;
-use App\Models\User;
+use App\Models\Patients\OperativeTechnique;
+use App\Models\Users\User;
 use Illuminate\Auth\Access\Response;
 
 class OperativeTechniquePolicy

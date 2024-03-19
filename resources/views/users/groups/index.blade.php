@@ -1,7 +1,5 @@
 @extends('layouts.main')
 
-@can('viewAny', \App\Models\Role::class)
-
 @section('content')
 <div class="content-header p-2">
     <div class="container-fluid">
@@ -100,17 +98,17 @@
             result += permissionMessage
         }
         
-        const Toast = Swal.mixin({
-            toast: true,
-            position: "top-end",
-            showConfirmButton: false,
-            timer: 3000,
-            timerProgressBar: true,
-            didOpen: (toast) => {
-                toast.onmouseenter = Swal.stopTimer;
-                toast.onmouseleave = Swal.resumeTimer;
-            }
-        });
+        // const Toast = Swal.mixin({
+        //     toast: true,
+        //     position: "top-end",
+        //     showConfirmButton: false,
+        //     timer: 3000,
+        //     timerProgressBar: true,
+        //     didOpen: (toast) => {
+        //         toast.onmouseenter = Swal.stopTimer;
+        //         toast.onmouseleave = Swal.resumeTimer;
+        //     }
+        // });
         Toast.fire({
             icon: "error",
             title: result.replaceAll('.', '.\n')
@@ -137,17 +135,17 @@
             result += permissionMessage
         }
         
-        const Toast = Swal.mixin({
-            toast: true,
-            position: "top-end",
-            showConfirmButton: false,
-            timer: 3000,
-            timerProgressBar: true,
-            didOpen: (toast) => {
-                toast.onmouseenter = Swal.stopTimer;
-                toast.onmouseleave = Swal.resumeTimer;
-            }
-        });
+        // const Toast = Swal.mixin({
+        //     toast: true,
+        //     position: "top-end",
+        //     showConfirmButton: false,
+        //     timer: 3000,
+        //     timerProgressBar: true,
+        //     didOpen: (toast) => {
+        //         toast.onmouseenter = Swal.stopTimer;
+        //         toast.onmouseleave = Swal.resumeTimer;
+        //     }
+        // });
         Toast.fire({
             icon: "error",
             title: result.replaceAll('.', '.\n')
@@ -199,17 +197,17 @@
             errorPlacement: $.noop
         })
 
-        const Toast = Swal.mixin({
-            toast: true,
-            position: "top-end",
-            showConfirmButton: false,
-            timer: 3000,
-            timerProgressBar: true,
-            didOpen: (toast) => {
-                toast.onmouseenter = Swal.stopTimer;
-                toast.onmouseleave = Swal.resumeTimer;
-            }
-        })
+        // const Toast = Swal.mixin({
+        //     toast: true,
+        //     position: "top-end",
+        //     showConfirmButton: false,
+        //     timer: 3000,
+        //     timerProgressBar: true,
+        //     didOpen: (toast) => {
+        //         toast.onmouseenter = Swal.stopTimer;
+        //         toast.onmouseleave = Swal.resumeTimer;
+        //     }
+        // })
         
         if(newUserGroupForm.valid()) {
             newUserGroupForm.submit()
@@ -223,17 +221,17 @@
     }
 
     function openUpdateModal(roleName, roleId) {
-        const Toast = Swal.mixin({
-            toast: true,
-            position: "top-end",
-            showConfirmButton: false,
-            timer: 3000,
-            timerProgressBar: true,
-            didOpen: (toast) => {
-                toast.onmouseenter = Swal.stopTimer;
-                toast.onmouseleave = Swal.resumeTimer;
-            }
-        })
+        // const Toast = Swal.mixin({
+        //     toast: true,
+        //     position: "top-end",
+        //     showConfirmButton: false,
+        //     timer: 3000,
+        //     timerProgressBar: true,
+        //     didOpen: (toast) => {
+        //         toast.onmouseenter = Swal.stopTimer;
+        //         toast.onmouseleave = Swal.resumeTimer;
+        //     }
+        // })
 
         if(roleName === 'Admin' && roleId === 2) {
             Toast.fire({
@@ -247,17 +245,17 @@
     }
 
     function openDeleteModal(roleName, roleId, relation) {
-        const Toast = Swal.mixin({
-            toast: true,
-            position: "top-end",
-            showConfirmButton: false,
-            timer: 3000,
-            timerProgressBar: true,
-            didOpen: (toast) => {
-                toast.onmouseenter = Swal.stopTimer;
-                toast.onmouseleave = Swal.resumeTimer;
-            }
-        })
+        // const Toast = Swal.mixin({
+        //     toast: true,
+        //     position: "top-end",
+        //     showConfirmButton: false,
+        //     timer: 3000,
+        //     timerProgressBar: true,
+        //     didOpen: (toast) => {
+        //         toast.onmouseenter = Swal.stopTimer;
+        //         toast.onmouseleave = Swal.resumeTimer;
+        //     }
+        // })
 
         if(roleName === 'Admin' && roleId === 2) {
             Toast.fire({
@@ -316,17 +314,17 @@
             errorPlacement: $.noop
         })
 
-        const Toast = Swal.mixin({
-            toast: true,
-            position: "top-end",
-            showConfirmButton: false,
-            timer: 3000,
-            timerProgressBar: true,
-            didOpen: (toast) => {
-                toast.onmouseenter = Swal.stopTimer;
-                toast.onmouseleave = Swal.resumeTimer;
-            }
-        })
+        // const Toast = Swal.mixin({
+        //     toast: true,
+        //     position: "top-end",
+        //     showConfirmButton: false,
+        //     timer: 3000,
+        //     timerProgressBar: true,
+        //     didOpen: (toast) => {
+        //         toast.onmouseenter = Swal.stopTimer;
+        //         toast.onmouseleave = Swal.resumeTimer;
+        //     }
+        // })
         
         if(editUserGroupForm.valid()) {
             editUserGroupForm.submit()
@@ -340,24 +338,16 @@
 </script>
 
 <script>
-    function noAccess() {
-        Swal.fire({
-            title: 'Error!',
-            icon: 'error',
-            text: 'You do not have permission to perform this action!',
-            showConfirmButton: true,
-            confirmButtonColor: '#ad3029',
-            timer: 5000
-        })
-    }
+    // function noAccess() {
+    //     Swal.fire({
+    //         title: 'Error!',
+    //         icon: 'error',
+    //         text: 'You do not have permission to perform this action!',
+    //         showConfirmButton: true,
+    //         confirmButtonColor: '#ad3029',
+    //         timer: 5000
+    //     })
+    // }
 </script>
 
 @endsection
-
-@else
-
-@section('content')
-    @include('exceptions.403')
-@endsection
-
-@endcannot

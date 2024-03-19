@@ -99,7 +99,6 @@
 
 
 @vite('resources/js/app.js')
-
 @yield('scripts')
 <script type="module">
     $(function() {
@@ -114,7 +113,40 @@
         })
     })
 </script>
+<script>
+    function noAccess() {
+        Swal.fire({
+            title: 'Error!',
+            icon: 'error',
+            text: 'You do not have permission to perform this action!',
+            showConfirmButton: true,
+            confirmButtonColor: '#ad3029',
+            timer: 5000
+        })
+    }
+</script>
 
+<script type="module">
+    $.fn.extend({
+        print: function() {
+            const style = document.createElement('style')
+            style.innerHTML = `@page { margin-top: 10px}`
+
+            var frameName = 'printIframe'
+            var doc = window.frames[frameName]
+            if (!doc) {
+                $('<iframe>').hide().attr('name', frameName).appendTo(document.body)
+                doc = window.frames[frameName]
+            }
+            doc.document.body.innerHTML = this.html()
+            doc.document.head.appendChild(style)
+            setTimeout(() => {
+                doc.window.print()
+            }, 500)
+            return this
+        }
+    })
+</script>
 </body>
 </html>
 

@@ -1,11 +1,13 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\Patients;
 
+use App\Models\DocumentCount;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Patient extends Model
 {
@@ -43,14 +45,24 @@ class Patient extends Model
         ];
     }
 
+    public function documentCount(): HasOne
+    {
+        return $this->hasOne(DocumentCount::class);
+    }
+
     public function visitingRecords(): HasMany
     {
         return $this->hasMany(VIsitingRecord::class);
     }
 
-    public function medicalCertificateOutPatient(): HasMany
+    public function medicalCertificateOutPatients(): HasMany
     {
         return $this->hasMany(MedicalCertificateOutPatient::class);
+    }
+
+    public function clinicalAbstracts(): HasMany
+    {
+        return $this->hasMany(ClinicalAbstract::class);
     }
 
 }

@@ -2,8 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\LaboratoryRequest;
-use App\Models\User;
+use App\Models\Patients\LaboratoryRequest;
+use App\Models\Users\User;
 use Illuminate\Auth\Access\Response;
 
 class LaboratoryRequestPolicy

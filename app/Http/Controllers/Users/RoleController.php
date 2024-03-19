@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Users;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Users\RoleRequest;
-use App\Models\Role;
+use App\Models\Users\Role;
 
 class RoleController extends Controller
 {

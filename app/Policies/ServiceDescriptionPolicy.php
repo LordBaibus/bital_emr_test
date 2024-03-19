@@ -2,8 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\ServiceDescription;
-use App\Models\User;
+use App\Models\References\ServiceDescription;
+use App\Models\Users\User;
 use Illuminate\Auth\Access\Response;
 
 class ServiceDescriptionPolicy

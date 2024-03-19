@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Patients;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 
 class MedicalCertificateOutPatientRequest extends FormRequest
@@ -29,8 +30,8 @@ class MedicalCertificateOutPatientRequest extends FormRequest
                 'operation' => 'required|string',
                 'remarks' => 'sometimes|nullable|string',
                 'physician' => 'required|string',
-                'license_number' => 'sometimes|nullable|string',
-                'ptr' => 'sometimes|nullable|string'
+                'license_number' => 'required|string',
+                'ptr' => 'required|string'
 
             ];
         } else if ($this->method() === 'PUT') {
@@ -40,9 +41,24 @@ class MedicalCertificateOutPatientRequest extends FormRequest
                 'operation' => 'required|string',
                 'remarks' => 'sometimes|nullable|string',
                 'physician' => 'required|string',
-                'license_number' => 'sometimes|nullable|string',
-                'ptr' => 'sometimes|nullable|string'
+                'license_number' => 'required|string',
+                'ptr' => 'required|string'
             ];
+        }
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        if($this->method() === 'POST') {
+            $validator->errors()->add(
+                'store',
+                'This request is using post method'
+            );
+        } else if($this->method() === 'PUT') {
+            $validator->errors()->add(
+                'update',
+                $this->medicalCertificateOutPatient->id
+            );
         }
     }
 }

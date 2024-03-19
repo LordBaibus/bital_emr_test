@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Patients;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\OperativeTechniqueRequest;
-use App\Models\OperativeTechnique;
-use App\Models\Patient;
+use App\Models\Patients\OperativeTechnique;
+use App\Models\Patients\Patient;
 
 class OperativeTechniqueController extends Controller
 {

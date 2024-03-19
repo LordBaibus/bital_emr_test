@@ -2,8 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\ReferralForm;
-use App\Models\User;
+use App\Models\Patients\ReferralForm;
+use App\Models\Users\User;
 use Illuminate\Auth\Access\Response;
 
 class ReferralFormPolicy

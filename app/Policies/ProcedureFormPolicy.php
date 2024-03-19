@@ -2,8 +2,8 @@
 
 namespace App\Policies;
 
-use App\Models\ProcedureForm;
-use App\Models\User;
+use App\Models\Patients\ProcedureForm;
+use App\Models\Users\User;
 use Illuminate\Auth\Access\Response;
 
 class ProcedureFormPolicy

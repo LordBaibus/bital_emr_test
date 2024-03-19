@@ -1,7 +1,5 @@
 @extends('layouts.main')
 
-@can('viewAny', \App\Models\User::class)
-
 @section('content')
 <div class="content-header p-2">
     <div class="container-fluid">
@@ -86,17 +84,17 @@
     $(function() {
         $('#new-user-account').modal('show')
         
-        const Toast = Swal.mixin({
-            toast: true,
-            position: "top-end",
-            showConfirmButton: false,
-            timer: 3000,
-            timerProgressBar: true,
-            didOpen: (toast) => {
-                toast.onmouseenter = Swal.stopTimer;
-                toast.onmouseleave = Swal.resumeTimer;
-            }
-        });
+        // const Toast = Swal.mixin({
+        //     toast: true,
+        //     position: "top-end",
+        //     showConfirmButton: false,
+        //     timer: 3000,
+        //     timerProgressBar: true,
+        //     didOpen: (toast) => {
+        //         toast.onmouseenter = Swal.stopTimer;
+        //         toast.onmouseleave = Swal.resumeTimer;
+        //     }
+        // });
         Toast.fire({
             icon: "error",
             title: "Update all invalid inputs!"
@@ -110,17 +108,17 @@
         const userId = {{ $errors->first('update')}}
         $(`#edit-user-account-${userId}`).modal('show')
         
-        const Toast = Swal.mixin({
-            toast: true,
-            position: "top-end",
-            showConfirmButton: false,
-            timer: 3000,
-            timerProgressBar: true,
-            didOpen: (toast) => {
-                toast.onmouseenter = Swal.stopTimer;
-                toast.onmouseleave = Swal.resumeTimer;
-            }
-        });
+        // const Toast = Swal.mixin({
+        //     toast: true,
+        //     position: "top-end",
+        //     showConfirmButton: false,
+        //     timer: 3000,
+        //     timerProgressBar: true,
+        //     didOpen: (toast) => {
+        //         toast.onmouseenter = Swal.stopTimer;
+        //         toast.onmouseleave = Swal.resumeTimer;
+        //     }
+        // });
         Toast.fire({
             icon: "error",
             title: "Update all invalid inputs!"
@@ -178,16 +176,16 @@
         }
     }
 
-    function noAccess() {
-        Swal.fire({
-            title: 'Error!',
-            icon: 'error',
-            text: 'You do not have permission to perform this action!',
-            showConfirmButton: true,
-            confirmButtonColor: '#ad3029',
-            timer: 5000
-        })
-    }
+    // function noAccess() {
+    //     Swal.fire({
+    //         title: 'Error!',
+    //         icon: 'error',
+    //         text: 'You do not have permission to perform this action!',
+    //         showConfirmButton: true,
+    //         confirmButtonColor: '#ad3029',
+    //         timer: 5000
+    //     })
+    // }
 
     function editUserModal(userId, userRole, username) {
         const Toast = Swal.mixin({
@@ -257,11 +255,3 @@
 </script>
 
 @endsection {{-- / scripts section --}}
-
-@else
-
-@section('content')
-    @include('exceptions.403')
-@endsection()
-
-@endcan

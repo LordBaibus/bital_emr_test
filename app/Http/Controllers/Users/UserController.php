@@ -4,10 +4,9 @@ namespace App\Http\Controllers\Users;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Users\UserRequest;
-use App\Models\Role;
-use App\Models\User;
-use App\Models\UserDetail;
-use Illuminate\Http\Request;
+use App\Models\Users\Role;
+use App\Models\Users\User;
+use App\Models\Users\UserDetail;
 
 class UserController extends Controller
 {

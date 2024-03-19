@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Patients;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\MedicalClearanceRequest;
-use App\Models\MedicalClearance;
-use App\Models\Patient;
+use App\Models\Patients\MedicalClearance;
+use App\Models\Patients\Patient;
 
 class MedicalClearanceController extends Controller
 {

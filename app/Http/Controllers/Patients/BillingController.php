@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Patients;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\BillingRequest;
-use App\Models\Billing;
-use App\Models\Patient;
+use App\Models\Patients\Billing;
+use App\Models\Patients\Patient;
 
 class BillingController extends Controller
 {

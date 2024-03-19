@@ -4,8 +4,8 @@ namespace App\Http\Controllers\Patients;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\ReferralFormRequest;
-use App\Models\Patient;
-use App\Models\ReferralForm;
+use App\Models\Patients\Patient;
+use App\Models\Patients\ReferralForm;
 
 class ReferralFormController extends Controller
 {

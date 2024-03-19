@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Patients;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\PatientRequest;
-use App\Models\Patient;
+use App\Models\Patients\Patient;
 use Illuminate\Support\Facades\DB;
 
 class PatientController extends Controller
@@ -43,7 +43,8 @@ class PatientController extends Controller
             }
         }
 
-        Patient::create($validated);
+        $patient = Patient::create($validated);
+        $patient->documentCount()->create();
 
         return redirect(route('patients.index'));
     }

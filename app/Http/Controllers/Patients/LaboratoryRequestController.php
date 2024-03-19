@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Patients;
 
 use App\Http\Controllers\Controller;
-use App\Models\LaboratoryRequest;
+use App\Models\Patients\LaboratoryRequest;
 use App\Http\Requests\Patients\LaboratoryFormRequest;
-use App\Models\Patient;
+use App\Models\Patients\Patient;
 
 class LaboratoryRequestController extends Controller
 {

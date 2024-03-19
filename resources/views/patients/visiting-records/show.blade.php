@@ -1,7 +1,5 @@
 @extends('layouts.main')
 
-@can('viewAny', \App\Models\VisitingRecord::class)
-
 @section('content')
 <div class="content-header p-2">
     <div class="container-fluid">
@@ -38,11 +36,11 @@
                 <div class="card card-outline card-alphamed">
                     <div class="card-header py-2">
                         <button class="btn btn-sm btn-dark" 
-                            @if(auth()->user()->can('create', \App\Models\VisitingRecord::class)) data-toggle="modal" data-target="#new-visit-record-modal" @else onclick="noAccess()" @endif>
+                            @if(auth()->user()->can('create', \App\Models\Patients\VisitingRecord::class)) data-toggle="modal" data-target="#new-visit-record-modal" @else onclick="noAccess()" @endif>
                             <i class="fas fa-plus-circle mx-1"></i>
                             {{ __('Add New Record') }}
                         </button>
-                        @if(auth()->user()->can('create', \App\Models\VisitingRecord::class))
+                        @if(auth()->user()->can('create', \App\Models\Patients\VisitingRecord::class))
                             @include('patients.visiting-records.create')
                         @endif
                         <a href="{{ session()->has('patient') ? route('patients.index') : route('visiting_records.index') }}" class="btn btn-light rounded-circle py-1 float-right">
@@ -102,12 +100,12 @@
                                         <td></td>
                                         <td class="text-center">
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 
-                                            onclick="@if(auth()->user()->can('update', $record)) editRecordModal({{$record->id}}) @else noAccess() @endif">
+                                            onclick="@can('update', $record) editRecordModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-edit"></i>
                                             </button>
 
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Delete Record" type="button" class="btn btn-danger btn-sm" 
-                                            onclick="@if(auth()->user()->can('delete', $user)) deleteRecordModal({{$record->id}}) @else noAccess() @endif">
+                                            onclick="@can('delete', $user) deleteRecordModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-trash"></i>
                                             </button>
                                         </td>
@@ -140,23 +138,15 @@
 
 </script>
 <script>
-    function noAccess() {
-        Swal.fire({
-            title: 'Error!',
-            icon: 'error',
-            text: 'You do not have permission to perform this action!',
-            showConfirmButton: true,
-            confirmButtonColor: '#ad3029',
-            timer: 5000
-        })
-    }
+    // function noAccess() {
+    //     Swal.fire({
+    //         title: 'Error!',
+    //         icon: 'error',
+    //         text: 'You do not have permission to perform this action!',
+    //         showConfirmButton: true,
+    //         confirmButtonColor: '#ad3029',
+    //         timer: 5000
+    //     })
+    // }
 </script>
 @endsection
-
-@else
-
-@section('content')
-    @include('exceptions.403')
-@endsection()
-
-@endcan

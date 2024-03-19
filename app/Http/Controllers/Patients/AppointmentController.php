@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Patients;
 
 use App\Http\Controllers\Controller;
-use App\Models\Appointment;
+use App\Models\Patients\Appointment;
 use App\Http\Requests\Patients\AppointmentRequest;
-use App\Models\Patient;
+use App\Models\Patients\Patient;
 
 class AppointmentController extends Controller
 {

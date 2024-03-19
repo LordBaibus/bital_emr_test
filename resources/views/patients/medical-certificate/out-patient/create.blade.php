@@ -1,6 +1,6 @@
 <div class="modal fade" id="new-out-patient-modal" data-backdrop="static" keyboard="false" tab-index="-1">
     <div class="modal-dialog modal-dialog-scrollable ">
-        <div class="modal-content">
+        <div class="modal-content text-left">
             <div class="modal-header bg-alphamed p-2 text-white align-items-center">
                 <h5 class="modal-title">New Medical Certificate (Out-Patient)</h5>
                 <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
@@ -56,9 +56,9 @@
                     <h5 class="font-weight-bold"><u>MEDICAL CERTIFICATE</u></h5>
                 </div>
                 
-                <form id="new-out-patient-form" method="POST" action="{{ route('medical_certificates.out_patient.save') }}">
+                <form id="new-out-patient-form" method="POST" action="{{ route('out_patient.save') }}">
                     @csrf
-                    <div class="form-group row mb-1">
+                    <div class="form-group row mb-2">
                         <label for="date_of_consult" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Date of Consult:</label>
                         <div class="col-sm-6 input-group input-group-sm">
                             <div class="input-group-prepend">
@@ -68,7 +68,21 @@
                         </div>
                     </div>
                     <div class="form-group row mb-1">
-                        <label for="diagnosis" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Diagnosis:</label>
+                        <label for="diagnosis" class="col-sm-3 col-form-label col-form-label-sm"><span class="text-danger">*</span> Diagnosis:</label>
+                        <div class="col-sm-6 input-group input-group-sm mb-2">
+                            <select type="text" id="visit-record-diagnosis-container" class="form-control form-control-sm">
+                                @if($patient->visitingRecords()->exists())
+                                    @foreach ($patient->visitingRecords()->latest()->get() as $value)
+                                        <option value="{{ $value->assessment }}" >{{ $value->assessment }}</option>
+                                    @endforeach
+                                @endif
+                            </select>
+                        </div>
+                        <div class="col-sm-3 input-group input-group-sm mb-2">
+                            <button type="button" class="btn btn-sm btn-success px-2">
+                                Add
+                            </button>
+                        </div>
                         <div class="col-sm-12 input-group input-group-sm">
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-file"></i></span>
@@ -76,7 +90,7 @@
                             <textarea type="text" id="diagnosis" name="diagnosis" required class="form-control @if($errors->has('store')) @error('diagnosis') is-invalid @enderror @endif" placeholder="Diagnosis" value="{{ $errors->has('store') ? old('diagnosis') : '' }}"></textarea>
                         </div>
                     </div>
-                    <div class="form-group row mb-1">
+                    <div class="form-group row mb-2">
                         <label for="operation" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Operation:</label>
                         <div class="col-sm-12 input-group input-group-sm">
                             <div class="input-group-prepend">
@@ -86,7 +100,21 @@
                         </div>
                     </div>
                     <div class="form-group row mb-1">
-                        <label for="remarks" class="col-sm-12 col-form-label col-form-label-sm">Remarks:</label>
+                        <label for="remarks" class="col-sm-3 col-form-label col-form-label-sm">Remarks:</label>
+                        <div class="col-sm-6 input-group input-group-sm mb-2">
+                            <select type="text" id="visit-record-remarks-container" class="form-control form-control-sm">
+                                @if($patient->visitingRecords()->exists())
+                                    @foreach ($patient->visitingRecords()->latest()->get() as $value)
+                                        <option value="{{ $value->remarks }}" >{{ $value->remarks }}</option>
+                                    @endforeach
+                                @endif
+                            </select>
+                        </div>
+                        <div class="col-sm-3 input-group input-group-sm mb-2">
+                            <button type="button" class="btn btn-sm btn-success px-2">
+                                Add
+                            </button>
+                        </div>
                         <div class="col-sm-12 input-group input-group-sm">
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-file"></i></span>
@@ -103,29 +131,31 @@
                             <input type="text" id="physician" name="physician" required class="form-control @if($errors->has('store')) @error('physician') is-invalid @enderror @endif" placeholder="Physician" value="{{ $errors->has('store') ? old('physician') : '' }}">
                         </div>
                     </div>
-                    <div class="form-group row mb-1">
-                        <label for="license_number" class="col-sm-6 col-form-label col-form-label-sm">License No.:</label>
-                        <label for="ptr" class="col-sm-6 col-form-label col-form-label-sm">PTR:</label>
-                    </div>
-                    <div class="form-group row mb-1">
-                        <div class="col-sm-6 input-group input-group-sm">
-                            <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="fas fa-credit-card"></i></span>
+                    <div class="form-group row g-2 mb-2">
+                        <div class="col px-0">
+                            <label for="license_number" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> License No.:</label>
+                            <div class="col-sm-12 input-group input-group-sm">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-credit-card"></i></span>
+                                </div>
+                                <input type="text" id="license_number" name="license_number" required class="form-control @if($errors->has('store')) @error('license_number') is-invalid @enderror @endif" placeholder="License Number" value="{{ $errors->has('store') ? old('license_number') : '' }}">
                             </div>
-                            <input type="text" id="license_number" name="license_number" class="form-control @if($errors->has('store')) @error('license_number') is-invalid @enderror @endif" placeholder="License Number" value="{{ $errors->has('store') ? old('license_number') : '' }}">
                         </div>
-                        <div class="col-sm-6 input-group input-group-sm">
-                            <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="fas fa-credit-card"></i></span>
+                        <div class="col px-0">
+                            <label for="ptr" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> PTR:</label>
+                            <div class="col-sm-12 input-group input-group-sm">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-credit-card"></i></span>
+                                </div>
+                                <input type="text" id="ptr" name="ptr" required class="form-control @if($errors->has('store')) @error('ptr') is-invalid @enderror @endif" placeholder="PTR" value="{{ $errors->has('store') ? old('ptr') : '' }}">
                             </div>
-                            <input type="text" id="ptr" name="ptr" class="form-control @if($errors->has('store')) @error('ptr') is-invalid @enderror @endif" placeholder="PTR" value="{{ $errors->has('store') ? old('ptr') : '' }}">
                         </div>
                     </div>
 
                     <input type="hidden" name="patient" value="{{ $patient->id }}">
                 </form>
             </div>
-            <div class="modal-footer py-2">
+            <div class="modal-footer py-1">
                 <button onclick="sendNewOutPatient()" class="btn btn-success btn-sm">
                     <i class="fas fa-check px-1"></i>
                     Save

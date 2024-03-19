@@ -4,7 +4,7 @@ namespace App\Http\Controllers\References;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\References\ServiceRequest;
-use App\Models\Service;
+use App\Models\References\Service;
 
 class ServiceController extends Controller
 {
