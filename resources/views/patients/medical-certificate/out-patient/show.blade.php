@@ -90,10 +90,10 @@
                                 @foreach($medicalCertificates as $record)
                                     <tr>
                                         <td>
-                                            <i class="fas fa-print px-2"></i>
+                                            <i class="fas fa-print mx-2"></i>
                                             {{ $record->certificate_number }}
                                         </td>
-                                        <td>{{ $record->date_of_consult }}</td>
+                                        <td>{{ $record->date_of_consult->format('m/d/Y') }}</td>
                                         <td>{{ $record->diagnosis }}</td>
                                         <td class="text-center">
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="View Record" type="button" class="btn btn-primary btn-sm" 

@@ -91,7 +91,7 @@
                                 @foreach($clinicalAbstracts as $record)
                                     <tr>
                                         <td>
-                                            <i class="fas fa-print px-2"></i>
+                                            <i class="fas fa-print mx-2"></i>
                                             {{ $record->abstract_number }}
                                         </td>
                                         <td>{{ $record->chief_complaint }}</td>

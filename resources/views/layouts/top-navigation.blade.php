@@ -48,7 +48,7 @@
             <i class="fas fa-file-upload fa-2x mr-2"></i>
             Procedure Form
         </a>
-        <a class="dropdown-item" href="{{ session()->has('patient') ? route('out_patient.view', session('patient')) : route('operative_techniques.index') }}">
+        <a class="dropdown-item" href="{{ session()->has('patient') ? route('operative_techniques.view', session('patient')) : route('operative_techniques.index') }}">
             <i class="fas fa-file-archive fa-2x mr-2"></i>
             Operative Technique
         </a>
