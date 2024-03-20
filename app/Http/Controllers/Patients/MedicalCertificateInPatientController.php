@@ -37,9 +37,10 @@ class MedicalCertificateInPatientController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(MedicalCertificateInPatient $medicalCertificateInPatient)
+    public function show(Patient $patient)
     {
-        //
+        $medicalCertificateInPatients = $patient->medicalCertificateInPatients()->latest()->get();
+        return view('patients.medical-certificate.in-patient.show', compact('medicalCertificateInPatients', 'patient'));
     }
 
     /**

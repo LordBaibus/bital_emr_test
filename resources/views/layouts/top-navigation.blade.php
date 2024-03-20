@@ -5,19 +5,19 @@
 </li>
 
 <li class="nav-item" data-toggle="tooltip" data-title="Laboratory Record">
-    <a href="{{ session()->has('patient') ? route('out_patient.view', session('patient')) : route('laboratory_records.index') }}" class="nav-link ">
+    <a href="{{ session()->has('patient') ? route('laboratory_records.view', session('patient')) : route('laboratory_records.index') }}" class="nav-link ">
         <i class="fas fa-microscope fa-lg"></i>
     </a>
 </li>
 
 <li class="nav-item" data-toggle="tooltip" data-title="Prescription">
-    <a href="{{ session()->has('patient') ? route('out_patient.view', session('patient')) : route('prescriptions.index') }}" class="nav-link ">
+    <a href="{{ session()->has('patient') ? route('prescriptions.view', session('patient')) : route('prescriptions.index') }}" class="nav-link ">
         <i class="fas fa-prescription fa-lg"></i>
     </a>
 </li>
 
 <li class="nav-item" data-toggle="tooltip" data-title="Laboratory Request">
-    <a href="{{ session()->has('patient') ? route('out_patient.view', session('patient')) : route('laboratory_requests.index') }}" class="nav-link ">
+    <a href="{{ session()->has('patient') ? route('laboratory_requests.view', session('patient')) : route('laboratory_requests.index') }}" class="nav-link ">
         <i class="fas fa-flask fa-lg"></i>
     </a>
 </li>
@@ -32,19 +32,19 @@
             <i class="fas fa-file-export fa-2x"></i>
             Medical Certificate (Out-Patient)
         </a>
-        <a class="dropdown-item" href="{{ session()->has('patient') ? route('out_patient.view', session('patient')) : route('in_patient.index') }}">
+        <a class="dropdown-item" href="{{ session()->has('patient') ? route('in_patient.view', session('patient')) : route('in_patient.index') }}">
             <i class="fas fa-file-import fa-2x"></i>
             Medical Certificate (In-Patient)
         </a>
-        <a class="dropdown-item" href="{{ session()->has('patient') ? route('out_patient.view', session('patient')) : route('referral_forms.index') }}">
+        <a class="dropdown-item" href="{{ session()->has('patient') ? route('referral_forms.view', session('patient')) : route('referral_forms.index') }}">
             <i class="fas fa-file-prescription fa-2x mr-2"></i>
             Referral Forms
         </a>
-        <a class="dropdown-item" href="{{ session()->has('patient') ? route('out_patient.view', session('patient')) : route('admitting_orders.index') }}">
+        <a class="dropdown-item" href="{{ session()->has('patient') ? route('admitting_orders.view', session('patient')) : route('admitting_orders.index') }}">
             <i class="fas fa-file-download fa-2x mr-2"></i>
             Admitting Orders
         </a>
-        <a class="dropdown-item" href="{{ session()->has('patient') ? route('out_patient.view', session('patient')) : route('procedure_forms.index') }}">
+        <a class="dropdown-item" href="{{ session()->has('patient') ? route('procedure_forms.view', session('patient')) : route('procedure_forms.index') }}">
             <i class="fas fa-file-upload fa-2x mr-2"></i>
             Procedure Form
         </a>
@@ -52,7 +52,7 @@
             <i class="fas fa-file-archive fa-2x mr-2"></i>
             Operative Technique
         </a>
-        <a class="dropdown-item" href="{{ session()->has('patient') ? route('out_patient.view', session('patient')) : route('medical_clearance.index') }}">
+        <a class="dropdown-item" href="{{ session()->has('patient') ? route('medical_clearance.view', session('patient')) : route('medical_clearance.index') }}">
             <i class="fas fa-file-medical fa-2x mr-2"></i>
             Medical Clearance
         </a>
@@ -64,14 +64,14 @@
 </li>
 
 <li class="nav-item" data-toggle="tooltip" data-title="Billing">
-    <a href="{{ session()->has('patient') ? route('out_patient.view', session('patient')) : route('billing.index') }}" class="nav-link ">
+    <a href="{{ session()->has('patient') ? route('billing.view', session('patient')) : route('billing.index') }}" class="nav-link ">
         <i class="fas fa-file-invoice-dollar fa-lg"></i>
     </a>
 </li>
 
 
 <li class="nav-item" data-toggle="tooltip" data-title="Appointments">
-    <a href="{{ session()->has('patient') ? route('out_patient.view', session('patient')) : route('appointments.index') }}" class="nav-link ">
+    <a href="{{ session()->has('patient') ? route('appointments.view', session('patient')) : route('appointments.index') }}" class="nav-link ">
         <i class="fas fa-calendar-check fa-lg"></i>
     </a>
 </li>

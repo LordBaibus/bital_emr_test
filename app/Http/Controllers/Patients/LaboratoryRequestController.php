@@ -37,9 +37,10 @@ class LaboratoryRequestController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(LaboratoryRequest $laboratoryRequest)
+    public function show(Patient $patient)
     {
-        //
+        $laboratoryRequests = $patient->laboratoryRequests()->latest()->get();
+        return view('patients.laboratory-requests.show', compact('laboratoryRequests', 'patient'));
     }
 
     /**

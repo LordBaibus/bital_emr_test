@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('procedure_forms', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('patient_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();
             $table->timestamps();
         });
     }

@@ -64,7 +64,7 @@
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-calendar"></i></span>
                             </div>
-                            <input type="text" id="visit_date" name="visit_date" required class="form-control @if($errors->has('store')) @error('date') is-invalid @enderror @endif" placeholder="mm/dd/yyyy" value="{{ $errors->has('store') ? old('date') : '' }}" autocomplete="off">
+                            <input type="text" id="visit_date" name="visit_date" required class="form-control @if($errors->has('store')) @error('date') is-invalid @enderror @endif" placeholder="mm/dd/yyyy" value="{{ $errors->has('store') ? old('date') : Carbon\Carbon::now()->format('m/d/Y') }}" autocomplete="off">
                         </div>
                     </div>
     

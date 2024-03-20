@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('laboratory_requests', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('patient_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();
             $table->timestamps();
         });
     }

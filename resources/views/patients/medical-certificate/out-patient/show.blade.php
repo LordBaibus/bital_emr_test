@@ -5,7 +5,7 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-sm-6">
-                <h3 class="m-0 p-0 font-weight-bold"><i class="fas fa-file-alt px-2"></i>{{ __('Medical Certificate (Out-Patient)') }}</h3>
+                <h3 class="m-0 p-0 font-weight-bold"><i class="fas fa-file-export px-2"></i>{{ __('Medical Certificate (Out-Patient)') }}</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
@@ -19,8 +19,8 @@
                             {{ __('Patients') }}
                         </a>
                     </li>
-                    <li class="breadcrumb-item {{ str_contains(Request::path(), 'visiting-records/view') ? 'active' : ''}}">
-                        {{ __('Patient Visiting Records') }}
+                    <li class="breadcrumb-item {{ str_contains(Request::path(), 'medical-certificate/out-patient') ? 'active' : ''}}">
+                        {{ __('Medical Certificate (Out-Patient)') }}
                     </li>
                 </ol>
             </div>
@@ -147,16 +147,6 @@
     })
 </script>
 <script>
-    // function noAccess() {
-    //     Swal.fire({
-    //         title: 'Error!',
-    //         icon: 'error',
-    //         text: 'You do not have permission to perform this action!',
-    //         showConfirmButton: true,
-    //         confirmButtonColor: '#ad3029',
-    //         timer: 5000
-    //     })
-    // }
 
     function sendNewOutPatient() {
         const newOutPatientForm = $('#new-out-patient-form')
@@ -164,18 +154,6 @@
         newOutPatientForm.validate({
             errorPlacement: $.noop
         })
-
-        // const Toast = Swal.mixin({
-        //     toast: true,
-        //     position: "top-end",
-        //     showConfirmButton: false,
-        //     timer: 3000,
-        //     timerProgressBar: true,
-        //     didOpen: (toast) => {
-        //         toast.onmouseenter = Swal.stopTimer;
-        //         toast.onmouseleave = Swal.resumeTimer;
-        //     }
-        // })
         
         if(newOutPatientForm.valid()) {
             newOutPatientForm.submit()
@@ -194,17 +172,6 @@
             errorPlacement: $.noop
         })
 
-        // const Toast = Swal.mixin({
-        //     toast: true,
-        //     position: "top-end",
-        //     showConfirmButton: false,
-        //     timer: 3000,
-        //     timerProgressBar: true,
-        //     didOpen: (toast) => {
-        //         toast.onmouseenter = Swal.stopTimer;
-        //         toast.onmouseleave = Swal.resumeTimer;
-        //     }
-        // })
         
         if(updateOutPatientForm.valid()) {
             updateOutPatientForm.submit()

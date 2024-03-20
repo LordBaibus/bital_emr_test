@@ -168,16 +168,6 @@
     $('#date_of_discharge').datepicker()
 </script>
 <script>
-    // function noAccess() {
-    //     Swal.fire({
-    //         title: 'Error!',
-    //         icon: 'error',
-    //         text: 'You do not have permission to perform this action!',
-    //         showConfirmButton: true,
-    //         confirmButtonColor: '#ad3029',
-    //         timer: 5000
-    //     })
-    // }
 
     function sendNewClinicalAbstract() {
         const newOutPatientForm = $('#new-clinical-abstract-form')
@@ -185,18 +175,6 @@
         newOutPatientForm.validate({
             errorPlacement: $.noop
         })
-
-        // const Toast = Swal.mixin({
-        //     toast: true,
-        //     position: "top-end",
-        //     showConfirmButton: false,
-        //     timer: 3000,
-        //     timerProgressBar: true,
-        //     didOpen: (toast) => {
-        //         toast.onmouseenter = Swal.stopTimer;
-        //         toast.onmouseleave = Swal.resumeTimer;
-        //     }
-        // })
         
         if(newOutPatientForm.valid()) {
             newOutPatientForm.submit()
@@ -215,18 +193,6 @@
             errorPlacement: $.noop
         })
 
-        // const Toast = Swal.mixin({
-        //     toast: true,
-        //     position: "top-end",
-        //     showConfirmButton: false,
-        //     timer: 3000,
-        //     timerProgressBar: true,
-        //     didOpen: (toast) => {
-        //         toast.onmouseenter = Swal.stopTimer;
-        //         toast.onmouseleave = Swal.resumeTimer;
-        //     }
-        // })
-        
         if(updateClinicalAbstractForm.valid()) {
             updateClinicalAbstractForm.submit()
         } else {

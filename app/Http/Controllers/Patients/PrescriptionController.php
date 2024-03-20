@@ -37,9 +37,10 @@ class PrescriptionController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Prescription $prescription)
+    public function show(Patient $patient)
     {
-        //
+        $prescriptions = $patient->prescriptions()->latest()->get();
+        return view('patients.prescriptions.show', compact('prescriptions', 'patient'));
     }
 
     /**

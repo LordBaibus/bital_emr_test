@@ -20,7 +20,7 @@
                         </a>
                     </li>
                     <li class="breadcrumb-item {{ str_contains(Request::path(), 'visiting-records/view') ? 'active' : ''}}">
-                        {{ __('Patient Visiting Records') }}
+                        {{ __('Visiting Records') }}
                     </li>
                 </ol>
             </div>
@@ -75,11 +75,6 @@
                                             {{ $patient->birthdate->age . ' years old'}}
                                         @endif
                                     @endif
-                                    {{-- {{ $patient->birthdate->age < 1 
-                                            ? ($patient->birthdate->diffInMonths() < 1 
-                                                        ? ($patient->birthdate->diffInDays() < 2 ? $patient->birthdate->diffInDays() . ' day old' : $patient->birthdate->diffInDays() . ' days old') 
-                                                        : ($patient->birthdate->diffInMonths() < 2 ? $patient->birthdate->diffInMonths() . ' month old' : $patient->birthdate->diffInMonths() . ' months old')) 
-                                            : ($patient->birthdate->age < 2 ? $patient->birthdate->age . ' year old' : $patient->birthdate->age . ' years old') }} --}}
                                 </span>
                             </div>
                         </div>
@@ -143,16 +138,6 @@
 
 </script>
 <script>
-    // function noAccess() {
-    //     Swal.fire({
-    //         title: 'Error!',
-    //         icon: 'error',
-    //         text: 'You do not have permission to perform this action!',
-    //         showConfirmButton: true,
-    //         confirmButtonColor: '#ad3029',
-    //         timer: 5000
-    //     })
-    // }
 
     function sendNewVisitingRecord(recordId) {
         const newVisitRecordForm = $('#new-visiting-record-form')
