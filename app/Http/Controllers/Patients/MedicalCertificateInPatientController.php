@@ -15,7 +15,7 @@ class MedicalCertificateInPatientController extends Controller
     public function index()
     {
         $patients = Patient::latest()->get();
-        return view('patients.medical-certificate.in-patient.index', compact('patients'));
+        return view('patients.medical-certificates.in-patients.index', compact('patients'));
     }
 
     /**
@@ -40,7 +40,7 @@ class MedicalCertificateInPatientController extends Controller
     public function show(Patient $patient)
     {
         $medicalCertificateInPatients = $patient->medicalCertificateInPatients()->latest()->get();
-        return view('patients.medical-certificate.in-patient.show', compact('medicalCertificateInPatients', 'patient'));
+        return view('patients.medical-certificates.in-patients.show', compact('medicalCertificateInPatients', 'patient'));
     }
 
     /**

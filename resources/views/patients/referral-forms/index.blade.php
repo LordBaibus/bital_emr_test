@@ -60,7 +60,7 @@
                                         <td>{{ $patient->telephone }}</td>
                                         <td>{{ $patient->mobile }}</td>
                                         <td class="text-center">
-                                            <a href="{{ route('medical_certificates.out_patient.view', $patient) }}" class="btn btn-success btn-sm" data-toggle="tooltip" data-placement="bottom" data-title="View Record">
+                                            <a href="{{ route('referral_forms.view', $patient) }}" class="btn btn-success btn-sm" data-toggle="tooltip" data-placement="bottom" data-title="View Record">
                                                 <i class="fas fa-eye"></i>
                                             </a>
                                         </td>

@@ -15,7 +15,7 @@ class MedicalClearanceController extends Controller
     public function index()
     {
         $patients = Patient::latest()->get();
-        return view('patients.medical-clearance.index', compact('patients'));
+        return view('patients.medical-clearances.index', compact('patients'));
     }
 
     /**
@@ -37,9 +37,10 @@ class MedicalClearanceController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(MedicalClearance $medicalClearance)
+    public function show(Patient $patient)
     {
-        //
+        $medicalClearances = $patient->medicalClearances()->latest()->get();
+        return view('patients.medical-clearances.show', compact('medicalClearances', 'patient'));
     }
 
     /**

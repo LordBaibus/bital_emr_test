@@ -16,7 +16,7 @@ class OperativeTechniqueController extends Controller
     public function index()
     {
         $patients = Patient::latest()->get();
-        return view('patients.operative-technique.index', compact('patients'));
+        return view('patients.operative-techniques.index', compact('patients'));
     }
 
     /**
@@ -59,8 +59,7 @@ class OperativeTechniqueController extends Controller
     public function show(Patient $patient)
     {
         $operativeTechniques = $patient->operativeTechniques()->latest()->get();
-
-        return view('patients.operative-technique.show', compact('operativeTechniques', 'patient'));
+        return view('patients.operative-techniques.show', compact('operativeTechniques', 'patient'));
     }
 
     /**
@@ -76,6 +75,8 @@ class OperativeTechniqueController extends Controller
      */
     public function update(OperativeTechniqueRequest $request, OperativeTechnique $operativeTechnique)
     {
+        $validated  = $request->validated();
+        $operativeTechnique->update($validated);
         return back();
     }
 

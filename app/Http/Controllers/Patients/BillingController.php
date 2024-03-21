@@ -15,7 +15,7 @@ class BillingController extends Controller
     public function index()
     {
         $patients = Patient::latest()->get();
-        return view('patients.billing.index', compact('patients'));
+        return view('patients.billings.index', compact('patients'));
     }
 
     /**
@@ -37,9 +37,10 @@ class BillingController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Billing $billing)
+    public function show(Patient $patient)
     {
-        //
+        $billings = $patient->billings()->latest()->get();
+        return view('patients.billings.show', compact('billings', 'patient'));
     }
 
     /**

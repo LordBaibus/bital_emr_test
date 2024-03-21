@@ -1,7 +1,5 @@
 @extends('layouts.main')
 
-
-
 @section('content')
 <div class="content-header p-2">
     <div class="container-fluid">
@@ -63,7 +61,7 @@
                                         <td>{{ $patient->telephone }}</td>
                                         <td>{{ $patient->mobile }}</td>
                                         <td class="text-center">
-                                            <a href="{{ route('visiting_records.view', $patient) }}" class="btn btn-success btn-sm" data-toggle="tooltip" data-placement="bottom" data-title="View Record">
+                                            <a href="{{ route('admitting_orders.view', $patient) }}" class="btn btn-success btn-sm" data-toggle="tooltip" data-placement="bottom" data-title="View Record">
                                                 <i class="fas fa-eye"></i>
                                             </a>
                                         </td>

@@ -63,7 +63,7 @@
                                         <td>{{ $patient->telephone }}</td>
                                         <td>{{ $patient->mobile }}</td>
                                         <td class="text-center">
-                                            <a href="{{ route('visiting_records.view', $patient) }}" class="btn btn-success btn-sm" data-toggle="tooltip" data-placement="bottom" data-title="View Record">
+                                            <a href="{{ route('laboratory_records.view', $patient) }}" class="btn btn-success btn-sm" data-toggle="tooltip" data-placement="bottom" data-title="View Record">
                                                 <i class="fas fa-eye"></i>
                                             </a>
                                         </td>

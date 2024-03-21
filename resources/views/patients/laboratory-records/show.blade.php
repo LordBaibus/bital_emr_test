@@ -41,9 +41,9 @@
                             {{ __('Add New Record') }}
                         </button>
                         @can('create', \App\Models\Patients\LaboratoryRecord::class)
-                            @include('patients.clinical-abstract.create')
+                            @include('patients.laboratory-records.create')
                         @endcan
-                        <a href="{{ session()->has('patient') ? route('patients.index') : route('clinical_abstract.index') }}" class="btn btn-light rounded-circle py-1 float-right">
+                        <a href="{{ session()->has('patient') ? route('patients.index') : route('laboratory_records.index') }}" class="btn btn-light rounded-circle py-1 float-right">
                             <i class="fas fa-times"></i>
                         </a>
                     </div>
@@ -101,19 +101,19 @@
                                             onclick="@can('view', $record) viewClinicalAbstractModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-eye"></i>
                                             </button>
-                                            @can('view', $record) @include('patients.clinical-abstract.view') @endcan
+                                            @can('view', $record) @include('patients.laboratory-records.view') @endcan
 
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 
                                             onclick="@can('update', $record) editClinicalAbstractModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-edit"></i>
                                             </button>
-                                            @can('update', $record) @include('patients.clinical-abstract.edit') @endcan
+                                            @can('update', $record) @include('patients.laboratory-records.edit') @endcan
 
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Delete Record" type="button" class="btn btn-danger btn-sm" 
                                             onclick="@can('delete', $record) deleteClinicalAbstractModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-trash"></i>
                                             </button>
-                                            @can('delete', $record) @include('patients.clinical-abstract.delete') @endcan
+                                            @can('delete', $record) @include('patients.laboratory-records.delete') @endcan
                                         </td>
                                     </tr>
                                 @endforeach

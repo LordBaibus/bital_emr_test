@@ -37,10 +37,6 @@ class OperativeTechnique extends Model
     protected function casts(): array
     {
         return [
-            'anesthesia_started' => TimeCast::class,
-            'anesthesia_ended' => TimeCast::class,
-            'operation_started' => TimeCast::class,
-            'operation_ended' => TimeCast::class,
             'date_performed' => 'date'
         ];
     }

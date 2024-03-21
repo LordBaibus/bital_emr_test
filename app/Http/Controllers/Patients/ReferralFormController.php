@@ -37,9 +37,10 @@ class ReferralFormController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(ReferralForm $referralForm)
+    public function show(Patient $patient)
     {
-        //
+        $referralForms = $patient->referralForms()->latest()->get();
+        return view('patients.referral-forms.show', compact('referralForms', 'patient'));
     }
 
     /**

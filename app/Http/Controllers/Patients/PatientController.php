@@ -15,7 +15,7 @@ class PatientController extends Controller
     public function index()
     {
         $patients = Patient::latest()->get();
-        return view('patients.patient-information.index', compact('patients'));
+        return view('patients.patient-informations.index', compact('patients'));
     }
 
     /**
@@ -24,7 +24,7 @@ class PatientController extends Controller
     public function create()
     {
         $typeOfTransaction = DB::table('type_of_transactions')->pluck('name');
-        return view('patients.patient-information.create', compact('typeOfTransaction'));
+        return view('patients.patient-informations.create', compact('typeOfTransaction'));
     }
 
     /**
@@ -63,7 +63,7 @@ class PatientController extends Controller
     public function edit(Patient $patient)
     {
         $typeOfTransaction = DB::table('type_of_transactions')->pluck('name');
-        return view('patients.patient-information.edit', compact('patient', 'typeOfTransaction'));
+        return view('patients.patient-informations.edit', compact('patient', 'typeOfTransaction'));
     }
 
     /**

@@ -83,18 +83,7 @@
 <script type="module">
     $(function() {
         $('#new-user-account').modal('show')
-        
-        // const Toast = Swal.mixin({
-        //     toast: true,
-        //     position: "top-end",
-        //     showConfirmButton: false,
-        //     timer: 3000,
-        //     timerProgressBar: true,
-        //     didOpen: (toast) => {
-        //         toast.onmouseenter = Swal.stopTimer;
-        //         toast.onmouseleave = Swal.resumeTimer;
-        //     }
-        // });
+
         Toast.fire({
             icon: "error",
             title: "Update all invalid inputs!"
@@ -108,17 +97,6 @@
         const userId = {{ $errors->first('update')}}
         $(`#edit-user-account-${userId}`).modal('show')
         
-        // const Toast = Swal.mixin({
-        //     toast: true,
-        //     position: "top-end",
-        //     showConfirmButton: false,
-        //     timer: 3000,
-        //     timerProgressBar: true,
-        //     didOpen: (toast) => {
-        //         toast.onmouseenter = Swal.stopTimer;
-        //         toast.onmouseleave = Swal.resumeTimer;
-        //     }
-        // });
         Toast.fire({
             icon: "error",
             title: "Update all invalid inputs!"
@@ -161,7 +139,6 @@
 
     function uploadEditImage(userId) {
         document.querySelector(`#edit-avatar-${userId}`).click()
-        //document.querySelector(`#edit-avatar-${userId}`).value = ''
         idToReference = userId
     }
 
@@ -175,17 +152,6 @@
             icons.style.display = 'none'
         }
     }
-
-    // function noAccess() {
-    //     Swal.fire({
-    //         title: 'Error!',
-    //         icon: 'error',
-    //         text: 'You do not have permission to perform this action!',
-    //         showConfirmButton: true,
-    //         confirmButtonColor: '#ad3029',
-    //         timer: 5000
-    //     })
-    // }
 
     function editUserModal(userId, userRole, username) {
         const Toast = Swal.mixin({

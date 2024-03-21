@@ -5,7 +5,7 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-sm-6">
-                <h3 class="m-0 p-0 font-weight-bold"><i class="fas fa-prescription px-2"></i>{{ __('Patient Prescription') }}</h3>
+                <h3 class="m-0 p-0 font-weight-bold"><i class="fas fa-prescription px-2"></i>{{ __('Patient Prescriptions') }}</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
@@ -61,7 +61,7 @@
                                         <td>{{ $patient->telephone }}</td>
                                         <td>{{ $patient->mobile }}</td>
                                         <td class="text-center">
-                                            <a href="{{ route('medical_certificates.out_patient.view', $patient) }}" class="btn btn-success btn-sm" data-toggle="tooltip" data-placement="bottom" data-title="View Record">
+                                            <a href="{{ route('prescriptions.view', $patient) }}" class="btn btn-success btn-sm" data-toggle="tooltip" data-placement="bottom" data-title="View Record">
                                                 <i class="fas fa-eye"></i>
                                             </a>
                                         </td>

@@ -28,11 +28,11 @@
     </a>
 
     <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-        <a class="dropdown-item" href="{{ session()->has('patient') ? route('out_patient.view', session('patient')) : route('out_patient.index') }}">
+        <a class="dropdown-item" href="{{ session()->has('patient') ? route('out_patients.view', session('patient')) : route('out_patients.index') }}">
             <i class="fas fa-file-export fa-2x"></i>
             Medical Certificate (Out-Patient)
         </a>
-        <a class="dropdown-item" href="{{ session()->has('patient') ? route('in_patient.view', session('patient')) : route('in_patient.index') }}">
+        <a class="dropdown-item" href="{{ session()->has('patient') ? route('in_patients.view', session('patient')) : route('in_patients.index') }}">
             <i class="fas fa-file-import fa-2x"></i>
             Medical Certificate (In-Patient)
         </a>
@@ -52,11 +52,11 @@
             <i class="fas fa-file-archive fa-2x mr-2"></i>
             Operative Technique
         </a>
-        <a class="dropdown-item" href="{{ session()->has('patient') ? route('medical_clearance.view', session('patient')) : route('medical_clearance.index') }}">
+        <a class="dropdown-item" href="{{ session()->has('patient') ? route('medical_clearances.view', session('patient')) : route('medical_clearances.index') }}">
             <i class="fas fa-file-medical fa-2x mr-2"></i>
             Medical Clearance
         </a>
-        <a class="dropdown-item" href="{{ session()->has('patient') ? route('clinical_abstract.view', session('patient')) : route('clinical_abstract.index') }}">
+        <a class="dropdown-item" href="{{ session()->has('patient') ? route('clinical_abstracts.view', session('patient')) : route('clinical_abstracts.index') }}">
             <i class="fas fa-file-contract fa-2x mr-2"></i>
             Clinical Abstract
         </a>
@@ -64,7 +64,7 @@
 </li>
 
 <li class="nav-item" data-toggle="tooltip" data-title="Billing">
-    <a href="{{ session()->has('patient') ? route('billing.view', session('patient')) : route('billing.index') }}" class="nav-link ">
+    <a href="{{ session()->has('patient') ? route('billings.view', session('patient')) : route('billings.index') }}" class="nav-link ">
         <i class="fas fa-file-invoice-dollar fa-lg"></i>
     </a>
 </li>

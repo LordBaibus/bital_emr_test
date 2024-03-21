@@ -15,7 +15,7 @@ class ProcedureFormController extends Controller
     public function index()
     {
         $patients = Patient::latest()->get();
-        return view('patients.procedure-form.index', compact('patients'));
+        return view('patients.procedure-forms.index', compact('patients'));
     }
 
     /**
@@ -37,9 +37,10 @@ class ProcedureFormController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(ProcedureForm $procedureForm)
+    public function show(Patient $patient)
     {
-        //
+        $procedureForms = $patient->procedureForms()->latest()->get();
+        return view('patients.procedure-forms.show', compact('procedureForms', 'patient'));
     }
 
     /**

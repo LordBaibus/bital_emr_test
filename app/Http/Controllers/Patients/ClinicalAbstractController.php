@@ -16,7 +16,7 @@ class ClinicalAbstractController extends Controller
     public function index()
     {
         $patients = Patient::latest()->get();
-        return view('patients.clinical-abstract.index', compact('patients'));
+        return view('patients.clinical-abstracts.index', compact('patients'));
     }
 
     /**
@@ -59,7 +59,7 @@ class ClinicalAbstractController extends Controller
     public function show(Patient $patient)
     {
         $clinicalAbstracts = $patient->clinicalAbstracts()->latest()->get();
-        return view('patients.clinical-abstract.show', compact('clinicalAbstracts', 'patient'));
+        return view('patients.clinical-abstracts.show', compact('clinicalAbstracts', 'patient'));
     }
 
     /**

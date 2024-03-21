@@ -20,7 +20,7 @@
                         </a>
                     </li>
                     <li class="breadcrumb-item {{ str_contains(Request::path(), 'admitting-orders/view') ? 'active' : ''}}">
-                        {{ __('Patient Admitting Orders') }}
+                        {{ __('Admitting Orders') }}
                     </li>
                 </ol>
             </div>
@@ -36,14 +36,14 @@
                 <div class="card card-outline card-alphamed">
                     <div class="card-header py-2">
                         <button class="btn btn-sm btn-dark" 
-                            @if(auth()->user()->can('create', \App\Models\Patients\VisitingRecord::class)) data-toggle="modal" data-target="#new-visit-record-modal" @else onclick="noAccess()" @endif>
+                            @if(auth()->user()->can('create', \App\Models\Patients\AdmittingOrder::class)) data-toggle="modal" data-target="#new-visit-record-modal" @else onclick="noAccess()" @endif>
                             <i class="fas fa-plus-circle mx-1"></i>
                             {{ __('Add New Record') }}
                         </button>
-                        @if(auth()->user()->can('create', \App\Models\Patients\VisitingRecord::class))
-                            @include('patients.visiting-records.create')
+                        @if(auth()->user()->can('create', \App\Models\Patients\AdmittingOrder::class))
+                            @include('patients.admitting_orders.create')
                         @endif
-                        <a href="{{ session()->has('patient') ? route('patients.index') : route('visiting_records.index') }}" class="btn btn-light rounded-circle py-1 float-right">
+                        <a href="{{ session()->has('patient') ? route('patients.index') : route('admitting_orders.index') }}" class="btn btn-light rounded-circle py-1 float-right">
                             <i class="fas fa-times"></i>
                         </a>
                     </div>
@@ -89,7 +89,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach($visitingRecords as $record)
+                                @foreach($admittingOrders as $record)
                                     <tr>
                                         <td>
                                             <i class="fas fa-print mx-2"></i>

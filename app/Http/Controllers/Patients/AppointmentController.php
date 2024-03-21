@@ -37,9 +37,10 @@ class AppointmentController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Appointment $appointment)
+    public function show(Patient $patient)
     {
-        //
+        $appointments = $patient->appointments()->latest()->get();
+        return view('patients.appointments.show', compact('appointments', 'patient'));
     }
 
     /**

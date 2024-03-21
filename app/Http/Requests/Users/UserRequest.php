@@ -15,7 +15,6 @@ class UserRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        //dd($this);
         return true;
     }
 
@@ -73,10 +72,10 @@ class UserRequest extends FormRequest
         }
     }
 
-    // public function messages(): array
-    // {
-    //     return [
-    //         'role_id.required' => 'Type of user field is required'
-    //     ];
-    // }
+    public function messages(): array
+    {
+        return [
+            'role_id.required' => 'Type of user field is required'
+        ];
+    }
 }

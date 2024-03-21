@@ -37,9 +37,10 @@ class AdmittingOrderController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(AdmittingOrder $admittingOrder)
+    public function show(Patient $patient)
     {
-        //
+        $admittingOrders = $patient->admittingOrders()->latest()->get();
+        return view('patients.admitting-orders.show', compact('admittingOrders', 'patient'));
     }
 
     /**

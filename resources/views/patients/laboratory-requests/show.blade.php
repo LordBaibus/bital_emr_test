@@ -41,9 +41,9 @@
                             {{ __('Add New Record') }}
                         </button>
                         @if(auth()->user()->can('create', \App\Models\Patients\LaboratoryRequest::class))
-                            @include('patients.visiting-records.create')
+                            @include('patients.laboratory-requests.create')
                         @endif
-                        <a href="{{ session()->has('patient') ? route('patients.index') : route('visiting_records.index') }}" class="btn btn-light rounded-circle py-1 float-right">
+                        <a href="{{ session()->has('patient') ? route('patients.index') : route('laboratory_requests.index') }}" class="btn btn-light rounded-circle py-1 float-right">
                             <i class="fas fa-times"></i>
                         </a>
                     </div>

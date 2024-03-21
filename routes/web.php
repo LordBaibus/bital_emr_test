@@ -112,26 +112,26 @@ Route::middleware('auth')->group(function(){
         });
 
         //Medical Certificate routes
-        Route::prefix('medical-certificate')->group(function() {
+        Route::prefix('medical-certificates')->group(function() {
             //out-patient routes
-            Route::prefix('out-patient')->group(function() {
+            Route::prefix('out-patients')->group(function() {
                 Route::controller(MedicalCertificateOutPatientController::class)->group(function() {
-                    Route::get('index', 'index')->name('out_patient.index');
-                    Route::get('view/{patient}', 'show')->name('out_patient.view');
-                    Route::post('save', 'store')->can('create', MedicalCertificateOutPatient::class)->name('out_patient.save');
-                    Route::put('update/{medicalCertificateOutPatient}', 'update')->can('update', 'medicalCertificateOutPatient')->name('out_patient.update');
-                    Route::delete('delete/{medicalCertificateOutPatient}', 'destroy')->can('delete', 'medicalCertificateOutPatient')->name('out_patient.delete');
+                    Route::get('index', 'index')->name('out_patients.index');
+                    Route::get('view/{patient}', 'show')->name('out_patients.view');
+                    Route::post('save', 'store')->can('create', MedicalCertificateOutPatient::class)->name('out_patients.save');
+                    Route::put('update/{medicalCertificateOutPatient}', 'update')->can('update', 'medicalCertificateOutPatient')->name('out_patients.update');
+                    Route::delete('delete/{medicalCertificateOutPatient}', 'destroy')->can('delete', 'medicalCertificateOutPatient')->name('out_patients.delete');
                 });
             });
 
             //in-patient routes
-            Route::prefix('in-patient')->group(function() {
+            Route::prefix('in-patients')->group(function() {
                 Route::controller(MedicalCertificateInPatientController::class)->group(function() {
-                    Route::get('index', 'index')->name('in_patient.index');
-                    Route::get('view/{patient}', 'show')->name('in_patient.view');
-                    Route::post('save', 'store')->can('create', MedicalCertificateInPatient::class)->name('in_patient.save');
-                    Route::put('update/{medicalCertificateInPatient}', 'update')->can('update', 'medicalCertificateInPatient')->name('in_patient.edit');
-                    Route::delete('delete/{medicalCertificateInPatient}', 'destroy')->can('delete', 'medicalCertificateInPatient')->name('in_patient.delete');
+                    Route::get('index', 'index')->name('in_patients.index');
+                    Route::get('view/{patient}', 'show')->name('in_patients.view');
+                    Route::post('save', 'store')->can('create', MedicalCertificateInPatient::class)->name('in_patients.save');
+                    Route::put('update/{medicalCertificateInPatient}', 'update')->can('update', 'medicalCertificateInPatient')->name('in_patients.edit');
+                    Route::delete('delete/{medicalCertificateInPatient}', 'destroy')->can('delete', 'medicalCertificateInPatient')->name('in_patients.delete');
                 });
             });
         });
@@ -181,35 +181,35 @@ Route::middleware('auth')->group(function(){
         });
 
         //Medical clearance routes
-        Route::prefix('medical-clearance')->group(function() {
+        Route::prefix('medical-clearances')->group(function() {
             Route::controller(MedicalClearanceController::class)->group(function() {
-                Route::get('index', 'index')->name('medical_clearance.index');
-                Route::get('view/{patient}', 'show')->name('medical_clearance.view');
-                Route::post('save', 'store')->can('create', MedicalClearance::class)->name('medical_clearance.save');
-                Route::put('update/{medicalClearance}', 'update')->can('update', 'medicalClearance')->name('medical_clearance.edit');
-                Route::delete('delete/{medicalClearance}', 'destroy')->can('delete', 'medicalClearance')->name('medical_clearance.delete');
+                Route::get('index', 'index')->name('medical_clearances.index');
+                Route::get('view/{patient}', 'show')->name('medical_clearances.view');
+                Route::post('save', 'store')->can('create', MedicalClearance::class)->name('medical_clearances.save');
+                Route::put('update/{medicalClearance}', 'update')->can('update', 'medicalClearance')->name('medical_clearances.edit');
+                Route::delete('delete/{medicalClearance}', 'destroy')->can('delete', 'medicalClearance')->name('medical_clearances.delete');
             });
         });
 
         //Clinical abstract routes
-        Route::prefix('clinical-abstract')->group(function() {
+        Route::prefix('clinical-abstracts')->group(function() {
             Route::controller(ClinicalAbstractController::class)->group(function() {
-                Route::get('index', 'index')->name('clinical_abstract.index');
-                Route::get('view/{patient}', 'show')->name('clinical_abstract.view');
-                Route::post('save', 'store')->can('create', ClinicalAbstract::class)->name('clinical_abstract.save');
-                Route::put('update/{clinicalAbstract}', 'update')->can('update', 'clinicalAbstract')->name('clinical_abstract.edit');
-                Route::delete('delete/{clinicalAbstract}', 'destroy')->can('delete', 'clinicalAbstract')->name('clinical_abstract.delete');
+                Route::get('index', 'index')->name('clinical_abstracts.index');
+                Route::get('view/{patient}', 'show')->name('clinical_abstracts.view');
+                Route::post('save', 'store')->can('create', ClinicalAbstract::class)->name('clinical_abstracts.save');
+                Route::put('update/{clinicalAbstract}', 'update')->can('update', 'clinicalAbstract')->name('clinical_abstracts.edit');
+                Route::delete('delete/{clinicalAbstract}', 'destroy')->can('delete', 'clinicalAbstract')->name('clinical_abstracts.delete');
             });
         });
 
         //Billing routes
-        Route::prefix('billing')->group(function() {
+        Route::prefix('billings')->group(function() {
             Route::controller(BillingController::class)->group(function() {
-                Route::get('index', 'index')->name('billing.index');
-                Route::get('view/{patient}', 'show')->name('billing.view');
-                Route::post('save', 'store')->can('create', Billing::class)->name('billing.save');
-                Route::put('update/{billing}', 'update')->can('update', 'billing')->name('billing.edit');
-                Route::delete('delete/{billing}', 'destroy')->can('delete', 'billing')->name('billing.delete');
+                Route::get('index', 'index')->name('billings.index');
+                Route::get('view/{patient}', 'show')->name('billings.view');
+                Route::post('save', 'store')->can('create', Billing::class)->name('billings.save');
+                Route::put('update/{billing}', 'update')->can('update', 'billing')->name('billings.edit');
+                Route::delete('delete/{billing}', 'destroy')->can('delete', 'billing')->name('billings.delete');
             });
         });
 
@@ -229,13 +229,13 @@ Route::middleware('auth')->group(function(){
     //References routes
     Route::prefix('references')->group(function() {
         //services description routes
-        Route::prefix('service-description')->group(function() {
+        Route::prefix('service-descriptions')->group(function() {
             Route::controller(ServiceDescriptionController::class)->group(function() {
-                Route::get('index', 'index')->name('service_description.index');
-                Route::get('view/{patient}', 'show')->name('service_description.view');
-                Route::post('save', 'store')->can('create', ServiceDescription::class)->name('service_description.save');
-                Route::put('update/{serviceDescription}', 'update')->can('update', 'serviceDescription')->name('service_description.edit');
-                Route::delete('delete/{serviceDescription}', 'destroy')->can('delete', 'serviceDescription')->name('service_description.delete');
+                Route::get('index', 'index')->name('service_descriptions.index');
+                Route::get('view/{patient}', 'show')->name('service_descriptions.view');
+                Route::post('save', 'store')->can('create', ServiceDescription::class)->name('service_descriptions.save');
+                Route::put('update/{serviceDescription}', 'update')->can('update', 'serviceDescription')->name('service_descriptions.edit');
+                Route::delete('delete/{serviceDescription}', 'destroy')->can('delete', 'serviceDescription')->name('service_descriptions.delete');
             });
         });
 
