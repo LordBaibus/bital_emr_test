@@ -94,6 +94,28 @@
     
                     <div class="form-group row mb-1">
                         <label for="assessment" class="col-sm-12 col-form-label col-form-label-sm">Assessment</label>
+                        <div class="row mb-1 pl-2">
+                            <div class="col-auto">
+                                <select id="diagnosis-select" class="form-control form-control-sm">
+    
+                                </select>
+                            </div>
+                            <div class="col-auto px-0">
+                                <button type="button" class="btn btn-success btn-sm">
+                                    Add
+                                </button>
+                            </div>
+                            <div class="col-auto">
+                                <select id="icd-10-select" class="form-control form-control-sm">
+    
+                                </select>
+                            </div>
+                            <div class="col-auto px-0">
+                                <button type="button" class="btn btn-success btn-sm">
+                                    Add
+                                </button>
+                            </div>
+                        </div>
                         <div class="col-sm-12 input-group input-group-sm">
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-file"></i></span>

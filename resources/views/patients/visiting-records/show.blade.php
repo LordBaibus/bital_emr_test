@@ -135,6 +135,18 @@
 
     $('#visit_date').datepicker()
     $('#next-visit').datepicker()
+    
+    $('#diagnosis-select').select2({
+        dropdownParent: $('#new-visit-record-modal'),
+        width: 200,
+        placeholder: 'Add diagnosis',
+    })
+
+    $('#icd-10-select').select2({
+        dropdownParent: $('#new-visit-record-modal'),
+        width: 140,
+        placeholder: 'Add ICD-10',
+    })
 
 </script>
 <script>
