@@ -41,7 +41,7 @@
                             {{ __('Add New Record') }}
                         </button>
                         @can('create', \App\Models\Patients\ClinicalAbstract::class)
-                            @include('patients.clinical-abstract.create')
+                            @include('patients.clinical-abstracts.create')
                         @endcan
                         <a href="{{ session()->has('patient') ? route('patients.index') : route('clinical_abstracts.index') }}" class="btn btn-light rounded-circle py-1 float-right">
                             <i class="fas fa-times"></i>

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\MedicalClearanceRequest;
 use App\Models\Patients\MedicalClearance;
 use App\Models\Patients\Patient;
+use Carbon\Carbon;
 
 class MedicalClearanceController extends Controller
 {
@@ -31,7 +32,25 @@ class MedicalClearanceController extends Controller
      */
     public function store(MedicalClearanceRequest $request)
     {
-        //
+        $year = Carbon::now()->format('Y');
+
+        $validated = $request->validated();
+
+        $patient = Patient::findOrFail($request->patient);
+
+        $count = $patient->documentCount->medical_clearance_count;
+
+        $validated['document_number'] = 'CL' . $year . str_pad($count + 1, 6, '0', STR_PAD_LEFT);
+
+        $medicalClearance = MedicalClearance::make($validated);
+        $medicalClearance->patient()->associate($patient);
+        $medicalClearance->save();
+
+        $patient->documentCount()->update([
+            'medical_clearance_count' => $count + 1
+        ]);
+
+        return back();
     }
 
     /**

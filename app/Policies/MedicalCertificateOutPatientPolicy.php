@@ -21,7 +21,7 @@ class MedicalCertificateOutPatientPolicy
      */
     public function view(User $user, MedicalCertificateOutPatient $medicalCertificateOutPatient): bool
     {
-        return in_array('view-medical-certificate', $user->role->permission);
+        return in_array('view-medical-certificate-out-patient', $user->role->permission);
     }
 
     /**
@@ -29,7 +29,7 @@ class MedicalCertificateOutPatientPolicy
      */
     public function create(User $user): bool
     {
-        return in_array('create-medical-certificate', $user->role->permission);
+        return in_array('create-medical-certificate-out-patient', $user->role->permission);
     }
 
     /**
@@ -37,7 +37,7 @@ class MedicalCertificateOutPatientPolicy
      */
     public function update(User $user, MedicalCertificateOutPatient $medicalCertificateOutPatient): bool
     {
-        return in_array('edit-medical-certificate', $user->role->permission);
+        return in_array('edit-medical-certificate-out-patient', $user->role->permission);
     }
 
     /**
@@ -45,7 +45,7 @@ class MedicalCertificateOutPatientPolicy
      */
     public function delete(User $user, MedicalCertificateOutPatient $medicalCertificateOutPatient): bool
     {
-        return in_array('delete-medical-certificate', $user->role->permission);
+        return in_array('delete-medical-certificate-out-patient', $user->role->permission);
     }
 
     /**

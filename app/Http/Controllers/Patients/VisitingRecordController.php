@@ -7,6 +7,8 @@ use App\Http\Requests\Patients\VisitingRecordRequest;
 use App\Models\Patients\Patient;
 use App\Models\Patients\VisitingRecord;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class VisitingRecordController extends Controller
 {
@@ -83,6 +85,38 @@ class VisitingRecordController extends Controller
      */
     public function destroy(VisitingRecord $visitingRecord)
     {
-        //
+        $visitingRecord->delete();
+
+        return back();
+    }
+
+    public function getIcd10Codes(Request $request)
+    {
+        $searchResult = [];
+
+        if($request->has('q')) {
+            $search = $request->q;
+            $searchResult = DB::table('icd10_codes')
+                                ->select('id', 'code')
+                                ->where('code', 'LIKE', "%$search")
+                                ->get();
+        }
+
+        return response()->json($searchResult);
+    }
+
+    public function getIcd10Descriptions(Request $request)
+    {
+        $searchResult = [];
+
+        if($request->has('q')) {
+            $search = $request->q;
+            $searchResult = DB::table('icd10_codes')
+                                ->select('id', 'description')
+                                ->where('description', 'LIKE', "%$search")
+                                ->get();
+        }
+
+        return response()->json($searchResult);
     }
 }

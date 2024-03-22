@@ -10,6 +10,25 @@ class MedicalClearance extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'document_number',
+        'date_of_clearance',
+        'symptoms',
+        'salient_features',
+        'diagnosis',
+        'recommendation',
+        'physician',
+        'license_number',
+        'ptr'
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'date_of_clearance' => 'date'
+        ];
+    }
+
     public function patient(): BelongsTo
     {
         return $this->belongsTo(Patient::class);

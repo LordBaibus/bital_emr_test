@@ -21,7 +21,7 @@ class AppointmentPolicy
      */
     public function view(User $user, Appointment $appointment): bool
     {
-        //
+        return in_array('view-appointment', $user->role->permission);
     }
 
     /**
@@ -29,7 +29,7 @@ class AppointmentPolicy
      */
     public function create(User $user): bool
     {
-        //
+        return in_array('create-appointment', $user->role->permission);
     }
 
     /**
@@ -37,7 +37,7 @@ class AppointmentPolicy
      */
     public function update(User $user, Appointment $appointment): bool
     {
-        //
+        return in_array('edit-appointment', $user->role->permission);
     }
 
     /**
@@ -45,7 +45,7 @@ class AppointmentPolicy
      */
     public function delete(User $user, Appointment $appointment): bool
     {
-        //
+        return in_array('delete-appointment', $user->role->permission);
     }
 
     /**

@@ -36,7 +36,7 @@
                 <div class="card card-outline card-alphamed">
                     <div class="card-header py-2">
                         <button class="btn btn-sm btn-dark" 
-                            @if(auth()->user()->can('create', \App\Models\Patients\MedicalClearance::class)) data-toggle="modal" data-target="#new-visit-record-modal" @else onclick="noAccess()" @endif>
+                            @if(auth()->user()->can('create', \App\Models\Patients\MedicalClearance::class)) data-toggle="modal" data-target="#new-medical-clearance-modal" @else onclick="noAccess()" @endif>
                             <i class="fas fa-plus-circle mx-1"></i>
                             {{ __('Add New Record') }}
                         </button>
@@ -81,10 +81,10 @@
                         <table id="recordList" class="table table-sm table-responsive-md table-responsive-sm table-striped table-bordered nowrap">
                             <thead class="table-dark">
                                 <tr>
-                                    <th>Visit Number</th>
-                                    <th>Visit Date</th>
-                                    <th>Assessment</th>
-                                    <th>Remarks</th>
+                                    <th>Document Number</th>
+                                    <th>Date of Clearance</th>
+                                    <th>Symptoms</th>
+                                    <th>Diagnosis</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -93,11 +93,11 @@
                                     <tr>
                                         <td>
                                             <i class="fas fa-print mx-2"></i>
-                                            {{ $record->visit_number }}
+                                            {{ $record->document_number }}
                                         </td>
-                                        <td>{{ $record->visit_date->format('m/d/Y') }}</td>
-                                        <td>{{ $record->assessment }}</td>
-                                        <td>{{ $record->remarks }}</td>
+                                        <td>{{ $record->date_of_clearance->format('m/d/Y') }}</td>
+                                        <td>{{ $record->symptoms }}</td>
+                                        <td>{{ $record->diagnosis }}</td>
                                         <td class="text-center">
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 
                                             onclick="@can('update', $record) editRecordModal({{$record->id}}) @else noAccess() @endcan">
@@ -129,17 +129,21 @@
             autoWidth: false,
             responsive: true,
             order: [],
-            columnDefs: [{ orderable: false, targets: 3,}]
+            columnDefs: [{ orderable: false, targets: 4,}]
         })
     })
 
-    $('#visit_date').datepicker()
-    $('#next-visit').datepicker()
+    $('#date_of_clearance').datepicker()
+
+    $('#visit-record-diagnosis-container').select2({
+        dropdownParent: $('#new-medical-clearance-modal'),
+        placeholder: 'Select visiting record assessment record',
+    })
 
 </script>
 <script>
-    function sendNewVisitingRecord(recordId) {
-        const newVisitRecordForm = $('#new-visiting-record-form')
+    function sendNewMedicalClearance() {
+        const newVisitRecordForm = $('#new-medical-clearance-form')
 
         newVisitRecordForm.validate({
             errorPlacement: $.noop

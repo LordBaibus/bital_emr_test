@@ -21,7 +21,7 @@ class BillingPolicy
      */
     public function view(User $user, Billing $billing): bool
     {
-        //
+        return in_array('view-billing', $user->role->permission);
     }
 
     /**
@@ -29,7 +29,7 @@ class BillingPolicy
      */
     public function create(User $user): bool
     {
-        //
+        return in_array('create-billing', $user->role->permission);
     }
 
     /**
@@ -37,7 +37,7 @@ class BillingPolicy
      */
     public function update(User $user, Billing $billing): bool
     {
-        //
+        return in_array('edit-billing', $user->role->permission);
     }
 
     /**
@@ -45,7 +45,7 @@ class BillingPolicy
      */
     public function delete(User $user, Billing $billing): bool
     {
-        //
+        return in_array('delete-billing', $user->role->permission);
     }
 
     /**

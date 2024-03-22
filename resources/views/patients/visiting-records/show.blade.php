@@ -36,7 +36,7 @@
                 <div class="card card-outline card-alphamed">
                     <div class="card-header py-2">
                         <button class="btn btn-sm btn-dark" 
-                            @if(auth()->user()->can('create', \App\Models\Patients\VisitingRecord::class)) data-toggle="modal" data-target="#new-visit-record-modal" @else onclick="noAccess()" @endif>
+                            @if(auth()->user()->can('create', \App\Models\Patients\VisitingRecord::class)) data-toggle="modal" data-target="#new-visiting-record-modal" @else onclick="noAccess()" @endif>
                             <i class="fas fa-plus-circle mx-1"></i>
                             {{ __('Add New Record') }}
                         </button>
@@ -99,15 +99,23 @@
                                         <td>{{ $record->assessment }}</td>
                                         <td>{{ $record->remarks }}</td>
                                         <td class="text-center">
+                                            <button data-toggle="tooltip" data-placement="bottom" data-title="View Record" type="button" class="btn btn-primary btn-sm" 
+                                            onclick="@can('view', $record) viewRecordModal({{$record->id}}) @else noAccess() @endcan">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            @can('view', $record) @include('patients.visiting-records.view') @endcan
+
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 
                                             onclick="@can('update', $record) editRecordModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-edit"></i>
                                             </button>
+                                            @can('update', $record) @include('patients.visiting-records.edit') @endcan
 
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Delete Record" type="button" class="btn btn-danger btn-sm" 
                                             onclick="@can('delete', $record) deleteRecordModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-trash"></i>
                                             </button>
+                                            @can('delete', $record) @include('patients.visiting-records.delete') @endcan
                                         </td>
                                     </tr>
                                 @endforeach
@@ -133,25 +141,57 @@
         })
     })
 
-    $('#visit_date').datepicker()
+    $('#visit-date').datepicker()
     $('#next-visit').datepicker()
     
     $('#diagnosis-select').select2({
         dropdownParent: $('#new-visit-record-modal'),
         width: 200,
         placeholder: 'Add diagnosis',
+        ajax: {
+            url: "/get-icd-10-descriptions",
+            dataType: 'json',
+            delay: 250,
+            processResults: function (data) {
+                return {
+                    results: $.map(data, function (item) {
+                        return {
+                            text: item.description,
+                            id: item.description
+                        }
+                    })
+                };
+            },
+            cache: true
+        }
     })
 
     $('#icd-10-select').select2({
         dropdownParent: $('#new-visit-record-modal'),
         width: 140,
         placeholder: 'Add ICD-10',
+        ajax: {
+            url: "/get-icd-10-codes",
+            dataType: 'json',
+            delay: 250,
+            processResults: function (data) {
+                return {
+                    results: $.map(data, function (item) {
+                        return {
+                            text: item.code,
+                            id: item.code
+                        }
+                    })
+                };
+            },
+            cache: true
+        }
     })
 
 </script>
 <script>
 
-    function sendNewVisitingRecord(recordId) {
+    function sendNewVisitingRecord() {
         const newVisitRecordForm = $('#new-visiting-record-form')
 
         newVisitRecordForm.validate({
@@ -166,6 +206,119 @@
                 title: "Please fill the necessary information!"
             })
         }
+    }
+
+    function sendUpdateVisitingRecord(recordId) {
+        const updateVisitRecordForm = $(`#edit-visiting-record-form-${recordId}`)
+
+        updateVisitRecordForm.validate({
+            errorPlacement: $.noop
+        })
+        
+        if(updateVisitRecordForm.valid()) {
+            updateVisitRecordForm.submit()
+        } else {
+            Toast.fire({
+                icon: "error",
+                title: "Please fill the necessary information!"
+            })
+        }
+    }
+
+    function editRecordModal(recordId) {
+        $(`#edit-visiting-record-modal-${recordId}`).modal('show')
+        $(`#visit-date-${recordId}`).datepicker()
+        $(`#next-visit-${recordId}`).datepicker()
+
+        $(`#diagnosis-select-${recordId}`).select2({
+            dropdownParent: $(`#edit-visiting-record-modal-${recordId}`),
+            width: 200,
+            placeholder: 'Add diagnosis',
+            ajax: {
+                url: "/get-icd-10-descriptions",
+                dataType: 'json',
+                delay: 250,
+                processResults: function (data) {
+                    return {
+                        results: $.map(data, function (item) {
+                            return {
+                                text: item.description,
+                                id: item.description
+                            }
+                        })
+                    };
+                },
+                cache: true
+            }
+        })
+
+        $(`#icd-10-select-${recordId}`).select2({
+            dropdownParent: $(`#edit-visiting-record-modal-${recordId}`),
+            width: 140,
+            placeholder: 'Add ICD-10',
+            ajax: {
+                url: "/get-icd-10-codes",
+                dataType: 'json',
+                delay: 250,
+                processResults: function (data) {
+                    return {
+                        results: $.map(data, function (item) {
+                            return {
+                                text: item.code,
+                                id: item.code
+                            }
+                        })
+                    };
+                },
+                cache: true
+            }
+        })
+    }
+
+    function deleteRecordModal(recordId) {
+        Swal.fire({
+            title: 'Delete Record?',
+            icon: 'warning',
+            text: 'Are you sure you want to delete this visiting record?',
+            allowOutsideClick: false,
+            showConfirmButton: true,
+            confirmButtonText: 'Delete',
+            confirmButtonColor: '#dc3545',
+            showCancelButton: true,
+            focusCancel: true,
+        }).then(result => {
+            if(result.isConfirmed) {
+                $(`#delete-visiting-record-form-${recordId}`).submit()
+            }
+        })
+    }
+
+    function addDiagnosis() {
+        const diagnosis = document.querySelector('#diagnosis-select')
+        let assessment = document.querySelector('#assessment')
+
+        assessment.value += diagnosis.value
+    }
+
+    function addIcd10() {
+        const icd10 = document.querySelector('#icd-10-select')
+        let assessment = document.querySelector('#assessment')
+
+        assessment.value += icd10.value
+    }
+
+    function addUpdateDiagnosis(recordId) {
+        const diagnosis = document.querySelector(`#diagnosis-select-${recordId}`)
+        let assessment = document.querySelector(`#assessment-${recordId}`)
+
+        assessment.value += diagnosis.value
+    }
+
+    function addUpdateIcd10(recordId) {
+        const icd10 = document.querySelector(`#icd-10-select-${recordId}`)
+        let assessment = document.querySelector(`#assessment-${recordId}`)
+
+        assessment.value += icd10.value
     }
 </script>
 @endsection

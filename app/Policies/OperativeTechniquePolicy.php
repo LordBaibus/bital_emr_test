@@ -21,7 +21,7 @@ class OperativeTechniquePolicy
      */
     public function view(User $user, OperativeTechnique $operativeTechnique): bool
     {
-        //
+        return in_array('view-operative-technique', $user->role->permission);
     }
 
     /**
@@ -29,7 +29,7 @@ class OperativeTechniquePolicy
      */
     public function create(User $user): bool
     {
-        //
+        return in_array('create-operative-technique', $user->role->permission);
     }
 
     /**
@@ -37,7 +37,7 @@ class OperativeTechniquePolicy
      */
     public function update(User $user, OperativeTechnique $operativeTechnique): bool
     {
-        //
+        return in_array('edit-operative-technique', $user->role->permission);
     }
 
     /**
@@ -45,7 +45,7 @@ class OperativeTechniquePolicy
      */
     public function delete(User $user, OperativeTechnique $operativeTechnique): bool
     {
-        //
+        return in_array('delete-operative-technique', $user->role->permission);
     }
 
     /**

@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Patients;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 
 class MedicalClearanceRequest extends FormRequest
@@ -11,7 +12,7 @@ class MedicalClearanceRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -21,8 +22,43 @@ class MedicalClearanceRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
-        ];
+        if($this->method() === 'POST') {
+            return [
+                'date_of_clearance' => 'required|string',
+                'symptoms' => 'sometimes|nullable|string',
+                'salient_features' => 'sometimes|nullable|string',
+                'diagnosis' => 'sometimes|nullable|string',
+                'recommendation' => 'sometimes|nullable|string',
+                'physician' => 'required|string',
+                'license_number' => 'required|string',
+                'pt' => 'required|string'
+            ];
+        } else if($this->method() === 'PUT') {
+            return [
+                'date_of_clearance' => 'required|string',
+                'symptoms' => 'sometimes|nullable|string',
+                'salient_features' => 'sometimes|nullable|string',
+                'diagnosis' => 'sometimes|nullable|string',
+                'recommendation' => 'sometimes|nullable|string',
+                'physician' => 'required|string',
+                'license_number' => 'required|string',
+                'pt' => 'required|string'
+            ];
+        }
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        if($this->method() === 'POST') {
+            $validator->errors()->add(
+                'store',
+                'Storing error'
+            );
+        } else if ($this->method() === 'PUT') {
+            $validator->errors()->add(
+                'update',
+                $this->medicalClearance->id
+            );
+        }
     }
 }

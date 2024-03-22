@@ -53,6 +53,23 @@ class DatabaseSeeder extends Seeder
         $admin->role()->associate($adminRole);
         $admin->save();
 
-        DB::unprepared(file_get_contents(__DIR__.'/../icd10.sql'));
+        include_once(base_path() . '/database/icd10_codes.php');
+
+        $values = [];
+
+        foreach($icd10Codes as $item) {
+            $values[] = [
+                'code' => $item['code'],
+                'description' => $item['description']
+            ];
+        }
+
+        $valuesToInsert = collect($values);
+
+        $chunks = $valuesToInsert->chunk(1000);
+
+        foreach($chunks as $chunk) {
+            DB::table('icd10_codes')->insert($chunk->toArray());
+        }
     }
 }

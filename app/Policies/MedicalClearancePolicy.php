@@ -21,7 +21,7 @@ class MedicalClearancePolicy
      */
     public function view(User $user, MedicalClearance $medicalClearance): bool
     {
-        //
+        return in_array('view-medical-clearance', $user->role->permission);
     }
 
     /**
@@ -29,7 +29,7 @@ class MedicalClearancePolicy
      */
     public function create(User $user): bool
     {
-        //
+        return in_array('create-medical-clearance', $user->role->permission);
     }
 
     /**
@@ -37,7 +37,7 @@ class MedicalClearancePolicy
      */
     public function update(User $user, MedicalClearance $medicalClearance): bool
     {
-        //
+        return in_array('edit-medical-clearance', $user->role->permission);
     }
 
     /**
@@ -45,7 +45,7 @@ class MedicalClearancePolicy
      */
     public function delete(User $user, MedicalClearance $medicalClearance): bool
     {
-        //
+        return in_array('delete-medical-clearance', $user->role->permission);
     }
 
     /**

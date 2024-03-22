@@ -21,7 +21,7 @@ class ServiceDescriptionPolicy
      */
     public function view(User $user, ServiceDescription $serviceDescription): bool
     {
-        //
+        return in_array('view-services-description', $user->role->permission);
     }
 
     /**
@@ -29,7 +29,7 @@ class ServiceDescriptionPolicy
      */
     public function create(User $user): bool
     {
-        //
+        return in_array('create-services-description', $user->role->permission);
     }
 
     /**
@@ -37,7 +37,7 @@ class ServiceDescriptionPolicy
      */
     public function update(User $user, ServiceDescription $serviceDescription): bool
     {
-        //
+        return in_array('edit-services-description', $user->role->permission);
     }
 
     /**
@@ -45,7 +45,7 @@ class ServiceDescriptionPolicy
      */
     public function delete(User $user, ServiceDescription $serviceDescription): bool
     {
-        //
+        return in_array('delete-services-description', $user->role->permission);//
     }
 
     /**

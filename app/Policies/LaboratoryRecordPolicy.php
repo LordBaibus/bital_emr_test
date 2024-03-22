@@ -21,7 +21,7 @@ class LaboratoryRecordPolicy
      */
     public function view(User $user, LaboratoryRecord $laboratoryRecord): bool
     {
-        //
+        return in_array('view-laboratory-record', $user->role->permission);
     }
 
     /**
@@ -29,7 +29,7 @@ class LaboratoryRecordPolicy
      */
     public function create(User $user): bool
     {
-        //
+        return in_array('create-laboratory-record', $user->role->permission);
     }
 
     /**
@@ -37,7 +37,7 @@ class LaboratoryRecordPolicy
      */
     public function update(User $user, LaboratoryRecord $laboratoryRecord): bool
     {
-        //
+        return in_array('update-laboratory-record', $user->role->permission);
     }
 
     /**
@@ -45,7 +45,7 @@ class LaboratoryRecordPolicy
      */
     public function delete(User $user, LaboratoryRecord $laboratoryRecord): bool
     {
-        //
+        return in_array('delete-laboratory-record', $user->role->permission);
     }
 
     /**

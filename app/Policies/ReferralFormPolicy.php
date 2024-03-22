@@ -21,7 +21,7 @@ class ReferralFormPolicy
      */
     public function view(User $user, ReferralForm $referralForm): bool
     {
-        //
+        return in_array('view-referral-form', $user->role->permission);
     }
 
     /**
@@ -29,7 +29,7 @@ class ReferralFormPolicy
      */
     public function create(User $user): bool
     {
-        //
+        return in_array('create-referral-form', $user->role->permission);
     }
 
     /**
@@ -37,7 +37,7 @@ class ReferralFormPolicy
      */
     public function update(User $user, ReferralForm $referralForm): bool
     {
-        //
+        return in_array('edit-referral-form', $user->role->permission);
     }
 
     /**
@@ -45,7 +45,7 @@ class ReferralFormPolicy
      */
     public function delete(User $user, ReferralForm $referralForm): bool
     {
-        //
+        return in_array('delete-referral-form', $user->role->permission);
     }
 
     /**

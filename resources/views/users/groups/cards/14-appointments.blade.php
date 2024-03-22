@@ -1,7 +1,7 @@
 <div class="card card-outline card-alphamed mb-0">
     <div class="card-header p-0">
         <button class="btn btn-sm w-100 text-left p-2" type="button" data-toggle="collapse" data-target="#appointment">
-            <span class="m-0 h6 font-weight-bold">Request Form : Appointment <span class="float-right font-weight-light">-- Click to view</span></span>
+            <span class="m-0 h6 font-weight-bold">Request Form : Appointment <span class="float-right font-weight-light" style="font-size: 0.8rem;">-- Click to view</span></span>
         </button>
     </div>
     <div class="card-body p-0">
@@ -14,7 +14,6 @@
                           <span class="input-group-text" id="view-appointment-sizing-sm"><i class="fas fa-cog"></i></span>
                         </div>
                         <select id="view-appointment-select" class="form-control" aria-label="appointment input view" aria-describedby="view-appointment-sizing-sm">
-                            <option disabled selected value="">Select</option>
                             <option @selected($errors->has('store') ? in_array('view-appointment', json_decode(old('permission'))) : false ) value="view">On</option>
                             <option @selected($errors->has('store') ? !in_array('view-appointment', json_decode(old('permission'))) : true ) value="Off">Off</option>
                         </select>

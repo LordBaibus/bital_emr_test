@@ -21,7 +21,7 @@ class AdmittingOrderPolicy
      */
     public function view(User $user, AdmittingOrder $admittingOrder): bool
     {
-        //
+        return in_array('view-admitting-order', $user->role->permission);
     }
 
     /**
@@ -29,7 +29,7 @@ class AdmittingOrderPolicy
      */
     public function create(User $user): bool
     {
-        //
+        return in_array('create-admitting-order', $user->role->permission);
     }
 
     /**
@@ -37,7 +37,7 @@ class AdmittingOrderPolicy
      */
     public function update(User $user, AdmittingOrder $admittingOrder): bool
     {
-        //
+        return in_array('edit-admitting-order', $user->role->permission);
     }
 
     /**
@@ -45,7 +45,7 @@ class AdmittingOrderPolicy
      */
     public function delete(User $user, AdmittingOrder $admittingOrder): bool
     {
-        //
+        return in_array('delete-admitting-order', $user->role->permission);
     }
 
     /**

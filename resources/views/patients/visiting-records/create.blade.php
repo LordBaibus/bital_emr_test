@@ -1,6 +1,6 @@
-<div class="modal fade" id="new-visit-record-modal" data-backdrop="static" keyboard="false" tab-index="-1">
+<div class="modal fade" id="new-visiting-record-modal" data-backdrop="static" keyboard="false" tab-index="-1">
     <div class="modal-dialog modal-dialog-scrollable">
-        <div class="modal-content">
+        <div class="modal-content text-left">
             <div class="modal-header bg-alphamed p-2 text-white align-items-center">
                 <h5 class="modal-title">New Visit Record</h5>
                 <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
@@ -59,12 +59,12 @@
                 <form id="new-visiting-record-form" method="POST" action="{{ route('visiting_records.save') }}">
                     @csrf
                     <div class="form-group row mb-1">
-                        <label for="visit_date" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Visit Date</label>
+                        <label for="visit-date" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Visit Date</label>
                         <div class="col-sm-6 input-group input-group-sm">
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-calendar"></i></span>
                             </div>
-                            <input type="text" id="visit_date" name="visit_date" required class="form-control @if($errors->has('store')) @error('date') is-invalid @enderror @endif" placeholder="mm/dd/yyyy" value="{{ $errors->has('store') ? old('date') : Carbon\Carbon::now()->format('m/d/Y') }}" autocomplete="off">
+                            <input type="text" id="visit-date" name="visit_date" required class="form-control @if($errors->has('store')) @error('date') is-invalid @enderror @endif" placeholder="mm/dd/yyyy" value="{{ $errors->has('store') ? old('date') : Carbon\Carbon::now()->format('m/d/Y') }}" autocomplete="off">
                         </div>
                     </div>
     
@@ -101,7 +101,7 @@
                                 </select>
                             </div>
                             <div class="col-auto px-0">
-                                <button type="button" class="btn btn-success btn-sm">
+                                <button type="button" class="btn btn-success btn-sm" onclick="addDiagnosis()">
                                     Add
                                 </button>
                             </div>
@@ -111,7 +111,7 @@
                                 </select>
                             </div>
                             <div class="col-auto px-0">
-                                <button type="button" class="btn btn-success btn-sm">
+                                <button type="button" class="btn btn-success btn-sm" onclick="addIcd10()">
                                     Add
                                 </button>
                             </div>

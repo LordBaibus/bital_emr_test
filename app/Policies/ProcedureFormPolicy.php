@@ -21,7 +21,7 @@ class ProcedureFormPolicy
      */
     public function view(User $user, ProcedureForm $procedureForm): bool
     {
-        //
+        return in_array('view-procedure-form', $user->role->permission);
     }
 
     /**
@@ -29,7 +29,7 @@ class ProcedureFormPolicy
      */
     public function create(User $user): bool
     {
-        //
+        return in_array('create-procedure-form', $user->role->permission);
     }
 
     /**
@@ -37,7 +37,7 @@ class ProcedureFormPolicy
      */
     public function update(User $user, ProcedureForm $procedureForm): bool
     {
-        //
+        return in_array('update-procedure-form', $user->role->permission);
     }
 
     /**
@@ -45,7 +45,7 @@ class ProcedureFormPolicy
      */
     public function delete(User $user, ProcedureForm $procedureForm): bool
     {
-        //
+        return in_array('delete-procedure-form', $user->role->permission);
     }
 
     /**

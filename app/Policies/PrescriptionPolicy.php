@@ -21,7 +21,7 @@ class PrescriptionPolicy
      */
     public function view(User $user, Prescription $prescription): bool
     {
-        //
+        return in_array('view-prescription', $user->role->permission);
     }
 
     /**
@@ -29,7 +29,7 @@ class PrescriptionPolicy
      */
     public function create(User $user): bool
     {
-        //
+        return in_array('create-prescription', $user->role->permission);
     }
 
     /**
@@ -37,7 +37,7 @@ class PrescriptionPolicy
      */
     public function update(User $user, Prescription $prescription): bool
     {
-        //
+        return in_array('edit-prescription', $user->role->permission);
     }
 
     /**
@@ -45,7 +45,7 @@ class PrescriptionPolicy
      */
     public function delete(User $user, Prescription $prescription): bool
     {
-        //
+        return in_array('delete-prescription', $user->role->permission);
     }
 
     /**

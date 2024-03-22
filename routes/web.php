@@ -73,8 +73,8 @@ Route::middleware('auth')->group(function(){
                 Route::get('index', 'index')->name('visiting_records.index');
                 Route::get('view/{patient}', 'show')->name('visiting_records.view');
                 Route::post('save', 'store')->can('create', VisitingRecord::class)->name('visiting_records.save');
-                Route::put('update/{visitinrecord}', 'update')->can('update', 'visitingrecord')->name('visiting_records.update');
-                Route::delete('delete/{visitingrecord}', 'destroy')->can('delete', 'visitingrecord')->name('visiting_records.delete');
+                Route::put('update/{visitingRecord}', 'update')->can('update', 'visitingRecord')->name('visiting_records.update');
+                Route::delete('delete/{visitinRrecord}', 'destroy')->can('delete', 'visitingRecord')->name('visiting_records.delete');
             });
         });
 
@@ -280,6 +280,10 @@ Route::middleware('auth')->group(function(){
         return view('settings');
     })->name('settings');
 
+
+    //retrieving icd10 data
+    Route::get('get-icd-10-codes', [VisitingRecordController::class, 'getIcd10Codes']);
+    Route::get('get-icd-10-descriptions', [VisitingRecordController::class, 'getIcd10Descriptions']);
 });
 
 
