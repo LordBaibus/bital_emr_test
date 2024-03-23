@@ -80,7 +80,7 @@
                         <table id="recordList" class="table table-sm table-responsive-md table-responsive-sm table-striped table-bordered nowrap">
                             <thead class="table-dark">
                                 <tr>
-                                    <th>Document Number</th>
+                                    <th>Document Code</th>
                                     <th>Surgeon</th>
                                     <th>Date Performed</th>
                                     <th>Action</th>

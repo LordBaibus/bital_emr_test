@@ -77,7 +77,15 @@ class VisitingRecordController extends Controller
      */
     public function update(VisitingRecordRequest $request, VisitingRecord $visitingRecord)
     {
-        //
+        $validated = $request->validated();
+
+        if($request->saving_option === 'new') {
+            $this->store($request);
+        } else {
+            $visitingRecord->update($validated);
+        }
+
+        return back();
     }
 
     /**

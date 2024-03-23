@@ -52,7 +52,7 @@
                             <div class="col-sm-6">
                                 <span class="bg-alphamed text-white p-1 font-weight-bold" style="letter-spacing: 1px;">
                                     <span class="bg-dark p-1 text-uppercase">Patient:</span>
-                                    {{ $patient->first_name . ' ' . $patient->middle_name . ' ' . $patient->last_name}}
+                                    {{ $patient->full_name }}
                                     <span class="bg-dark p-1 text-uppercase">Age:</span>
                                     @if($patient->birthdate->age < 1)
                                         @if($patient->birthdate->diffInMonths() < 1)
@@ -81,7 +81,7 @@
                         <table id="recordList" class="table table-sm table-responsive-md table-responsive-sm table-striped table-bordered nowrap">
                             <thead class="table-dark">
                                 <tr>
-                                    <th>Visit Number</th>
+                                    <th>Document Code</th>
                                     <th>Visit Date</th>
                                     <th>Assessment</th>
                                     <th>Remarks</th>
@@ -145,7 +145,7 @@
     $('#next-visit').datepicker()
     
     $('#diagnosis-select').select2({
-        dropdownParent: $('#new-visit-record-modal'),
+        dropdownParent: $('#new-visiting-record-modal'),
         width: 200,
         placeholder: 'Add diagnosis',
         ajax: {
@@ -167,7 +167,7 @@
     })
 
     $('#icd-10-select').select2({
-        dropdownParent: $('#new-visit-record-modal'),
+        dropdownParent: $('#new-visiting-record-modal'),
         width: 140,
         placeholder: 'Add ICD-10',
         ajax: {
@@ -210,19 +210,52 @@
 
     function sendUpdateVisitingRecord(recordId) {
         const updateVisitRecordForm = $(`#edit-visiting-record-form-${recordId}`)
-
+        
         updateVisitRecordForm.validate({
             errorPlacement: $.noop
         })
+
+        Swal.fire({
+            title: "Save as New or Update ?",
+            text: 'Do you want to save this record as new or update only ?',
+            icon: 'question',
+            showDenyButton: true,
+            showConfirmButton: true,
+            showCancelButton: true,
+            confirmButtonText: 'Save as New',
+            denyButtonText: 'Update',
+            confirmButtonColor: '#28a745',
+            denyButtonColor: '#007bff',
+            cancelButtonColor: '#dc3545',
+            allowOutsideClick: false,
+            focusCancel: true,
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $(`#saving-option-${recordId}`).val('new')
+
+                if(updateVisitRecordForm.valid()) {
+                    updateVisitRecordForm.submit()
+                } else {
+                    Toast.fire({
+                        icon: "error",
+                        title: "Please fill the necessary information!"
+                    })
+                }
+            } else if (result.isDenied) {
+                $(`#saving-option-${recordId}`).val('update')
+
+                if(updateVisitRecordForm.valid()) {
+                    updateVisitRecordForm.submit()
+                } else {
+                    Toast.fire({
+                        icon: "error",
+                        title: "Please fill the necessary information!"
+                    })
+                }
+            }
+        })
+
         
-        if(updateVisitRecordForm.valid()) {
-            updateVisitRecordForm.submit()
-        } else {
-            Toast.fire({
-                icon: "error",
-                title: "Please fill the necessary information!"
-            })
-        }
     }
 
     function editRecordModal(recordId) {

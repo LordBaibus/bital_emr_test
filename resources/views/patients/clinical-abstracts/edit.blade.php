@@ -55,7 +55,7 @@
                 <div class="row my-4 justify-content-center">
                     <h5 class="font-weight-bold"><u>CLINICAL ABSTRACT</u></h5>
                 </div>
-                <form id="edit-clinical-abstract-form-{{$record->id}}" method="POST" action="{{ route('clinical_abstracts.edit', $record) }}">
+                <form id="edit-clinical-abstract-form-{{$record->id}}" method="POST" action="{{ route('clinical_abstracts.update', $record) }}">
                     @csrf
                     @method('PUT')
                     <div class="form-group row g-2 mb-2">

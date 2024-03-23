@@ -77,7 +77,7 @@
                             </div>
                             <textarea type="text" id="subjective-{{$record->id}}" name="subjective" 
                                 class="form-control @if($errors->has('update')) @error('subjective') is-invalid @enderror @endif" 
-                                placeholder="Subjective" value="{{ $errors->has('update') ? old('subjective') : '' }}" required></textarea>
+                                placeholder="Subjective" value="{{ $errors->has('update') ? old('subjective') : $record->subjective }}" required>{{ $errors->has('update') ? old('subjective') : $record->subjective }}</textarea>
                         </div>
                     </div>
     
@@ -89,7 +89,7 @@
                             </div>
                             <textarea type="text" id="objective-{{$record->id}}" name="objective" 
                                 class="form-control @if($errors->has('update')) @error('objective') is-invalid @enderror @endif" 
-                                placeholder="Objective" value="{{ $errors->has('update') ? old('objective') : '' }}"></textarea>
+                                placeholder="Objective" value="{{ $errors->has('update') ? old('objective') : $record->objective }}">{{ $errors->has('update') ? old('objective') : $record->objective }}</textarea>
                         </div>
                     </div>
     
@@ -123,7 +123,7 @@
                             </div>
                             <textarea type="text" id="assessment-{{$record->id}}" name="assessment" 
                                 class="form-control @if($errors->has('update')) @error('assessment') is-invalid @enderror @endif" 
-                                placeholder="Assessment" value="{{ $errors->has('update') ? old('assessment') : '' }}"></textarea>
+                                placeholder="Assessment" value="{{ $errors->has('update') ? old('assessment') : $record->assessment }}">{{ $errors->has('update') ? old('assessment') : $record->assessment }}</textarea>
                         </div>
                     </div>
     
@@ -135,7 +135,7 @@
                             </div>
                             <textarea type="text" id="plan-{{$record->id}}" name="plan" 
                                 class="form-control @if($errors->has('update')) @error('plan') is-invalid @enderror @endif" 
-                                placeholder="Plan" value="{{ $errors->has('update') ? old('plan') : '' }}"></textarea>
+                                placeholder="Plan" value="{{ $errors->has('update') ? old('plan') : $record->plan }}">{{ $errors->has('update') ? old('plan') : $record->plan }}</textarea>
                         </div>
                     </div>
     
@@ -147,7 +147,7 @@
                             </div>
                             <textarea type="text" id="remarks-{{$record->id}}" name="remarks" 
                                 class="form-control @if($errors->has('update')) @error('remarks') is-invalid @enderror @endif" 
-                                placeholder="Remarks" value="{{ $errors->has('update') ? old('remarks') : '' }}"></textarea>
+                                placeholder="Remarks" value="{{ $errors->has('update') ? old('remarks') : $record->remarks }}">{{ $errors->has('update') ? old('remarks') : $record->remarks }}</textarea>
                         </div>
                     </div>
     
@@ -157,16 +157,18 @@
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-calendar"></i></span>
                             </div>
-                            <input type="text" id="next-visit-{{$record->id}}" name="next_visit" class="form-control @if($errors->has('update')) @error('next_visit') is-invalid @enderror @endif" placeholder="mm/dd/yyyy" value="{{ $errors->has('update') ? old('next_visit') : '' }}" autocomplete="off">
+                            <input type="text" id="next-visit-{{$record->id}}" name="next_visit" class="form-control @if($errors->has('update')) @error('next_visit') is-invalid @enderror @endif" placeholder="mm/dd/yyyy" value="{{ $errors->has('update') ? old('next_visit') : $record->next_visit }}" autocomplete="off">
                         </div>
                     </div>
 
                     <input type="hidden" name="patient" value="{{$patient->id}}">
+                    <input type="hidden" name="saving_option" id="saving-option-{{$record->id}}" value="">
+
                 </form>
 
             </div>
             <div class="modal-footer py-1">
-                <button onclick="sendUpdateVisitingRecord()" class="btn btn-success btn-sm">
+                <button onclick="sendUpdateVisitingRecord({{$record->id}})" class="btn btn-success btn-sm">
                     <i class="fas fa-check px-1"></i>
                     Save
                 </button>

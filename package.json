@@ -11,11 +11,6 @@
         "vite": "^5.0"
     },
     "dependencies": {
-        "bootstrap": "^4.6.2",
-        "datatables.net-bs4": "^2.0.2",
-        "jquery": "^3.5.1",
-        "popper.js": "^1.16.1",
-        "select2": "^4.1.0-rc.0",
         "sweetalert2": "^11.10.6"
     }
 }

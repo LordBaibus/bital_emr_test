@@ -2,7 +2,9 @@
 
 namespace App\Http\Requests\Patients;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rules\File;
 
 class LaboratoryRecordRequest extends FormRequest
 {
@@ -11,7 +13,7 @@ class LaboratoryRecordRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -21,8 +23,34 @@ class LaboratoryRecordRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
-        ];
+        if ($this->method() === 'POST') {
+            return [
+                'entry_date' => 'required|string',
+                'result' => 'sometimes|nullable|string',
+                'laboratory_image' => ['nullable', File::image()->max(16 * 1024)]
+            ];
+        } else if ($this->method() === 'PUT') {
+            return [
+                'entry_date' => 'required|string',
+                'result' => 'sometimes|nullable|string',
+                'laboratory_image' => ['nullable', File::image()->max(16 * 1024)]
+            ];
+        }
     }
+
+    protected function failedValidation(Validator $validator)
+    {
+        if($this->method() === 'POST') {
+            $validator->errors()->add(
+                'store',
+                'error saving'
+            );
+        } else if($this->method() === 'PUT') {
+            $validator->errors()->add(
+                'update',
+                $this->laboratoryRecord->id
+            );
+        }
+    }
+
 }

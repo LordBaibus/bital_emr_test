@@ -21,27 +21,7 @@
                         <span class="font-weight-bold">Age:</span>
                     </div>
                     <div class="col">
-                        @if($patient->birthdate->age < 1)
-                            @if($patient->birthdate->diffInMonths() < 1)
-                                @if ($patient->birthdate->diffInDays() < 2)
-                                    <span class="border-bottom border-dark text-wrap px-2">{{ number_format($patient->birthdate->diffInDays(), 0, '', '') }} day old</span>
-                                @else
-                                    <span class="border-bottom border-dark text-wrap px-2">{{ number_format($patient->birthdate->diffInDays(), 0, '', '') }} days old</span>
-                                @endif
-                            @else
-                                @if ($patient->birthdate->diffInMonths() < 2)
-                                    <span class="border-bottom border-dark text-wrap px-2">{{ number_format($patient->birthdate->diffInMonths(), 0, '', '') }} month old</span>
-                                @else
-                                    <span class="border-bottom border-dark text-wrap px-2">{{ number_format($patient->birthdate->diffInMonths(), 0, '', '') }} months old</span>
-                                @endif
-                            @endif
-                        @else
-                            @if($patient->birthdate->age < 2)
-                                <span class="border-bottom border-dark text-wrap px-2">{{ $patient->birthdate->age }} year old</span>
-                            @else
-                                <span class="border-bottom border-dark text-wrap px-2">{{ $patient->birthdate->age }} years old</span>
-                            @endif
-                        @endif
+                        <span class="border-bottom border-dark text-wrap px-2">{{ $patient->age }}</span>
                     </div>
                 </div>
                 <div class="row">

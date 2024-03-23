@@ -3,6 +3,8 @@
 namespace App\Models\Patients;
 
 use App\Models\DocumentCount;
+use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -42,6 +44,45 @@ class Patient extends Model
         return [
             'birthdate' => 'date'
         ];
+    }
+
+    protected function fullName(): Attribute
+    {
+        return Attribute::make(
+            get: fn(mixed $value, array $attribute) => $attribute['first_name'] . ' ' . $attribute['middle_name'] . ' ' . $attribute['last_name']
+        );
+    }
+
+    protected function age(): Attribute
+    {
+        return Attribute::make(
+            get: function(mixed $value, array $attribute) {
+
+                $birthdate = Carbon::parse($attribute['birthdate']);
+
+                if ($birthdate->age < 1) {
+                    if ($birthdate->diffInMonths() < 1) {
+                        if ($birthdate->diffInDays() < 2) {
+                            return number_format($birthdate->diffInDays(), 0, '', '') . ' day old';
+                        } else {
+                            return number_format($birthdate->diffInDays(), 0, '', '') . ' days old';
+                        }
+                    } else {
+                        if ($birthdate->diffInMonths() < 2) {
+                            return number_format($birthdate->diffInMonths(), 0, '', '') . ' month old';
+                        } else {
+                            return number_format($birthdate->diffInMonths(), 0, '', '') . ' months old';
+                        }
+                    }
+                } else {
+                    if ($birthdate->age < 2) {
+                        return $birthdate . ' year old';
+                    } else {
+                        return $birthdate . ' years old';
+                    }
+                }
+            }
+        );
     }
 
     public function documentCount(): HasOne

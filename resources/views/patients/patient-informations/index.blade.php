@@ -54,7 +54,7 @@
                                     <tr>
                                         <td>
                                             <a href="{{ route('patients.select', $patient) }}" class="patient-name text-dark">
-                                                {{ strtoupper($patient->first_name . ' ' . $patient->middle_name . ' ' . $patient->last_name) }}
+                                                {{ strtoupper($patient->full_name) }}
                                             </a>
                                         </td>
                                         <td>{{ $patient->birthdate->format('m/d/Y') }}</td>

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Patients\LaboratoryRecord;
 use App\Http\Requests\Patients\LaboratoryRecordRequest;
 use App\Models\Patients\Patient;
+use Carbon\Carbon;
 
 class LaboratoryRecordController extends Controller
 {
@@ -31,7 +32,32 @@ class LaboratoryRecordController extends Controller
      */
     public function store(LaboratoryRecordRequest $request)
     {
-        //
+        $year = Carbon::now()->format('Y');
+        $validated = $request->validated();
+        $patient = Patient::findOrFail($request->patient);
+        $count = $patient->documentCount->laboratory_record_count;
+
+        $validated['document_number'] = 'LR'.$year.str_pad($count + 1, 6, '0', STR_PAD_LEFT);
+
+        if (array_key_exists('laboratory_image', $validated)) {
+            $path = $validated['laboratory_image']->getRealPath();
+            $mimeType = $validated['laboratory_image']->getMimeType();
+            $imageToSave = file_get_contents($path);
+            $base64 = base64_encode($imageToSave);
+            $validated['laboratory_image'] = 'data:'.$mimeType.';base64,'.$base64;
+        }
+
+        $laboratoryRecord = LaboratoryRecord::make($validated);
+        $laboratoryRecord->patient()->associate($patient);
+        $laboratoryRecord->save();
+
+
+        $patient->documentCount()->update([
+            'laboratory_record_count' => $count + 1
+        ]);
+
+        return back();
+
     }
 
     /**
@@ -56,7 +82,19 @@ class LaboratoryRecordController extends Controller
      */
     public function update(LaboratoryRecordRequest $request, LaboratoryRecord $laboratoryRecord)
     {
-        //
+        $validated = $request->validated();
+
+        if (array_key_exists('laboratory_image', $validated)) {
+            $path = $validated['laboratory_image']->getRealPath();
+            $mimeType = $validated['laboratory_image']->getMimeType();
+            $imageToSave = file_get_contents($path);
+            $base64 = base64_encode($imageToSave);
+            $validated['laboratory_image'] = 'data:'.$mimeType.';base64,'.$base64;
+        }
+
+        $laboratoryRecord->update($validated);
+
+        return back();
     }
 
     /**
@@ -64,6 +102,8 @@ class LaboratoryRecordController extends Controller
      */
     public function destroy(LaboratoryRecord $laboratoryRecord)
     {
-        //
+        $laboratoryRecord->delete();
+
+        return back();
     }
 }

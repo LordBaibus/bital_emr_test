@@ -81,7 +81,7 @@
                         <table id="recordList" class="table table-sm table-responsive-md table-responsive-sm table-striped table-bordered nowrap">
                             <thead class="table-dark">
                                 <tr>
-                                    <th>Document Number</th>
+                                    <th>Document Code</th>
                                     <th>Date of Clearance</th>
                                     <th>Symptoms</th>
                                     <th>Diagnosis</th>
