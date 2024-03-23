@@ -12,7 +12,7 @@ class OperativeTechnique extends Model
     use HasFactory;
 
     protected $fillable = [
-        'document_number',
+        'record_number',
         'surgeon',
         'first_assistant_surgeon',
         'second_assistant_surgeon',

@@ -11,7 +11,7 @@ class PrescriptionRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -21,8 +21,43 @@ class PrescriptionRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
-        ];
+        if ($this->method() === 'POST') {
+            return [
+                'date_prescribed' => 'required|string',
+                'appointment_date' => 'sometimes|nullable|string',
+                'medication' => 'sometimes|nullable',
+                'quantity' => 'sometimes|nullable',
+                'am' => 'sometimes|nullable',
+                'nn' => 'sometimes|nullable',
+                'pm' => 'sometimes|nullable',
+                'bedtime' => 'sometimes|nullable',
+                'remarks' => 'sometimes|nullable',
+            ];
+        } else if ($this->method() === 'PUT') {
+            return [
+                'date_prescribed' => 'required|string',
+                'appointment_date' => 'sometimes|nullable|string',
+                'medication' => 'sometimes|nullable',
+                'quantity' => 'sometimes|nullable',
+                'am' => 'sometimes|nullable',
+                'nn' => 'sometimes|nullable',
+                'pm' => 'sometimes|nullable',
+                'bedtime' => 'sometimes|nullable',
+                'remarks' => 'sometimes|nullable',
+            ];
+        }
+    }
+
+    protected function prepareForValidation()
+    {
+        $this->merge([
+            'medication' => json_decode($this->medication),
+            'quantity' => json_decode($this->quantity),
+            'am' => json_decode($this->am),
+            'nn' => json_decode($this->nn),
+            'pm' => json_decode($this->pm),
+            'bedtime' => json_decode($this->bedtime),
+            'remarks' => json_decode($this->remarks)
+        ]);
     }
 }

@@ -76,9 +76,9 @@ class Patient extends Model
                     }
                 } else {
                     if ($birthdate->age < 2) {
-                        return $birthdate . ' year old';
+                        return $birthdate->age . ' year old';
                     } else {
-                        return $birthdate . ' years old';
+                        return $birthdate->age . ' years old';
                     }
                 }
             }

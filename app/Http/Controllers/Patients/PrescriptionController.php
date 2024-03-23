@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Patients\Prescription;
 use App\Http\Requests\Patients\PrescriptionRequest;
 use App\Models\Patients\Patient;
+use Carbon\Carbon;
 
 class PrescriptionController extends Controller
 {
@@ -31,7 +32,20 @@ class PrescriptionController extends Controller
      */
     public function store(PrescriptionRequest $request)
     {
-        //
+        $year = Carbon::now()->format('Y');
+        $validated = $request->validated();
+        $patient = Patient::findOrFail($request->patient);
+        $count = $patient->documentCount->prescription_count;
+
+        $validated['prescription_number'] = 'PR'.$year.str_pad($count + 1, 6, '0', STR_PAD_LEFT);
+
+        $patient->prescriptions()->create($validated);
+
+        $patient->documentCount()->update([
+            'prescription_count' => $count + 1
+        ]);
+
+        return back();
     }
 
     /**
@@ -64,6 +78,7 @@ class PrescriptionController extends Controller
      */
     public function destroy(Prescription $prescription)
     {
-        //
+        $prescription->delete();
+        return back();
     }
 }

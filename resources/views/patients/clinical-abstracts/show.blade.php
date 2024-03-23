@@ -81,7 +81,7 @@
                         <table id="recordList" class="table table-sm table-responsive-md table-responsive-sm table-striped table-bordered nowrap">
                             <thead class="table-dark">
                                 <tr>
-                                    <th>Document Code</th>
+                                    <th>Abstract Number</th>
                                     <th>Chief Complaint</th>
                                     <th>Admitting Diagnosis</th>
                                     <th>Action</th>

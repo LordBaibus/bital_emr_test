@@ -40,11 +40,9 @@ class OperativeTechniqueController extends Controller
 
         $count = $patient->documentCount->operative_technique_count;
 
-        $validated['document_number'] = 'OR' . $year . str_pad($count + 1, 6, '0', STR_PAD_LEFT);
+        $validated['record_number'] = 'OR' . $year . str_pad($count + 1, 6, '0', STR_PAD_LEFT);
 
-        $operativeTechnique = OperativeTechnique::make($validated);
-        $operativeTechnique->patient()->associate($patient);
-        $operativeTechnique->save();
+        $patient->operativeTechniques()->create($validated);
 
         $patient->documentCount()->update([
             'operative_technique_count' => $count + 1

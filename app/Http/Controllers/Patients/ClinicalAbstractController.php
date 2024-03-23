@@ -42,9 +42,7 @@ class ClinicalAbstractController extends Controller
 
         $validated['abstract_number'] = 'ABSTRACT' . $year . str_pad($count + 1, 6, '0', STR_PAD_LEFT);
 
-        $clinicalAbstract = ClinicalAbstract::make($validated);
-        $clinicalAbstract->patient()->associate($patient);
-        $clinicalAbstract->save();
+        $patient->clinicalAbstracts()->create($validated);
 
         $patient->documentCount()->update([
             'clinical_abstract_count' => $count + 1

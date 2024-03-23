@@ -11,7 +11,7 @@ class MedicalClearance extends Model
     use HasFactory;
 
     protected $fillable = [
-        'document_number',
+        'clearance_number',
         'date_of_clearance',
         'symptoms',
         'salient_features',

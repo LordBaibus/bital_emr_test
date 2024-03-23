@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('medical_clearances', function (Blueprint $table) {
             $table->id();
             $table->foreignId('patient_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();
-            $table->string('document_number');
+            $table->string('clearance_number');
             $table->date('date_of_clearance');
             $table->text('symptoms');
             $table->text('salient_features');

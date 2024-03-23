@@ -14,6 +14,16 @@ return new class extends Migration
         Schema::create('prescriptions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('patient_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();
+            $table->string('prescription_number');
+            $table->date('date_prescribed');
+            $table->date('appointment_date')->nullable();
+            $table->json('medication');
+            $table->json('quantity');
+            $table->json('am');
+            $table->json('nn');
+            $table->json('pm');
+            $table->json('bedtime');
+            $table->json('remarks');
             $table->timestamps();
         });
     }

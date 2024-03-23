@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('operative_techniques', function (Blueprint $table) {
             $table->id();
             $table->foreignId('patient_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();
-            $table->string('document_number');
+            $table->string('record_number');
             $table->string('surgeon');
             $table->string('first_assistant_surgeon')->nullable();
             $table->string('second_assistant_surgeon')->nullable();

@@ -42,9 +42,7 @@ class MedicalCertificateOutPatientController extends Controller
 
         $validated['certificate_number'] = 'MC' . $year . str_pad($count + 1, 6, '0', STR_PAD_LEFT);
 
-        $medicalCertificateOutPatient = MedicalCertificateOutPatient::make($validated);
-        $medicalCertificateOutPatient->patient()->associate($patient);
-        $medicalCertificateOutPatient->save();
+        $patient->medicalCertificateOutPatients()->create($validated);
 
         $patient->documentCount()->update([
             'medical_certificate_out_patient_count' => $count + 1

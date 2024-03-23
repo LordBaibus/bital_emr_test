@@ -37,7 +37,7 @@ class LaboratoryRecordController extends Controller
         $patient = Patient::findOrFail($request->patient);
         $count = $patient->documentCount->laboratory_record_count;
 
-        $validated['document_number'] = 'LR'.$year.str_pad($count + 1, 6, '0', STR_PAD_LEFT);
+        $validated['record_number'] = 'LR'.$year.str_pad($count + 1, 6, '0', STR_PAD_LEFT);
 
         if (array_key_exists('laboratory_image', $validated)) {
             $path = $validated['laboratory_image']->getRealPath();
@@ -47,10 +47,7 @@ class LaboratoryRecordController extends Controller
             $validated['laboratory_image'] = 'data:'.$mimeType.';base64,'.$base64;
         }
 
-        $laboratoryRecord = LaboratoryRecord::make($validated);
-        $laboratoryRecord->patient()->associate($patient);
-        $laboratoryRecord->save();
-
+        $patient->laboratoryRecords()->create($validated);
 
         $patient->documentCount()->update([
             'laboratory_record_count' => $count + 1

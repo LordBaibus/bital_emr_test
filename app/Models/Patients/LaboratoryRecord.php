@@ -11,7 +11,7 @@ class LaboratoryRecord extends Model
     use HasFactory;
 
     protected $fillable = [
-        'document_number',
+        'record_number',
         'entry_date',
         'result',
         'laboratory_image'

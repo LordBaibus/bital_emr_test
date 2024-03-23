@@ -40,7 +40,7 @@ class MedicalClearanceController extends Controller
 
         $count = $patient->documentCount->medical_clearance_count;
 
-        $validated['document_number'] = 'CL' . $year . str_pad($count + 1, 6, '0', STR_PAD_LEFT);
+        $validated['clearance_number'] = 'CL' . $year . str_pad($count + 1, 6, '0', STR_PAD_LEFT);
 
         $medicalClearance = MedicalClearance::make($validated);
         $medicalClearance->patient()->associate($patient);

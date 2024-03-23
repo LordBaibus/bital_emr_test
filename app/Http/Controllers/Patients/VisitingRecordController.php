@@ -44,9 +44,7 @@ class VisitingRecordController extends Controller
 
         $validated['visit_number'] = 'VR'. $year. str_pad($count + 1, 6, '0', STR_PAD_LEFT);
 
-        $visitingRecord = VisitingRecord::make($validated);
-        $visitingRecord->patient()->associate($patient);
-        $visitingRecord->save();
+        $patient->visitingRecords()->create($validated);
 
         $patient->documentCount()->update([
             'visiting_record_count' => $count + 1
