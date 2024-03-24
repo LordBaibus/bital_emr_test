@@ -36,13 +36,13 @@
                 <div class="card card-outline card-alphamed">
                     <div class="card-header py-2">
                         <button class="btn btn-sm btn-dark" 
-                            @if(auth()->user()->can('create', \App\Models\Patients\MedicalCertificateInPatient::class)) data-toggle="modal" data-target="#new-visit-record-modal" @else onclick="noAccess()" @endif>
+                            @can('create', \App\Models\Patients\MedicalCertificateInPatient::class) data-toggle="modal" data-target="#new-visit-record-modal" @else onclick="noAccess()" @endcan>
                             <i class="fas fa-plus-circle mx-1"></i>
                             {{ __('Add New Record') }}
                         </button>
-                        @if(auth()->user()->can('create', \App\Models\Patients\MedicalCertificateInPatient::class))
-                            @include('patients.medical-certificates.in-patient.create')
-                        @endif
+                        @can('create', \App\Models\Patients\MedicalCertificateInPatient::class)
+                            @include('patients.medical-certificates.in-patients.create')
+                        @endcan
                         <a href="{{ session()->has('patient') ? route('patients.index') : route('in_patients.index') }}" class="btn btn-light rounded-circle py-1 float-right">
                             <i class="fas fa-times"></i>
                         </a>
@@ -52,36 +52,16 @@
                             <div class="col-sm-6">
                                 <span class="bg-alphamed text-white p-1 font-weight-bold" style="letter-spacing: 1px;">
                                     <span class="bg-dark p-1 text-uppercase">Patient:</span>
-                                    {{ $patient->first_name . ' ' . $patient->middle_name . ' ' . $patient->last_name}}
+                                    {{ $patient->full_name }}
                                     <span class="bg-dark p-1 text-uppercase">Age:</span>
-                                    @if($patient->birthdate->age < 1)
-                                        @if($patient->birthdate->diffInMonths() < 1)
-                                            @if ($patient->birthdate->diffInDays() < 2)
-                                                {{ number_format($patient->birthdate->diffInDays(), 0, '', '') . ' day old' }}
-                                            @else
-                                                {{ number_format($patient->birthdate->diffInDays(), 0, '', '') . ' days old' }}
-                                            @endif
-                                        @else
-                                            @if ($patient->birthdate->diffInMonths() < 2)
-                                                {{ number_format($patient->birthdate->diffInMonths(), 0, '', '') . ' month old' }}
-                                            @else
-                                                {{ number_format($patient->birthdate->diffInMonths(), 0, '', '') . ' months old' }}
-                                            @endif
-                                        @endif
-                                    @else
-                                        @if($patient->birthdate->age < 2)
-                                            {{ $patient->birthdate->age . ' year old'}}
-                                        @else
-                                            {{ $patient->birthdate->age . ' years old'}}
-                                        @endif
-                                    @endif
+                                    {{ $patient->age }}
                                 </span>
                             </div>
                         </div>
                         <table id="recordList" class="table table-sm table-responsive-md table-responsive-sm table-striped table-bordered nowrap">
                             <thead class="table-dark">
                                 <tr>
-                                    <th>Document Code</th>
+                                    <th>Certificate Number</th>
                                     <th>Visit Date</th>
                                     <th>Assessment</th>
                                     <th>Remarks</th>
