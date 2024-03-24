@@ -74,7 +74,7 @@
                                             {{ $record->record_number }}
                                         </td>
                                         <td>{{ $record->surgeon }}</td>
-                                        <td>{{ $record->date_performed }}</td>
+                                        <td>{{ $record->date_performed ? $record->date_performed->format('m/d/Y') : '' }}</td>
                                         <td class="text-center">
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="View Record" type="button" class="btn btn-primary btn-sm" 
                                             onclick="@can('view', $record) viewOperativeTechniqueModal({{$record->id}}) @else noAccess() @endcan">
@@ -116,6 +116,8 @@
             order: [],
             columnDefs: [{ orderable: false, targets: 3,}]
         })
+
+        $('#date_performed').datepicker()
     })
 </script>
 <script>

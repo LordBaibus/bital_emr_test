@@ -83,9 +83,10 @@
                                             </button>
 
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 
-                                            onclick="@can('update', $record) editRecordModal({{$record->id}}) @else noAccess() @endcan">
+                                            onclick="@can('update', $record) editPrescriptionModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-edit"></i>
                                             </button>
+                                            @can('update', $record) @include('patients.prescriptions.edit') @endcan
 
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Delete Record" type="button" class="btn btn-danger btn-sm" 
                                             onclick="@can('delete', $record) deletePrescriptionModal({{$record->id}}) @else noAccess() @endcan">
@@ -120,10 +121,12 @@
     $('#date_prescribed').datepicker()
     $('#appointment_date').datepicker()
 
+    
+
 </script>
 <script>
 
-    function sendNewPrescription(recordId) {
+    function sendNewPrescription() {
         const newPrescriptionForm = $('#new-prescription-form')
 
         newPrescriptionForm.validate({
@@ -139,6 +142,62 @@
                 title: "Please fill the necessary information!"
             })
         }
+    }
+
+    function sendUpdatePrescription(recordId) {
+        const updatePrescriptionForm = $(`#edit-prescription-form-${recordId}`)
+        
+        updatePrescriptionForm.validate({
+            errorPlacement: $.noop
+        })
+
+        Swal.fire({
+            title: "Save as New or Update ?",
+            text: 'Do you want to save this record as new or update only ?',
+            icon: 'question',
+            showDenyButton: true,
+            showConfirmButton: true,
+            showCancelButton: true,
+            confirmButtonText: 'Save as New',
+            denyButtonText: 'Update',
+            confirmButtonColor: '#28a745',
+            denyButtonColor: '#007bff',
+            cancelButtonColor: '#dc3545',
+            allowOutsideClick: false,
+            focusCancel: true,
+        }).then((result) => {
+            if (result.isConfirmed) {
+                $(`#update-option-${recordId}`).val('new')
+                setUpdateValue(recordId)
+
+                if(updatePrescriptionForm.valid()) {
+                    updatePrescriptionForm.submit()
+                } else {
+                    Toast.fire({
+                        icon: "error",
+                        title: "Please fill the necessary information!"
+                    })
+                }
+            } else if (result.isDenied) {
+                $(`#update-option-${recordId}`).val('update')
+                setUpdateValue(recordId)
+                
+                if(updatePrescriptionForm.valid()) {
+                    updatePrescriptionForm.submit()
+                } else {
+                    Toast.fire({
+                        icon: "error",
+                        title: "Please fill the necessary information!"
+                    })
+                }
+            }
+        })
+    }
+
+    function editPrescriptionModal(recordId) {
+        $(`#edit-prescription-modal-${recordId}`).modal('show')
+        $(`#date_prescribed_${recordId}`).datepicker()
+        $(`#appointment_date_${recordId}`).datepicker()
     }
 
     function deletePrescriptionModal(recordId) {
@@ -207,6 +266,56 @@
         document.querySelector('#input-eve').value = JSON.stringify(pmArray)
         document.querySelector('#input-sleep').value = JSON.stringify(bedArray)
         document.querySelector('#input-rems').value = JSON.stringify(remarkArray)
+    }
+
+    function setUpdateValue(id) {
+        let meds = []
+        let qty = []
+        let amArray = []
+        let nnArray = []
+        let pmArray = []
+        let bedArray = []
+        let remarkArray = []
+
+        const newMeds = document.querySelector('#prescription-table-' + id).querySelectorAll('input[id*="meds"]');
+        const newQty = document.querySelector('#prescription-table-' + id).querySelectorAll('input[id*="qty"]');
+        const newAM = document.querySelector('#prescription-table-' + id).querySelectorAll('input[id*="editAM"]');
+        const newNN = document.querySelector('#prescription-table-' + id).querySelectorAll('input[id*="editNN"]');
+        const newPM = document.querySelector('#prescription-table-' + id).querySelectorAll('input[id*="editPM"]');
+        const newBedtime = document.querySelector('#prescription-table-' + id).querySelectorAll('input[id*="editBed"]');
+        const newRemarks = document.querySelector('#prescription-table-' + id).querySelectorAll('input[id*="editRemarks"]');
+
+        newMeds.forEach((element, index) => {
+            if(element.value !== '') {
+                meds.push(element.value)
+            }
+            if(newQty[index].value !== '') {
+                qty.push(newQty[index].value)
+            }
+            if(newAM[index].value !== '') {
+                amArray.push(newAM[index].value)
+            }
+            if(newNN[index].value !== '') {
+                nnArray.push(newNN[index].value)
+            }
+            if(newPM[index].value !== '') {
+                pmArray.push(newPM[index].value)
+            }
+            if(newBedtime[index].value !== '') {
+                bedArray.push(newBedtime[index].value)
+            }
+            if(newRemarks[index].value !== '') {
+                remarkArray.push(newRemarks[index].value)
+            }
+        });
+
+        document.querySelector('#input-meds-'+id).value = JSON.stringify(meds)
+        document.querySelector('#input-qty-'+id).value = JSON.stringify(qty)
+        document.querySelector('#input-morning-'+id).value = JSON.stringify(amArray)
+        document.querySelector('#input-noon-'+id).value = JSON.stringify(nnArray)
+        document.querySelector('#input-eve-'+id).value = JSON.stringify(pmArray)
+        document.querySelector('#input-sleep-'+id).value = JSON.stringify(bedArray)
+        document.querySelector('#input-rems-'+id).value = JSON.stringify(remarkArray)
     }
 
     let rowNumber = 2;
@@ -299,6 +408,98 @@
     function deleteRow(rowId) {
         const row = document.querySelector('#' + rowId);
         row.parentNode.removeChild(row);
+    }
+
+    function addUpdateRow(id) {
+        const table = document.querySelector('#prescription-table-' + id).getElementsByTagName('tbody')[0];
+        let rowNum = table.rows.length;
+
+        let newRow = table.insertRow(rowNum);
+        newRow.setAttribute('id', 'edited_row' + (rowNum + 1));
+
+        let icon = document.createElement('i');
+        icon.setAttribute('class', 'fas fa-trash');
+
+        let medication = document.createElement('input');
+        medication.setAttribute('class', 'form-control form-control-sm');
+        medication.setAttribute('type', 'text');
+        medication.setAttribute('id', 'meds' + (rowNum + 1));
+        medication.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
+
+        let quantity = document.createElement('input');
+        quantity.setAttribute('class', 'form-control form-control-sm');
+        quantity.setAttribute('type', 'text');
+        quantity.setAttribute('id', 'qty' + (rowNum + 1));
+        quantity.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
+        
+        let am = document.createElement('input');
+        am.setAttribute('class', 'form-control form-control-sm');
+        am.setAttribute('type', 'text');
+        am.setAttribute('id', 'editAM' + (rowNum + 1));
+        am.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
+        
+        let nn = document.createElement('input');
+        nn.setAttribute('class', 'form-control form-control-sm');
+        nn.setAttribute('type', 'text');
+        nn.setAttribute('id', 'editNN' + (rowNum + 1));
+        nn.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
+        
+        let pm = document.createElement('input');
+        pm.setAttribute('class', 'form-control form-control-sm');
+        pm.setAttribute('type', 'text');
+        pm.setAttribute('id', 'editPM' + (rowNum + 1));
+        pm.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
+        
+
+        let bedtime = document.createElement('input');
+        bedtime.setAttribute('class', 'form-control form-control-sm');
+        bedtime.setAttribute('type', 'text');
+        bedtime.setAttribute('id', 'editBed' + (rowNum + 1));
+        bedtime.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
+        
+        let remarks = document.createElement('input');
+        remarks.setAttribute('class', 'form-control form-control-sm');
+        remarks.setAttribute('type', 'text');
+        remarks.setAttribute('id', 'editRemarks' + (rowNum + 1));
+        remarks.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
+
+        let action = document.createElement('button');
+        action.setAttribute('class', 'btn btn-sm btn-danger');
+        action.setAttribute('type', 'button');
+        action.setAttribute('onclick', "deleteUpdateRow('edited_row" + (rowNum + 1) + "', " + id + ")");
+        action.appendChild(icon);
+        
+        let currentCell = newRow.insertCell(-1);
+        currentCell.appendChild(medication);
+
+        currentCell = newRow.insertCell(-1);
+        currentCell.appendChild(quantity);
+
+        currentCell = newRow.insertCell(-1);
+        currentCell.appendChild(am);
+
+        currentCell = newRow.insertCell(-1);
+        currentCell.appendChild(nn);
+
+        currentCell = newRow.insertCell(-1);
+        currentCell.appendChild(pm);
+
+        currentCell = newRow.insertCell(-1);
+        currentCell.appendChild(bedtime);
+
+        currentCell = newRow.insertCell(-1);
+        currentCell.appendChild(remarks);
+
+        currentCell = newRow.insertCell(-1);
+        currentCell.appendChild(action);
+
+        rowNumber++;
+
+    }
+
+    function deleteUpdateRow(rowId, tableId) {
+        const tableRow = document.querySelector('#prescription-table-' + tableId + ' tr[id="'+rowId+'"]');
+        tableRow.remove();
     }
 </script>
 @endsection

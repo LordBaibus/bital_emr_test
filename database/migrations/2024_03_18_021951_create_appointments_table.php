@@ -14,6 +14,11 @@ return new class extends Migration
         Schema::create('appointments', function (Blueprint $table) {
             $table->id();
             $table->foreignId('patient_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();
+            $table->string('appointment_number');
+            $table->string('appointment_for');
+            $table->date('appointment_date');
+            $table->time('appointment_start');
+            $table->time('appointment_end');
             $table->timestamps();
         });
     }

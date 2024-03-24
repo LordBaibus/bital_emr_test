@@ -53,3 +53,21 @@
 #ui-datepicker-div {
     z-index: 2000 !important;
 }
+
+.fc-header-toolbar .fc-dayGridMonthCustom-button, 
+.fc-header-toolbar .fc-timeGridWeekCustom-button,  
+.fc-header-toolbar .fc-timeGridDayCustom-button,
+.fc-header-toolbar .fc-prev-button,
+.fc-header-toolbar .fc-next-button,
+.fc-header-toolbar .fc-addEventButton-button {
+    border-color: #ad3029;
+    background-color: #ad3029;
+}
+
+.fc-header-toolbar .btn-group {
+    gap: 5px;
+}
+
+.fc .fc-daygrid-day.fc-day-today {
+    background-color: #e7d2cc;
+}

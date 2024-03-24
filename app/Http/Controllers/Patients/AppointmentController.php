@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Patients\Appointment;
 use App\Http\Requests\Patients\AppointmentRequest;
 use App\Models\Patients\Patient;
+use Carbon\Carbon;
 
 class AppointmentController extends Controller
 {
@@ -31,7 +32,20 @@ class AppointmentController extends Controller
      */
     public function store(AppointmentRequest $request)
     {
-        //
+        $year = Carbon::now()->format('Y');
+        $validated = $request->validated();
+        $patient = Patient::findOrFail($request->patient);
+        $count = $patient->documentCount->appointment_count;
+
+        $validated['appointment_number'] = 'APT'.$year.str_pad($count + 1, 6, '0', STR_PAD_LEFT);
+
+        $patient->appointments()->create($validated);
+
+        $patient->documentCount()->update([
+            'appointment_count' => $count + 1
+        ]);
+
+        return back();
     }
 
     /**
@@ -56,7 +70,11 @@ class AppointmentController extends Controller
      */
     public function update(AppointmentRequest $request, Appointment $appointment)
     {
-        //
+        $validated = $request->validated();
+
+        $appointment->update($validated);
+
+        return back();
     }
 
     /**
@@ -64,6 +82,9 @@ class AppointmentController extends Controller
      */
     public function destroy(Appointment $appointment)
     {
-        //
+        $appointment->delete();
+
+        return back();
     }
+
 }

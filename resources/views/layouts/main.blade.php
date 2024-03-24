@@ -3,6 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- CSRF Token -->
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    
     <title>{{ config('app.name') }}</title>
     <link rel="icon" type="image/x-icon" href="{{ asset('images/AlphamedLogo.png') }}">
 
@@ -115,6 +118,8 @@
 <script src="{{ asset('adminlte/plugins/datatables/jquery.dataTables.js') }}"></script>
 <script src="{{ asset('adminlte/plugins/datatables-bs4/js/dataTables.bootstrap4.js') }}"></script>
 <script src="{{ asset('adminlte/plugins/select2/js/select2.full.js') }}"></script>
+<script src="{{ asset('adminlte/plugins/fullcalendar/dist/index.global.js') }}"></script>
+<script src="{{ asset('adminlte/plugins/fullcalendar/packages/bootstrap4/index.global.js') }}"></script>
 
 @vite('resources/js/app.js')
 

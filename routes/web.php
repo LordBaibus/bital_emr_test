@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Patients\AdmittingOrderController;
 use App\Http\Controllers\Patients\AppointmentController;
 use App\Http\Controllers\Patients\BillingController;
@@ -47,9 +48,11 @@ use Illuminate\Support\Facades\Route;
 Route::middleware('auth')->group(function(){
 
     //Dashboard default route
-    Route::get('/', function(){
-        return view('dashboard');
-    })->name('dashboard');
+    Route::controller(DashboardController::class)->group(function() {
+        Route::get('/', 'index')->name('dashboard');
+        Route::get('get-appointments', 'getAppointments');
+        Route::post('set-session/{id}', 'setPatient');
+    });
 
     //Patient Information routes
     Route::prefix('patients')->group(function() {
@@ -221,6 +224,7 @@ Route::middleware('auth')->group(function(){
                 Route::post('save', 'store')->can('create', Appointment::class)->name('appointments.save');
                 Route::put('update/{appointment}', 'update')->can('update', 'appointment')->name('appointments.update');
                 Route::delete('delete/{appointment}', 'destroy')->can('delete', 'appointment')->name('appointments.delete');
+                Route::post('/save-from-dashboard', 'saveFromDashboard')->name('appointments.dashboard_save');
             });
         });
 
@@ -281,9 +285,12 @@ Route::middleware('auth')->group(function(){
     })->name('settings');
 
 
-    //retrieving icd10 data
-    Route::get('get-icd-10-codes', [VisitingRecordController::class, 'getIcd10Codes']);
-    Route::get('get-icd-10-descriptions', [VisitingRecordController::class, 'getIcd10Descriptions']);
+    //retrieving data from controllers
+    Route::controller(VisitingRecordController::class)->group(function() {
+        Route::get('get-icd-10-codes', 'getIcd10Codes');
+        Route::get('get-icd-10-descriptions', 'getIcd10Descriptions');
+    });
+    
 });
 
 

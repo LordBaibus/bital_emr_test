@@ -370,7 +370,7 @@
                             <i class="fas fa-check pr-2"></i>
                             Save
                         </button>
-                        <a href="{{ route('patients.index') }}" class="btn btn-danger btn-sm px-3 mx-2" form="new-patient-form">
+                        <a href="{{ str_contains(url()->previous(), 'patients') ? route('patients.index') : route('dashboard') }}" class="btn btn-danger btn-sm px-3 mx-2" form="new-patient-form">
                             <i class="fas fa-times pr-2"></i>
                             Cancel
                         </a>

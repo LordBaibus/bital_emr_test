@@ -99,8 +99,6 @@ class PatientController extends Controller
 
     public function select(Patient $patient)
     {
-        //$patientName = $patient->first_name . ' ' . $patient->middle_name . ' ' . $patient->last_name;
-
         session(['patient' => $patient]);
 
         return back();

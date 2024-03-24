@@ -70,7 +70,15 @@ class PrescriptionController extends Controller
      */
     public function update(PrescriptionRequest $request, Prescription $prescription)
     {
-        //
+        $validated = $request->validated();
+
+        if($request->update_option === 'new') {
+            $this->store($request);
+        } else {
+            $prescription->update($validated);
+        }
+
+        return back();
     }
 
     /**

@@ -8,6 +8,33 @@
                 </button>
             </div>
             <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="font-weight-bold">Name:</span>
+                    </div>
+                    <div class="col">
+                        <span class="border-bottom border-dark text-wrap px-2"> {{ $patient->full_name }} </span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="font-weight-bold">Age:</span>
+                    </div>
+                    <div class="col">
+                        <span class="border-bottom border-dark text-wrap px-2">{{ $patient->age }}</span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-2">
+                        <span class="font-weight-bold">Address:</span>
+                    </div>
+                    <div class="col">
+                        <span class="border-bottom border-dark px-2"> {{ $patient->address }} </span>
+                    </div>
+                </div>
+                <div class="row my-4 justify-content-center">
+                    <h5 class="font-weight-bold"><u>PRESCRIPTIONS</u></h5>
+                </div>
                 <form id="new-prescription-form" method="POST" action="{{ route('prescriptions.save') }}" autocomplete="on">
                     @csrf
 

@@ -36,7 +36,7 @@
                 <div class="card card-outline card-alphamed">
                     <div class="card-header py-2">
                         <button class="btn btn-sm btn-dark" 
-                            @if(auth()->user()->can('create', \App\Models\Patients\Appointment::class)) data-toggle="modal" data-target="#new-visit-record-modal" @else onclick="noAccess()" @endif>
+                            @if(auth()->user()->can('create', \App\Models\Patients\Appointment::class)) data-toggle="modal" data-target="#new-appointment-modal" @else onclick="noAccess()" @endif>
                             <i class="fas fa-plus-circle mx-1"></i>
                             {{ __('Add New Record') }}
                         </button>
@@ -52,39 +52,19 @@
                             <div class="col-sm-6">
                                 <span class="bg-alphamed text-white p-1 font-weight-bold" style="letter-spacing: 1px;">
                                     <span class="bg-dark p-1 text-uppercase">Patient:</span>
-                                    {{ $patient->first_name . ' ' . $patient->middle_name . ' ' . $patient->last_name}}
+                                    {{ $patient->full_name }}
                                     <span class="bg-dark p-1 text-uppercase">Age:</span>
-                                    @if($patient->birthdate->age < 1)
-                                        @if($patient->birthdate->diffInMonths() < 1)
-                                            @if ($patient->birthdate->diffInDays() < 2)
-                                                {{ number_format($patient->birthdate->diffInDays(), 0, '', '') . ' day old' }}
-                                            @else
-                                                {{ number_format($patient->birthdate->diffInDays(), 0, '', '') . ' days old' }}
-                                            @endif
-                                        @else
-                                            @if ($patient->birthdate->diffInMonths() < 2)
-                                                {{ number_format($patient->birthdate->diffInMonths(), 0, '', '') . ' month old' }}
-                                            @else
-                                                {{ number_format($patient->birthdate->diffInMonths(), 0, '', '') . ' months old' }}
-                                            @endif
-                                        @endif
-                                    @else
-                                        @if($patient->birthdate->age < 2)
-                                            {{ $patient->birthdate->age . ' year old'}}
-                                        @else
-                                            {{ $patient->birthdate->age . ' years old'}}
-                                        @endif
-                                    @endif
+                                    {{ $patient->age }}
                                 </span>
                             </div>
                         </div>
                         <table id="recordList" class="table table-sm table-responsive-md table-responsive-sm table-striped table-bordered nowrap">
                             <thead class="table-dark">
                                 <tr>
-                                    <th>Document Code</th>
-                                    <th>Visit Date</th>
-                                    <th>Assessment</th>
-                                    <th>Remarks</th>
+                                    <th>Appointment Number</th>
+                                    <th>Appointment For</th>
+                                    <th>Appointment Date</th>
+                                    <th>Appointment Time</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -93,21 +73,30 @@
                                     <tr>
                                         <td>
                                             <i class="fas fa-print mx-2"></i>
-                                            {{ $record->visit_number }}
+                                            {{ $record->appointment_number }}
                                         </td>
-                                        <td>{{ $record->visit_date->format('m/d/Y') }}</td>
-                                        <td>{{ $record->assessment }}</td>
-                                        <td>{{ $record->remarks }}</td>
+                                        <td>{{ $record->appointment_for }}</td>
+                                        <td>{{ $record->appointment_date->format('m/d/Y') }}</td>
+                                        <td>{{ $record->appointment_time }}</td>
                                         <td class="text-center">
+                                            <button data-toggle="tooltip" data-placement="bottom" data-title="View Record" type="button" class="btn btn-primary btn-sm" 
+                                            onclick="@can('view', $record) viewAppointmentModal({{$record->id}}) @else noAccess() @endcan">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            @can('view', $record) @include('patients.appointments.view') @endcan
+
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 
-                                            onclick="@can('update', $record) editRecordModal({{$record->id}}) @else noAccess() @endcan">
+                                            onclick="@can('update', $record) editAppointmentModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-edit"></i>
                                             </button>
+                                            @can('update', $record) @include('patients.appointments.edit') @endcan
 
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Delete Record" type="button" class="btn btn-danger btn-sm" 
-                                            onclick="@can('delete', $record) deleteRecordModal({{$record->id}}) @else noAccess() @endcan">
+                                            onclick="@can('delete', $record) deleteAppointmentModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-trash"></i>
                                             </button>
+                                            @can('delete', $record) @include('patients.appointments.delete') @endcan
+
                                         </td>
                                     </tr>
                                 @endforeach
@@ -138,21 +127,60 @@
 
 </script>
 <script>
-    function sendNewVisitingRecord(recordId) {
-        const newVisitRecordForm = $('#new-visiting-record-form')
+    function sendNewAppointment() {
+        const newAppointmentForm = $('#new-appointment-form')
 
-        newVisitRecordForm.validate({
+        newAppointmentForm.validate({
             errorPlacement: $.noop
         })
         
-        if(newVisitRecordForm.valid()) {
-            newVisitRecordForm.submit()
+        if(newAppointmentForm.valid()) {
+            newAppointmentForm.submit()
         } else {
             Toast.fire({
                 icon: "error",
                 title: "Please fill the necessary information!"
             })
         }
+    }
+
+    function sendUpdateAppointment(recordId) {
+        const updateAppointmentForm = $(`#edit-appointment-form-${recordId}`)
+
+        updateAppointmentForm.validate({
+            errorPlacement: $.noop
+        })
+        
+        if(updateAppointmentForm.valid()) {
+            updateAppointmentForm.submit()
+        } else {
+            Toast.fire({
+                icon: "error",
+                title: "Please fill the necessary information!"
+            })
+        }
+    }
+
+    function editAppointmentModal(recordId) {
+        $(`#edit-appointment-modal-${recordId}`).modal('show')
+    }
+
+    function deleteAppointmentModal(recordId) {
+        Swal.fire({
+            title: 'Delete Record?',
+            icon: 'warning',
+            text: 'Are you sure you want to delete this appointment record?',
+            allowOutsideClick: false,
+            showConfirmButton: true,
+            confirmButtonText: 'Delete',
+            confirmButtonColor: '#dc3545',
+            showCancelButton: true,
+            focusCancel: true,
+        }).then(result => {
+            if(result.isConfirmed) {
+                $(`#delete-appointment-form-${recordId}`).submit()
+            }
+        })
     }
 </script>
 @endsection
