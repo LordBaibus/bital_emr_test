@@ -73,7 +73,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row mt-2" style="max-height: 450px; overflow-y: auto;">
+                    <div class="row mt-2" style="max-height: 350px; overflow-y: auto;">
                         <table class="table table-sm table-bordered table-striped text-start" id="prescription-table" style="font-size: 0.9rem;">
                             <thead class="table-dark" style="position: sticky; top: 0; left: 0; right: 0; margin: 0;">
                                 <tr>
@@ -90,25 +90,25 @@
                             <tbody>
                                 <tr id="row1">
                                     <td>
-                                        <input class="form-control form-control-sm" type="text" id="medication" oninput="this.value = this.value.toUpperCase()">
+                                        <input class="form-control form-control-sm" type="text" name="medinput" id="medication" oninput="this.value = this.value.toUpperCase()">
                                     </td>
                                     <td>
-                                        <input class="form-control form-control-sm" type="text" id="quantity" oninput="this.value = this.value.toUpperCase()">
+                                        <input class="form-control form-control-sm" type="text" name="qtyinput" id="quantity" oninput="this.value = this.value.toUpperCase()">
                                     </td>
                                     <td>
-                                        <input class="form-control form-control-sm" type="text" id="am" oninput="this.value = this.value.toUpperCase()">
+                                        <input class="form-control form-control-sm" type="text" name="aminput" id="am" oninput="this.value = this.value.toUpperCase()">
                                     </td>
                                     <td>
-                                        <input class="form-control form-control-sm" type="text" id="nn" oninput="this.value = this.value.toUpperCase()">
+                                        <input class="form-control form-control-sm" type="text" name="nninput" id="nn" oninput="this.value = this.value.toUpperCase()">
                                     </td>
                                     <td>
-                                        <input class="form-control form-control-sm" type="text" id="pm" oninput="this.value = this.value.toUpperCase()">
+                                        <input class="form-control form-control-sm" type="text" name="pminput" id="pm" oninput="this.value = this.value.toUpperCase()">
                                     </td>
                                     <td>
-                                        <input class="form-control form-control-sm" type="text" id="bedtime" oninput="this.value = this.value.toUpperCase()">
+                                        <input class="form-control form-control-sm" type="text" name="bedinput" id="bedtime" oninput="this.value = this.value.toUpperCase()">
                                     </td>
                                     <td>
-                                        <input class="form-control form-control-sm" type="text" id="remarks" oninput="this.value = this.value.toUpperCase()">
+                                        <input class="form-control form-control-sm" type="text" name="remarksinput" id="remarks" oninput="this.value = this.value.toUpperCase()">
                                     </td>
                                     <td>
                                         <button type="button" class="btn btn-sm btn-danger w-auto" onclick="deleteRow('row1')">

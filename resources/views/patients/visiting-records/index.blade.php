@@ -1,7 +1,5 @@
 @extends('layouts.main')
 
-
-
 @section('content')
 <div class="content-header p-2">
     <div class="container-fluid">

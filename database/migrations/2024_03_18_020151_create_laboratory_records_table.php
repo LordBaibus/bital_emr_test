@@ -22,7 +22,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        DB::statement('ALTER TABLE laboratory_records MODIFY COLUMN laboratory_image MEDIUMBLOB');
+        DB::statement('ALTER TABLE laboratory_records MODIFY COLUMN laboratory_image LONGBLOB');
     }
 
     /**

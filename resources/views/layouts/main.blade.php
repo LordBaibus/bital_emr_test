@@ -126,12 +126,12 @@
 @yield('scripts')
 <script type="module">
     $(function() {
-        jQuery('li[data-toggle="tooltip"], #remove-btn').tooltip({
+        $('li[data-toggle="tooltip"], #remove-btn').tooltip({
             container: '.navbar',
             trigger: 'hover'
         })
 
-        jQuery('button[data-toggle="tooltip"], a[data-toggle="tooltip"]').tooltip({
+        $('button[data-toggle="tooltip"], a[data-toggle="tooltip"]').tooltip({
             container: '.table',
             trigger: 'hover'
         })

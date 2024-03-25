@@ -13,7 +13,9 @@ class ServiceDescriptionController extends Controller
      */
     public function index()
     {
-        //
+        $servicesDescription = ServiceDescription::latest()->get();
+
+        return view('references.service-description.index', compact('servicesDescription'));
     }
 
     /**

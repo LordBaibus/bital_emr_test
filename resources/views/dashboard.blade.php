@@ -17,32 +17,63 @@
                     </button>
                 </div>
                 <div class="modal-body">
-                    <form id="new-appointment-form" method="POST" action="{{ route('appointments.dashboard_save')}}">
+                    <div class="row my-2 justify-content-center">
+                        <h5 class="font-weight-bold"><u>APPOINTMENT</u></h5>
+                    </div>
+    
+                    <form id="new-appointment-form" method="POST" action="{{ route('appointments.save')}}">
                         @csrf
-
                         <label class="d-block fw-bold" for="patient">Patient:</label>
                         <select class="form-cntrol form-control-sm" name="patient" id="patient">
                             <option></option>
                             @foreach ($patients as $patient)
-                                <option value="{{ $patient->id }}">{{ Str::upper($patient->full_name) }}</option>
+                                <option value="{{ $patient->id }}">{{ strtoupper($patient->full_name) }}</option>
                             @endforeach
                         </select>
-
+                        
                         <a role="button" class="btn btn-sm btn-dark" href="{{ route('patients.create') }}">
                             Add New Patient
                         </a>
-
-                        <label class="mt-3 d-block font-weight-bold" for="appointment_name">Appointment For:</label>
-                        <input class="form-control form-control-sm" type="text" name="appointment_name" id="appointment_name">
-
-                        <label class="mt-3 d-block font-weight-bold" for="appointment_date">Appointment Date:</label>
-                        <input class="form-control form-control-sm" type="text" name="appointment_date" id="appointment_date" value="{{Carbon\Carbon::now()->format('m/d/Y')}}">
-
-                        <label class="mt-3 d-block font-weight-bold" for="appointment_start_time">From:</label>
-                        <input class="form-control form-control-sm" type="time" name="appointment_start_time" id="appointment_start_time" value="{{Carbon\Carbon::now()->format('H:i')}}">
-
-                        <label class="mt-3 d-block font-weight-bold" for="appointment_end_time">To:</label>
-                        <input class="form-control form-control-sm" type="time" name="appointment_end_time" id="appointment_end_time">
+    
+                        <div class="form-group row mb-2">
+                            <label for="appointment_for" class="col-sm-5 col-form-label col-form-label-sm"><span class="text-danger">*</span> Appointment For:</label>
+                            <div class="col-sm-12 input-group input-group-sm">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-file"></i></span>
+                                </div>
+                                <input type="text" id="appointment_for" name="appointment_for" required class="form-control @if($errors->has('store')) @error('appointment_for') is-invalid @enderror @endif" placeholder="Appointment For" value="{{ $errors->has('store') ? old('appointment_for') : '' }}">
+                            </div>
+                        </div>
+    
+                        <div class="form-group row mb-2">
+                            <label for="appointment_date" class="col-sm-5 col-form-label col-form-label-sm"><span class="text-danger">*</span> Appointment Date:</label>
+                            <div class="col-sm-12 input-group input-group-sm">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                </div>
+                                <input type="text" id="appointment_date" name="appointment_date" required class="form-control @if($errors->has('store')) @error('appointment_date') is-invalid @enderror @endif" placeholder="mm/dd/yy" value="{{ $errors->has('store') ? old('appointment_date') : Carbon\Carbon::now()->format('m/d/Y') }}">
+                            </div>
+                        </div>
+    
+                        <div class="form-group row mb-2">
+                            <label for="appointment_start" class="col-sm-5 col-form-label col-form-label-sm"><span class="text-danger">*</span> Appointment Start:</label>
+                            <div class="col-sm-12 input-group input-group-sm">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                </div>
+                                <input type="time" id="appointment_start" name="appointment_start" required class="form-control @if($errors->has('store')) @error('appointment_start') is-invalid @enderror @endif"  value="{{ $errors->has('store') ? old('appointment_start') : Carbon\Carbon::now()->format('H:i') }}">
+                            </div>
+                        </div>
+    
+                        <div class="form-group row mb-2">
+                            <label for="appointment_end" class="col-sm-5 col-form-label col-form-label-sm"><span class="text-danger">*</span> Appointment End:</label>
+                            <div class="col-sm-12 input-group input-group-sm">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                </div>
+                                <input type="time" id="appointment_end" name="appointment_end" required class="form-control @if($errors->has('store')) @error('appointment_end') is-invalid @enderror @endif"  value="{{ $errors->has('store') ? old('appointment_end') : Carbon\Carbon::now()->addMinutes(5)->format('H:i') }}">
+                            </div>
+                        </div>
                     </form>
                 </div>
                 <div class="modal-footer py-1">
@@ -119,6 +150,7 @@
                     }
                 },
                 timeGridDay: {
+                    eventMinHeight: 20,
                     eventClick: function(info) {
                         info.jsEvent.preventDefault()
                         $.ajax({
@@ -143,10 +175,6 @@
             events: {
                 url: '/get-appointments',
             }
-            // eventClick: function(info) {
-            //     calendar.changeView('dayGridDay', info.event.start)
-            //     $('.popover').remove();
-            // }
             
         })
 

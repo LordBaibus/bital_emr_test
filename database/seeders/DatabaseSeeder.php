@@ -5,6 +5,7 @@ namespace Database\Seeders;
 // use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
@@ -70,5 +71,31 @@ class DatabaseSeeder extends Seeder
         foreach($chunks as $chunk) {
             DB::table('icd10_codes')->insert($chunk->toArray());
         }
+
+        $data = [
+            'stamp_information' => [
+                'stamp_title' => 'Alvin G. Penafiel, MD, MHA, FPCP, FPCCP',
+                'stamp_info' => 'Pulmonary Medicine and Critical Care',
+                'prc_license' => 'N/A',
+                'phic_accreditation' => 'N/A',
+                'ptr' => 'N/A',
+                's2' => 'N/A'
+            ],
+            'logo1_image' => '',
+            'logo2_image' => '',
+            'header_report' => [
+                'header_title' => 'Alvin G. Penafiel, MD, MHA, FPCP, FPCCP',
+                'header_sub' => 'Pulmonary Medicine and Critical Care'
+            ]
+        ];
+
+        $filepath = base_path() . '/public/images/AlphamedLogo.png';
+        $imageToSave = File::get($filepath);
+        $mimeType = File::mimeType($filepath);
+        $base64 = base64_encode($imageToSave);
+        $data['logo1_image'] = 'data:'.$mimeType.';base64,'.$base64;
+        $data['logo2_image'] = 'data:'.$mimeType.';base64,'.$base64;
+
+        \App\Models\Setting::create($data);
     }
 }

@@ -54,4 +54,5 @@ class DashboardController extends Controller
 
         session(['patient' => $patient]);
     }
+
 }

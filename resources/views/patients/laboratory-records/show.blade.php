@@ -78,7 +78,7 @@
                                         <td>{{ $record->result }}</td>
                                         <td class="text-center">
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="View Record" type="button" class="btn btn-primary btn-sm" 
-                                            onclick="@can('view', $record) viewClinicalAbstractModal({{$record->id}}) @else noAccess() @endcan">
+                                            onclick="@can('view', $record) viewLaboratoryRecordModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-eye"></i>
                                             </button>
                                             @can('view', $record) @include('patients.laboratory-records.view') @endcan
@@ -181,8 +181,8 @@
         }
     }
 
-    function viewClinicalAbstractModal(recordId) {
-        $(`#view-clinical-abstract-modal-${recordId}`).modal('show')
+    function viewLaboratoryRecordModal(recordId) {
+        $(`#view-laboratory-record-modal-${recordId}`).modal('show')
     }
 
     function editLaboratoryRecordModal(recordId) {

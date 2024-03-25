@@ -78,9 +78,10 @@
                                         <td>{{ $record->appointment_date ? $record->appointment_date->format('m/d/Y') : '' }}</td>
                                         <td class="text-center">
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="View Record" type="button" class="btn btn-primary btn-sm" 
-                                            onclick="@can('update', $record) editRecordModal({{$record->id}}) @else noAccess() @endcan">
+                                            onclick="@can('update', $record) viewPrescriptionModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-eye"></i>
                                             </button>
+                                            @can('view', $record) @include('patients.prescriptions.view')  @endcan
 
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 
                                             onclick="@can('update', $record) editPrescriptionModal({{$record->id}}) @else noAccess() @endcan">
@@ -120,8 +121,6 @@
 
     $('#date_prescribed').datepicker()
     $('#appointment_date').datepicker()
-
-    
 
 </script>
 <script>
@@ -192,6 +191,10 @@
                 }
             }
         })
+    }
+
+    function viewPrescriptionModal(recordId) {
+        $(`#view-prescription-modal-${recordId}`).modal('show')
     }
 
     function editPrescriptionModal(recordId) {

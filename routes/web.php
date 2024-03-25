@@ -18,6 +18,7 @@ use App\Http\Controllers\Patients\ReferralFormController;
 use App\Http\Controllers\Patients\VisitingRecordController;
 use App\Http\Controllers\References\ServiceController;
 use App\Http\Controllers\References\ServiceDescriptionController;
+use App\Http\Controllers\SettingController;
 use App\Http\Controllers\Users\UserController;
 use App\Http\Controllers\Users\RoleController;
 use App\Models\Patients\AdmittingOrder;
@@ -279,22 +280,19 @@ Route::middleware('auth')->group(function(){
         });
     });
 
-    //Route for settings
-    Route::get('/settings', function() {
-        return view('settings');
-    })->name('settings');
-
-
     //retrieving data from controllers
     Route::controller(VisitingRecordController::class)->group(function() {
         Route::get('get-icd-10-codes', 'getIcd10Codes');
         Route::get('get-icd-10-descriptions', 'getIcd10Descriptions');
     });
+
+    //settings route
+    Route::controller(SettingController::class)->group(function() {
+        Route::get('settings', 'index')->name('settings');
+        Route::post('settings/save/{settings}', 'saveSettings')->name('settings.save');
+    });
     
 });
-
-
-
 
 //route to migrate database for new use
 Route::get('/seed-fresh', function() {

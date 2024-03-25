@@ -75,7 +75,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row mt-2" style="max-height: 450px; overflow-y: auto;">
+                    <div class="row mt-2" style="max-height: 350px; overflow-y: auto;">
                         <table class="table table-sm table-bordered table-striped text-start" id="prescription-table-{{$record->id}}" style="font-size: 0.9rem;">
                             <thead class="table-dark" style="position: sticky; top: 0; left: 0; right: 0; margin: 0;">
                                 <tr>
@@ -97,25 +97,25 @@
                                 @foreach (range(0, $itemCount - 1) as $index)
                                     <tr id="edited_row{{$index + 1}}">
                                         <td>
-                                            <input class="form-control form-control-sm" type="text" id="meds{{$index + 1}}" value="{{$record->medication[$index]}}" oninput="this.value = this.value.toUpperCase()">
+                                            <input class="form-control form-control-sm" type="text" name="medinput" id="meds{{$index + 1}}" value="{{$record->medication[$index]}}" oninput="this.value = this.value.toUpperCase()">
                                         </td>
                                         <td>
-                                            <input class="form-control form-control-sm" type="text" id="qty{{$index + 1}}" value="{{$record->quantity[$index]}}" oninput="this.value = this.value.toUpperCase()">
+                                            <input class="form-control form-control-sm" type="text" name="qtyinput" id="qty{{$index + 1}}" value="{{$record->quantity[$index]}}" oninput="this.value = this.value.toUpperCase()">
                                         </td>
                                         <td>
-                                            <input class="form-control form-control-sm" type="text" id="editAM{{$index + 1}}" value="{{$record->am[$index]}}" oninput="this.value = this.value.toUpperCase()">
+                                            <input class="form-control form-control-sm" type="text" name="aminput" id="editAM{{$index + 1}}" value="{{$record->am[$index]}}" oninput="this.value = this.value.toUpperCase()">
                                         </td>
                                         <td>
-                                            <input class="form-control form-control-sm" type="text" id="editNN{{$index + 1}}" value="{{$record->nn[$index]}}" oninput="this.value = this.value.toUpperCase()">
+                                            <input class="form-control form-control-sm" type="text" name="nninput" id="editNN{{$index + 1}}" value="{{$record->nn[$index]}}" oninput="this.value = this.value.toUpperCase()">
                                         </td>
                                         <td>
-                                            <input class="form-control form-control-sm" type="text" id="editPM{{$index + 1}}" value="{{$record->pm[$index]}}" oninput="this.value = this.value.toUpperCase()">
+                                            <input class="form-control form-control-sm" type="text" name="pminput" id="editPM{{$index + 1}}" value="{{$record->pm[$index]}}" oninput="this.value = this.value.toUpperCase()">
                                         </td>
                                         <td>
-                                            <input class="form-control form-control-sm" type="text" id="editBed{{$index + 1}}" value="{{$record->bedtime[$index]}}" oninput="this.value = this.value.toUpperCase()">
+                                            <input class="form-control form-control-sm" type="text" name="bedinput" id="editBed{{$index + 1}}" value="{{$record->bedtime[$index]}}" oninput="this.value = this.value.toUpperCase()">
                                         </td>
                                         <td>
-                                            <input class="form-control form-control-sm" type="text" id="editRemarks{{$index + 1}}" value="{{$record->remarks[$index]}}" oninput="this.value = this.value.toUpperCase()">
+                                            <input class="form-control form-control-sm" type="text" name="remarksinput" id="editRemarks{{$index + 1}}" value="{{$record->remarks[$index]}}" oninput="this.value = this.value.toUpperCase()">
                                         </td>
                                         <td>
                                             <button type="button" class="btn btn-sm btn-danger w-auto" onclick="deleteUpdateRow('edited_row{{$index + 1}}', {{$record->id}})">

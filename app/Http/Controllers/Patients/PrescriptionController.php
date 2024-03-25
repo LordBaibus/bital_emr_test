@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Patients\Prescription;
 use App\Http\Requests\Patients\PrescriptionRequest;
 use App\Models\Patients\Patient;
+use App\Models\Setting;
 use Carbon\Carbon;
 
 class PrescriptionController extends Controller
@@ -53,8 +54,9 @@ class PrescriptionController extends Controller
      */
     public function show(Patient $patient)
     {
+        $settings = Setting::first();
         $prescriptions = $patient->prescriptions()->latest()->get();
-        return view('patients.prescriptions.show', compact('prescriptions', 'patient'));
+        return view('patients.prescriptions.show', compact('prescriptions', 'patient', 'settings'));
     }
 
     /**

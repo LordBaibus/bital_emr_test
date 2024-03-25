@@ -32,7 +32,7 @@
             </li>
 
             <li class="nav-item">
-                <a href="#" class="nav-link ">
+                <a href="#" class="nav-link {{ str_contains(Request::path(), 'references') ? 'active' : '' }}">
                     <i class="nav-icon fas fa-chart-pie"></i>
                     <p>
                         References
@@ -41,13 +41,13 @@
                 </a>
                 <ul class="nav nav-treeview nav-child-indent">
                     <li class="nav-item">
-                        <a href="#" class="nav-link ">
+                        <a href="{{ route('service_descriptions.index') }}" class="nav-link {{ str_contains(Request::path(), 'service-descriptions') ? 'active' : ''}}">
                             <i class="nav-icon fas fa-file"></i>
                             <p>Services Description</p>
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="#" class="nav-link ">
+                        <a href="{{ route('services.index') }}" class="nav-link {{ str_contains(Request::path(), 'services') ? 'active' : ''}}">
                             <i class="nav-icon fas fa-wrench"></i>
                             <p>Services</p>
                         </a>

@@ -54,27 +54,7 @@
                                     <span class="bg-dark p-1 text-uppercase">Patient:</span>
                                     {{ $patient->full_name }}
                                     <span class="bg-dark p-1 text-uppercase">Age:</span>
-                                    @if($patient->birthdate->age < 1)
-                                        @if($patient->birthdate->diffInMonths() < 1)
-                                            @if ($patient->birthdate->diffInDays() < 2)
-                                                {{ number_format($patient->birthdate->diffInDays(), 0, '', '') . ' day old' }}
-                                            @else
-                                                {{ number_format($patient->birthdate->diffInDays(), 0, '', '') . ' days old' }}
-                                            @endif
-                                        @else
-                                            @if ($patient->birthdate->diffInMonths() < 2)
-                                                {{ number_format($patient->birthdate->diffInMonths(), 0, '', '') . ' month old' }}
-                                            @else
-                                                {{ number_format($patient->birthdate->diffInMonths(), 0, '', '') . ' months old' }}
-                                            @endif
-                                        @endif
-                                    @else
-                                        @if($patient->birthdate->age < 2)
-                                            {{ $patient->birthdate->age . ' year old'}}
-                                        @else
-                                            {{ $patient->birthdate->age . ' years old'}}
-                                        @endif
-                                    @endif
+                                    {{ $patient->age }}
                                 </span>
                             </div>
                         </div>
@@ -254,8 +234,10 @@
                 }
             }
         })
+    }
 
-        
+    function viewRecordModal(recordId) {
+        $(`#view-visiting-record-modal-${recordId}`).modal('show')
     }
 
     function editRecordModal(recordId) {
