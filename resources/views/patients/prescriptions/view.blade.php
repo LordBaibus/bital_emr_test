@@ -116,4 +116,4 @@
     </div>
 </div>
 
-@include('patients.prescriptions.document-letter')
+@include('patients.prescriptions.document-template')

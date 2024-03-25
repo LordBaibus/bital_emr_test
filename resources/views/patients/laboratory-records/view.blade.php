@@ -74,4 +74,4 @@
     </div>
 </div>
 
-@include('patients.laboratory-records.document-letter')
+@include('patients.laboratory-records.document-template')
