@@ -57,7 +57,7 @@
                                                 {{ strtoupper($patient->full_name) }}
                                             </a>
                                         </td>
-                                        <td>{{ $patient->birthdate->format('m/d/Y') }}</td>
+                                        <td>{{ $patient->birthdate }}</td>
                                         <td>{{ $patient->gender }}</td>
                                         <td>{{ $patient->telephone }}</td>
                                         <td>{{ $patient->mobile }}</td>

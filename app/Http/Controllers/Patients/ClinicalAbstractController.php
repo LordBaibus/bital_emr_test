@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\ClinicalAbstractRequest;
 use App\Models\Patients\ClinicalAbstract;
 use App\Models\Patients\Patient;
+use App\Models\Setting;
 use Carbon\Carbon;
 
 class ClinicalAbstractController extends Controller
@@ -56,8 +57,9 @@ class ClinicalAbstractController extends Controller
      */
     public function show(Patient $patient)
     {
+        $settings = Setting::first();
         $clinicalAbstracts = $patient->clinicalAbstracts()->latest()->get();
-        return view('patients.clinical-abstracts.show', compact('clinicalAbstracts', 'patient'));
+        return view('patients.clinical-abstracts.show', compact('clinicalAbstracts', 'patient', 'settings'));
     }
 
     /**

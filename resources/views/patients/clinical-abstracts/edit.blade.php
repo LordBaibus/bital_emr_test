@@ -45,7 +45,7 @@
                                 <div class="input-group-prepend">
                                     <span class="input-group-text"><i class="fas fa-calendar"></i></span>
                                 </div>
-                                <input type="text" id="edit_date_of_admission_{{$record->id}}" name="date_of_admission" required class="form-control @if($errors->has('update')) @error('date_of_admission') is-invalid @enderror @endif" placeholder="mm/dd/yyyy" value="{{ $errors->has('update') ? old('date_of_admission') : $record->date_of_admission->format('m/d/Y') }}" autocomplete="off">
+                                <input type="text" id="edit_date_of_admission_{{$record->id}}" name="date_of_admission" required class="form-control @if($errors->has('update')) @error('date_of_admission') is-invalid @enderror @endif" placeholder="mm/dd/yyyy" value="{{ $errors->has('update') ? old('date_of_admission') : $record->date_of_admission }}" autocomplete="off">
                             </div>
                         </div>
                         <div class="col px-0">
@@ -54,7 +54,7 @@
                                 <div class="input-group-prepend">
                                     <span class="input-group-text"><i class="fas fa-calendar"></i></span>
                                 </div>
-                                <input type="text" id="edit_date_of_discharge_{{$record->id}}" name="date_of_discharge" required class="form-control @if($errors->has('update')) @error('date_of_discharge') is-invalid @enderror @endif" placeholder="mm/dd/yyyy" value="{{ $errors->has('update') ? old('date_of_discharge') : $record->date_of_discharge->format('m/d/Y') }}" autocomplete="off">
+                                <input type="text" id="edit_date_of_discharge_{{$record->id}}" name="date_of_discharge" required class="form-control @if($errors->has('update')) @error('date_of_discharge') is-invalid @enderror @endif" placeholder="mm/dd/yyyy" value="{{ $errors->has('update') ? old('date_of_discharge') : $record->date_of_discharge }}" autocomplete="off">
                             </div>
                         </div>
                     </div>

@@ -53,6 +53,13 @@ class Patient extends Model
         );
     }
 
+    protected function birthdate(): Attribute
+    {
+        return Attribute::make(
+            get: fn(string $value) => Carbon::parse($value)->format('m/d/Y')
+        );
+    }
+
     protected function age(): Attribute
     {
         return Attribute::make(

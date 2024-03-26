@@ -155,7 +155,7 @@
     $.fn.extend({
         print: function() {
             const style = document.createElement('style')
-            style.innerHTML = `@page { margin-top: 10px}`
+            style.innerHTML = `@page { margin-top: 15px; margin-bottom: 20px; }`
 
             var frameName = 'printIframe'
             var doc = window.frames[frameName]

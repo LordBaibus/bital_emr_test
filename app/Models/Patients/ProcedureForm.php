@@ -10,6 +10,25 @@ class ProcedureForm extends Model
 {
     use HasFactory;
 
+    protected $fillable = [
+        'procedure_number',
+        'date',
+        'attending_physician',
+        'indication',
+        'findings',
+        'diagnosis',
+        'medications',
+        'images',
+        'name_of_doctor'
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'date' => 'date'
+        ];
+    }
+
     public function patient(): BelongsTo
     {
         return $this->belongsTo(Patient::class);

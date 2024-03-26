@@ -56,7 +56,7 @@
                                 @foreach($patients as $patient)
                                     <tr>
                                         <td>{{ strtoupper($patient->first_name . ' ' . $patient->middle_name . ' ' . $patient->last_name) }}</td>
-                                        <td>{{ $patient->birthdate->format('m/d/Y') }}</td>
+                                        <td>{{ $patient->birthdate }}</td>
                                         <td>{{ $patient->gender }}</td>
                                         <td>{{ $patient->telephone }}</td>
                                         <td>{{ $patient->mobile }}</td>
