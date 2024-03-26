@@ -13,6 +13,8 @@ return new class extends Migration
     {
         Schema::create('service_descriptions', function (Blueprint $table) {
             $table->id();
+            $table->string('description');
+            $table->text('remarks');
             $table->timestamps();
         });
     }

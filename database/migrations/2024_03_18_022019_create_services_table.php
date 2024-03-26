@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('services', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('service_description_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();
+            $table->string('service_number');
+            $table->string('amount');
+            $table->string('note');
             $table->timestamps();
         });
     }

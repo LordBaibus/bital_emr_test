@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\References;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ServiceDescriptionRequest extends FormRequest
@@ -11,7 +12,7 @@ class ServiceDescriptionRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -21,8 +22,31 @@ class ServiceDescriptionRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
-        ];
+        if($this->method() === 'POST') {
+            return [
+                'description' => 'required|string',
+                'remarks' => 'required|string'
+            ];
+        } else if ($this->method() === 'PUT') {
+            return [
+                'description' => 'required|string',
+                'remarks' => 'required|string'
+            ];
+        }
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        if($this->method() === 'POST') {
+            $validator->errors()->add(
+                'store',
+                'add error'
+            );
+        } else if ($this->method() === 'PUT') {
+            $validator->errors()->add(
+                'update',
+                $this->serviceDescription->id
+            );
+        }
     }
 }

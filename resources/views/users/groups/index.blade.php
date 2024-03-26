@@ -134,7 +134,7 @@
 
 <script type="module">
     $(function() {
-        let table = new DataTable('#groupList', {
+        $('#groupList').DataTable({
             lengthChange: false,
             autoWidth: true,
             responsive: true,

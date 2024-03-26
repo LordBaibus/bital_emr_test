@@ -13,9 +13,9 @@ class ServiceDescriptionController extends Controller
      */
     public function index()
     {
-        $servicesDescription = ServiceDescription::latest()->get();
+        $serviceDescriptions = ServiceDescription::latest()->get();
 
-        return view('references.service-description.index', compact('servicesDescription'));
+        return view('references.service-description.index', compact('serviceDescriptions'));
     }
 
     /**
@@ -31,7 +31,11 @@ class ServiceDescriptionController extends Controller
      */
     public function store(ServiceDescriptionRequest $request)
     {
-        //
+        $validated = $request->validated();
+
+        ServiceDescription::create($validated);
+
+        return back();
     }
 
     /**
@@ -55,7 +59,11 @@ class ServiceDescriptionController extends Controller
      */
     public function update(ServiceDescriptionRequest $request, ServiceDescription $serviceDescription)
     {
-        //
+        $validated = $request->validated();
+
+        $serviceDescription->update($validated);
+
+        return back();
     }
 
     /**
@@ -63,6 +71,8 @@ class ServiceDescriptionController extends Controller
      */
     public function destroy(ServiceDescription $serviceDescription)
     {
-        //
+        $serviceDescription->delete();
+
+        return back();
     }
 }

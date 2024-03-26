@@ -97,5 +97,9 @@ class DatabaseSeeder extends Seeder
         $data['logo2_image'] = 'data:'.$mimeType.';base64,'.$base64;
 
         \App\Models\Setting::create($data);
+
+        DB::table('service_counts')->insert([
+            'count' => 0
+        ]);
     }
 }

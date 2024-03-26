@@ -5,6 +5,9 @@ namespace App\Http\Controllers\References;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\References\ServiceRequest;
 use App\Models\References\Service;
+use App\Models\References\ServiceDescription;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class ServiceController extends Controller
 {
@@ -30,7 +33,20 @@ class ServiceController extends Controller
      */
     public function store(ServiceRequest $request)
     {
-        //
+        $year = Carbon::now()->format('Y');
+        $serviceDescription = ServiceDescription::findOrFail($request->service_description);
+        $validated = $request->validated();
+        $count = DB::table('service_counts')->pluck('count')->first();
+
+        $validated['service_number'] = 'SERVICE-'.$year.'-'.str_pad($count + 1, 6, '0', STR_PAD_LEFT);
+
+        $serviceDescription->services()->create($validated);
+
+        DB::table('service_counts')->first()->update([
+            'count' => $count + 1
+        ]);
+
+        return back();
     }
 
     /**
