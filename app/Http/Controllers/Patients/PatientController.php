@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Patients;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\PatientRequest;
 use App\Models\Patients\Patient;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 class PatientController extends Controller
@@ -34,6 +35,7 @@ class PatientController extends Controller
     {
         $validated = $request->validated();
         $validated['type_of_transaction'] = str_replace('-others', '', $request->validated('type_of_transaction'));
+        $previousUrl = $request->previousUrl;
 
         if (DB::table('type_of_transactions')->where('name', $validated['type_of_transaction'])->doesntExist()) {
             if ($validated['type_of_transaction'] != 'Cash') {
@@ -46,7 +48,7 @@ class PatientController extends Controller
         $patient = Patient::create($validated);
         $patient->documentCount()->create();
 
-        return redirect(route('patients.index'));
+        return redirect(str_contains($previousUrl, 'patients') ? route('patients.index') : route('dashboard'));
     }
 
     /**

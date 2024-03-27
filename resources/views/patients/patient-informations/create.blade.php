@@ -362,6 +362,8 @@
                                 </div>
                             </div>
 
+                            <input type="hidden" name="previousUrl" value="{{ url()->previous() }}">
+
                         </form>
                     </div>
 
