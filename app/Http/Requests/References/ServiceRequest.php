@@ -24,11 +24,15 @@ class ServiceRequest extends FormRequest
     {
         if($this->method() === 'POST') {
             return [
-
+                'service_description' => 'required',
+                'amount' => 'sometimes|nullable|string',
+                'note' => 'sometimes|nullable|string'
             ];
         } else if ($this->method() === 'PUT') {
             return [
-
+                'service_description' => 'required',
+                'amount' => 'sometimes|nullable|string',
+                'note' => 'sometimes|nullable|string'
             ];
         }
     }

@@ -13,10 +13,10 @@ class Service extends Model
     protected $fillable = [
         'service_number',
         'amount',
-        'notes'
+        'note'
     ];
 
-    public function ServiceDescription(): BelongsTo
+    public function serviceDescription(): BelongsTo
     {
         return $this->belongsTo(ServiceDescription::class);
     }

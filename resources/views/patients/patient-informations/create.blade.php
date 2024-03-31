@@ -54,7 +54,7 @@
                                                     <div class="input-group-prepend">
                                                         <span class="input-group-text"><i class="fas fa-user mx-1"></i></span>
                                                     </div>
-                                                    <input type="text" id="first_name" name="first_name" class="form-control @if($errors->has('store')) @error('first_name') is-invalid @enderror @endif" placeholder="First Name" value="{{ $errors->has('store') ? old('first_name') : '' }}">
+                                                    <input type="text" id="first_name" name="first_name" required class="form-control @if($errors->has('store')) @error('first_name') is-invalid @enderror @endif" placeholder="First Name" value="{{ $errors->has('store') ? old('first_name') : '' }}">
                                                     
                                                 </div>
                                             </div>
@@ -74,7 +74,7 @@
                                                     <div class="input-group-prepend">
                                                         <span class="input-group-text"><i class="fas fa-user mx-1"></i></span>
                                                     </div>
-                                                    <input type="text" id="last_name" name="last_name" class="form-control @if($errors->has('store')) @error('last_name') is-invalid @enderror @endif" placeholder="Last Name" value="{{ $errors->has('store') ? old('last_name') : '' }}">
+                                                    <input type="text" id="last_name" name="last_name" required class="form-control @if($errors->has('store')) @error('last_name') is-invalid @enderror @endif" placeholder="Last Name" value="{{ $errors->has('store') ? old('last_name') : '' }}">
                                                     
                                                 </div>
                                             </div>
@@ -94,7 +94,7 @@
                                                     <div class="input-group-prepend">
                                                         <span class="input-group-text"><i class="fas fa-calendar mx-1"></i></span>
                                                     </div>
-                                                    <input type="text" id="birthdate" name="birthdate" class="form-control @if($errors->has('store')) @error('birthdate') is-invalid @enderror @endif" placeholder="mm/dd/yyy" value="{{ $errors->has('store') ? old('birthdate') : '' }}" autocomplete="off">
+                                                    <input type="text" id="birthdate" name="birthdate" required class="form-control @if($errors->has('store')) @error('birthdate') is-invalid @enderror @endif" placeholder="mm/dd/yyy" value="{{ $errors->has('store') ? old('birthdate') : '' }}" autocomplete="off">
                                                     
                                                 </div>
                                             </div>
@@ -104,7 +104,7 @@
                                                     <div class="input-group-prepend">
                                                         <span class="input-group-text"><i class="fas fa-user mx-1"></i></span>
                                                     </div>
-                                                    <select id="gender" name="gender" class="form-control @if($errors->has('store')) @error('gender') is-invalid @enderror @endif">
+                                                    <select id="gender" name="gender" required class="form-control @if($errors->has('store')) @error('gender') is-invalid @enderror @endif">
                                                         <option disabled selected value="">Select</option>
                                                         <option @selected($errors->has('store') && (old('gender') === 'Male')) value="Male">Male</option>
                                                         <option @selected($errors->has('store') && (old('gender') === 'Female')) value="Female">Female</option>
@@ -195,8 +195,7 @@
                                                     <div class="input-group-prepend">
                                                         <span class="input-group-text"><i class="fas fa-mobile mx-1"></i></span>
                                                     </div>
-                                                    <input type="text" id="mobile" name="mobile" class="form-control @if($errors->has('store')) @error('mobile') is-invalid @enderror @endif" placeholder="Mobile Number" value="{{ $errors->has('store') ? old('mobile') : '' }}">
-                                                    
+                                                    <input type="text" id="mobile" name="mobile" required maxlength="11" class="form-control @if($errors->has('store')) @error('mobile') is-invalid @enderror @endif" placeholder="Mobile Number" value="{{ $errors->has('store') ? old('mobile') : '' }}">
                                                 </div>
                                             </div>
                                             <div class="form-group row mb-1">
@@ -225,7 +224,7 @@
                                                     <div class="input-group-prepend">
                                                         <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
                                                     </div>
-                                                    <select id="type_of_transaction" name="type_of_transaction" onchange="typeOfTransaction()" class="form-control @if($errors->has('store')) @error('type_of_transaction') is-invalid @enderror @endif">
+                                                    <select id="type_of_transaction" name="type_of_transaction" required onchange="typeOfTransaction()" class="form-control @if($errors->has('store')) @error('type_of_transaction') is-invalid @enderror @endif">
                                                         <option disabled selected value="">Select</option>
                                                         <option @selected($errors->has('store') && (old('type_of_transaction') === 'Cash')) value="Cash">Cash</option>
                                                         @foreach($typeOfTransaction as $item)
@@ -389,18 +388,6 @@
 
 @if($errors->has('store'))
 <script type="module">
-    // const Toast = Swal.mixin({
-    //     toast: true,
-    //     position: "top-end",
-    //     showConfirmButton: false,
-    //     timer: 3000,
-    //     timerProgressBar: true,
-    //     didOpen: (toast) => {
-    //         toast.onmouseenter = Swal.stopTimer;
-    //         toast.onmouseleave = Swal.resumeTimer;
-    //     }
-    // })
-
     Toast.fire({
         icon: "error",
         title: "Please fill all invalid inputs!"
@@ -442,6 +429,14 @@
 <script type="module">
     $(function() {
         $('#birthdate').datepicker()
+        const inputField = document.getElementById("mobile")
+
+        inputField.addEventListener("input", function (event) {
+            // Remove any non-numeric characters
+            const inputValue = event.target.value.replace(/\D/g, "")
+
+            event.target.value = inputValue
+        })
     })
 </script>
 

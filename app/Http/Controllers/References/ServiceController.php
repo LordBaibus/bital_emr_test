@@ -16,8 +16,9 @@ class ServiceController extends Controller
      */
     public function index()
     {
+        $serviceDescriptions = ServiceDescription::latest()->get();
         $services = Service::latest()->get();
-        return view('references.services.index', compact('services'));
+        return view('references.services.index', compact('services', 'serviceDescriptions'));
     }
 
     /**
@@ -34,17 +35,21 @@ class ServiceController extends Controller
     public function store(ServiceRequest $request)
     {
         $year = Carbon::now()->format('Y');
-        $serviceDescription = ServiceDescription::findOrFail($request->service_description);
         $validated = $request->validated();
+        $serviceDescription = ServiceDescription::findOrFail($validated['service_description']);
         $count = DB::table('service_counts')->pluck('count')->first();
 
         $validated['service_number'] = 'SERVICE-'.$year.'-'.str_pad($count + 1, 6, '0', STR_PAD_LEFT);
+        
+        foreach($validated as $key => $value) {
+            if($value === null) {
+                $validated[$key] = '';
+            }
+        }
 
         $serviceDescription->services()->create($validated);
 
-        DB::table('service_counts')->first()->update([
-            'count' => $count + 1
-        ]);
+        DB::table('service_counts')->update(['count' => $count + 1]);
 
         return back();
     }
@@ -70,7 +75,20 @@ class ServiceController extends Controller
      */
     public function update(ServiceRequest $request, Service $service)
     {
-        //
+        $validated = $request->validated();
+        $serviceDescription = ServiceDescription::findOrFail($validated['service_description']);
+        
+        foreach($validated as $key => $value) {
+            if($value === null) {
+                $validated[$key] = '';
+            }
+        }
+
+        $service->serviceDescription()->dissociate();
+        $service->serviceDescription()->associate($serviceDescription);
+        $service->update($validated);
+
+        return back();
     }
 
     /**
@@ -78,6 +96,7 @@ class ServiceController extends Controller
      */
     public function destroy(Service $service)
     {
-        //
+        $service->delete();
+        return back();
     }
 }

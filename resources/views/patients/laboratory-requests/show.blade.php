@@ -36,13 +36,13 @@
                 <div class="card card-outline card-alphamed">
                     <div class="card-header py-2">
                         <button class="btn btn-sm btn-dark" 
-                            @if(auth()->user()->can('create', \App\Models\Patients\LaboratoryRequest::class)) data-toggle="modal" data-target="#new-visit-record-modal" @else onclick="noAccess()" @endif>
+                            @can('create', \App\Models\Patients\LaboratoryRequest::class) data-toggle="modal" data-target="#new-laboratory-request-modal" @else onclick="noAccess()" @endcan>
                             <i class="fas fa-plus-circle mx-1"></i>
                             {{ __('Add New Record') }}
                         </button>
-                        @if(auth()->user()->can('create', \App\Models\Patients\LaboratoryRequest::class))
+                        @can('create', \App\Models\Patients\LaboratoryRequest::class)
                             @include('patients.laboratory-requests.create')
-                        @endif
+                        @endcan
                         <a href="{{ session()->has('patient') ? route('patients.index') : route('laboratory_requests.index') }}" class="btn btn-light rounded-circle py-1 float-right">
                             <i class="fas fa-times"></i>
                         </a>
@@ -52,39 +52,17 @@
                             <div class="col-sm-6">
                                 <span class="bg-alphamed text-white p-1 font-weight-bold" style="letter-spacing: 1px;">
                                     <span class="bg-dark p-1 text-uppercase">Patient:</span>
-                                    {{ $patient->first_name . ' ' . $patient->middle_name . ' ' . $patient->last_name}}
+                                    {{ $patient->full_name }}
                                     <span class="bg-dark p-1 text-uppercase">Age:</span>
-                                    @if($patient->birthdate->age < 1)
-                                        @if($patient->birthdate->diffInMonths() < 1)
-                                            @if ($patient->birthdate->diffInDays() < 2)
-                                                {{ number_format($patient->birthdate->diffInDays(), 0, '', '') . ' day old' }}
-                                            @else
-                                                {{ number_format($patient->birthdate->diffInDays(), 0, '', '') . ' days old' }}
-                                            @endif
-                                        @else
-                                            @if ($patient->birthdate->diffInMonths() < 2)
-                                                {{ number_format($patient->birthdate->diffInMonths(), 0, '', '') . ' month old' }}
-                                            @else
-                                                {{ number_format($patient->birthdate->diffInMonths(), 0, '', '') . ' months old' }}
-                                            @endif
-                                        @endif
-                                    @else
-                                        @if($patient->birthdate->age < 2)
-                                            {{ $patient->birthdate->age . ' year old'}}
-                                        @else
-                                            {{ $patient->birthdate->age . ' years old'}}
-                                        @endif
-                                    @endif
+                                    {{ $patient->age }}
                                 </span>
                             </div>
                         </div>
                         <table id="recordList" class="table table-sm table-responsive-md table-responsive-sm table-striped table-bordered nowrap">
                             <thead class="table-dark">
                                 <tr>
-                                    <th>Document Code</th>
-                                    <th>Visit Date</th>
-                                    <th>Assessment</th>
-                                    <th>Remarks</th>
+                                    <th>Request Number</th>
+                                    <th>Diagnostic Date</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -93,11 +71,9 @@
                                     <tr>
                                         <td>
                                             <i class="fas fa-print mx-2"></i>
-                                            {{ $record->visit_number }}
+                                            {{ $record->request_number }}
                                         </td>
-                                        <td>{{ $record->visit_date->format('m/d/Y') }}</td>
-                                        <td>{{ $record->assessment }}</td>
-                                        <td>{{ $record->remarks }}</td>
+                                        <td>{{ $record->diagnostic_date }}</td>
                                         <td class="text-center">
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 
                                             onclick="@can('update', $record) editRecordModal({{$record->id}}) @else noAccess() @endcan">
@@ -129,31 +105,176 @@
             autoWidth: false,
             responsive: true,
             order: [],
-            columnDefs: [{ orderable: false, targets: 3,}]
+            columnDefs: [{ orderable: false, targets: 2,}]
         })
     })
 
-    $('#visit_date').datepicker()
-    $('#next-visit').datepicker()
+    $('#diagnostic-date').datepicker()
 
 </script>
 <script>
 
-    function sendNewVisitingRecord(recordId) {
-        const newVisitRecordForm = $('#new-visiting-record-form')
+    function sendNewLaboratoryRequest() {
+        const newLaboratoryRequestForm = $('#new-laboratory-request-form')
 
-        newVisitRecordForm.validate({
+        newLaboratoryRequestForm.validate({
             errorPlacement: $.noop
         })
         
-        if(newVisitRecordForm.valid()) {
-            newVisitRecordForm.submit()
+        if(newLaboratoryRequestForm.valid()) {
+            //newLaboratoryRequestForm.submit()
+            setInputValue()
         } else {
             Toast.fire({
                 icon: "error",
                 title: "Please fill the necessary information!"
             })
         }
+    }
+
+    function setInputValue() {
+        let hematologyArray = []
+        let chemistryArray = {}
+        let imagingArray = {}
+        let renalFunctionArray = []
+        let urineExamArray = []
+        let instructionString = ''
+        
+        const hematologyCheckbox =  document.querySelectorAll('#hematology input')
+        const hematologyInput = document.querySelector('#hematology-input')
+        const chemistryCheckbox = document.querySelectorAll('#chemistry input, textarea')
+        const chemistryInput = document.querySelector('#chemistry-input')
+        const imagingCheckbox = document.querySelectorAll('#imaging-studies input')
+        const imagingInput = document.querySelector('#imaging-studies-input')
+        const renalFunctionCheckbox = document.querySelectorAll('#renal-function-test input')
+        const renalFunctionInput = document.querySelector('#renal-function-test-input')
+        const urineExamCheckbox = document.querySelectorAll('#urine-exam input')
+        const urineExamInput = document.querySelector('#urine-exam-input')
+        const instructionCheckbox = document.querySelectorAll('#instruction input')
+        const instructionInput = document.querySelector('#instruction-input')
+
+        hematologyCheckbox.forEach(element => {
+            if(element.checked) {
+                hematologyArray.push(element.value)
+            }
+        })
+
+        chemistryCheckbox.forEach((element, index) => {
+            if (element.id.includes('others')) {  
+                if(element.checked) {
+                    chemistryArray['others'] = element.value
+                }
+            } else {   
+                if(element.checked) {
+                    chemistryArray[index] = element.value
+                }
+            }
+        })
+
+        imagingCheckbox.forEach((element, index) => {
+            if (element.id.includes('others')) {  
+                if(element.checked) {
+                    imagingArray['others'] = element.value
+                }
+            } else {   
+                if(element.checked) {
+                    imagingArray[index] = element.value
+                }
+            }
+        })
+
+        renalFunctionCheckbox.forEach(element => {
+            if(element.checked) {
+                renalFunctionArray.push(element.value)
+            }
+        })
+
+        urineExamCheckbox.forEach(element => {
+            if(element.checked) {
+                urineExamArray.push(element.value)
+            }
+        })
+
+        instructionCheckbox.forEach(element => {
+            if(element.checked) {
+                instructionString += element.value
+            }
+        })
+
+        hematologyInput.value = JSON.stringify(hematologyArray)
+        chemistryInput.value = JSON.stringify(chemistryArray)
+        imagingInput.value = JSON.stringify(imagingArray)
+        renalFunctionInput.value = JSON.stringify(renalFunctionArray)
+        urineExamInput.value = JSON.stringify(urineExamArray)
+        instructionInput.value = instructionString
+
+        console.log(instructionInput.value)
+
+    }
+
+    function chemistryOther() {
+        document.querySelector('#chemistry-others-textarea').toggleAttribute('disabled')
+        document.querySelector('#chemistry-others-textarea').focus()
+    }
+
+    function imagingOther() {
+        document.querySelector('#imaging-studies-others-input').toggleAttribute('disabled')
+        document.querySelector('#imaging-studies-others-input').focus()
+    }
+
+    function forInstruction(checkbox) {
+        document.querySelectorAll('#instruction input').forEach((element) => {
+            if (element !== checkbox) {
+                element.checked = false
+            }
+        })
+
+        // if(checkbox.id.includes('others')) {
+        //     document.querySelector('#instructions-others-input').toggleAttribute('disabled')
+        //     document.querySelector('#instructions-others-input').focus()
+        // } else if(checkbox.id.includes('fasting-checkbox')) {
+        //     document.querySelector('#fasting').toggleAttribute('disabled')
+        //     document.querySelectorAll('#fasting input').forEach((element) => {
+        //         element.checked = false
+        //     })
+        // }
+    }
+
+    function instructionChecks(checkbox) {
+        if(checkbox.id.includes('others')) {
+            document.querySelector('#instructions-others-input').toggleAttribute('disabled')
+            document.querySelector('#instructions-others-input').focus()
+        } else if(checkbox.id === 'fasting-checkbox') {
+            if (checkbox.checked) {
+                document.querySelector('#fasting').toggleAttribute('disabled')
+            } else {
+                document.querySelector('#fasting').toggleAttribute('disabled')
+                document.querySelectorAll('#fasting input').forEach((element) => {
+                    element.checked = false
+                })
+            }
+            
+        }
+    }
+
+    function forFasting(checkbox) {
+        document.querySelectorAll('#fasting input').forEach((element) => {
+            if (element !== checkbox) {
+                element.checked = false
+            }
+        })
+    }
+
+    function setChemistryOtherValue(textarea) {
+        document.querySelector('#chemistry-others').value = textarea.value 
+    }
+
+    function setImagingStudyOtherValue(input) {
+        document.querySelector('#imaging-studies-others').value = input.value
+    }
+
+    function setInstructionOtherValue(input) {
+        document.querySelector('#instructions-others').value = input.value
     }
 </script>
 @endsection

@@ -15,7 +15,7 @@ class ServiceDescription extends Model
         'remarks'
     ];
 
-    public function service(): HasMany
+    public function services(): HasMany
     {
         return $this->hasMany(Service::class);
     }

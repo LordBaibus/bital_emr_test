@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Patients\LaboratoryRequest;
 use App\Http\Requests\Patients\LaboratoryFormRequest;
 use App\Models\Patients\Patient;
+use Carbon\Carbon;
 
 class LaboratoryRequestController extends Controller
 {
@@ -31,7 +32,28 @@ class LaboratoryRequestController extends Controller
      */
     public function store(LaboratoryFormRequest $request)
     {
-        //
+        $year = Carbon::now()->format('Y');
+        $validated = $request->validated();
+        $patient = Patient::findOrFail($request->patient);
+        $count = $patient->documentCount->laboratory_request_count;
+
+        foreach($validated as $key => $value) {
+            if ($value === null) {
+                $validated[$key] = '';
+            }
+        }
+
+        $validated['request_number'] = 'REQUEST'.$year.str_pad($count + 1, 6, '0', STR_PAD_LEFT);
+        $validated['date_created'] = Carbon::now()->format('d-m-Y');
+        //dd($validated);
+
+        $patient->laboratoryRequests()->create($validated);
+
+        $patient->documentCount()->update([
+            'laboratory_request_count' => $count + 1
+        ]);
+
+        return back();
     }
 
     /**

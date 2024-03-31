@@ -13,7 +13,7 @@
                         <span class="font-weight-bold">Name:</span>
                     </div>
                     <div class="col">
-                        <span class="border-bottom border-dark text-wrap px-2"> {{ $patient->first_name . ' ' . $patient->middle_name . ' ' . $patient->last_name }} </span>
+                        <span class="border-bottom border-dark text-wrap px-2"> {{ $patient->full_name }} </span>
                     </div>
                 </div>
                 <div class="row">

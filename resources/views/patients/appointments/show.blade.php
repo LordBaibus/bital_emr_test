@@ -36,13 +36,13 @@
                 <div class="card card-outline card-alphamed">
                     <div class="card-header py-2">
                         <button class="btn btn-sm btn-dark" 
-                            @if(auth()->user()->can('create', \App\Models\Patients\Appointment::class)) data-toggle="modal" data-target="#new-appointment-modal" @else onclick="noAccess()" @endif>
+                            @can('create', \App\Models\Patients\Appointment::class) data-toggle="modal" data-target="#new-appointment-modal" @else onclick="noAccess()" @endcan>
                             <i class="fas fa-plus-circle mx-1"></i>
                             {{ __('Add New Record') }}
                         </button>
-                        @if(auth()->user()->can('create', \App\Models\Patients\Appointment::class))
+                        @can('create', \App\Models\Patients\Appointment::class)
                             @include('patients.appointments.create')
-                        @endif
+                        @endcan
                         <a href="{{ session()->has('patient') ? route('patients.index') : route('appointments.index') }}" class="btn btn-light rounded-circle py-1 float-right">
                             <i class="fas fa-times"></i>
                         </a>

@@ -12,7 +12,7 @@
                     @csrf
                     <div class="form-group row mb-1">
                         <label for="description" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Description</label>
-                        <div class="input-group input-group-sm">
+                        <div class="col-sm-12 input-group input-group-sm">
                             <div class="input-group-prepend">
                                 <span class="input-group-text "><i class="fas fa-list"></i></span>
                             </div>
@@ -23,7 +23,7 @@
                     </div>
                     <div class="form-group row mb-1">
                         <label for="remarks" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Remarks</label>
-                        <div class="input-group input-group-sm">
+                        <div class="col-sm-12 input-group input-group-sm">
                             <div class="input-group-prepend">
                                 <span class="input-group-text "><i class="fas fa-list"></i></span>
                             </div>

@@ -34,7 +34,7 @@
                     <div class="card-header py-2">
                         <button class="btn btn-sm btn-dark" @can('create', \App\Models\ServiceDescription::class) data-toggle="modal" data-target="#new-service-description-modal" @else onclick="noAccess()" @endcan>
                             <i class="fas fa-plus-circle mx-1"></i>
-                            {{ __('Add New Group') }}
+                            {{ __('Add New Description') }}
                         </button>
                         @include('references.service-description.create')
                     </div>
@@ -50,7 +50,10 @@
                             <tbody>
                                 @foreach($serviceDescriptions as $record)
                                     <tr>
-                                        <td>{{ $record->description }}</td>
+                                        <td>
+                                            <i class="fas fa-print mx-2"></i>
+                                            {{ $record->description }}
+                                        </td>
                                         <td>{{ $record->remarks }}</td>
                                         <td class="text-center">
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 

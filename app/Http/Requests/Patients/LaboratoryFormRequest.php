@@ -11,7 +11,7 @@ class LaboratoryFormRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -21,8 +21,39 @@ class LaboratoryFormRequest extends FormRequest
      */
     public function rules(): array
     {
-        return [
-            //
-        ];
+        if($this->method() === 'POST') {
+            return [
+                'hematology' => 'nullable',
+                'chemistry' => 'nullable',
+                'imaging_studies' => 'nullable',
+                'renal_function_test' => 'nullable',
+                'urine_exam' => 'nullable',
+                'diagnostic_date' => 'nullable',
+                'diagnostic_at' => 'nullable',
+                'instruction' => 'nullable'
+            ];
+        } else if ($this->method() === 'PUT') {
+            return [
+                'hematology' => 'nullable',
+                'chemistry' => 'nullable',
+                'imaging_studies' => 'nullable',
+                'renal_function_test' => 'nullable',
+                'urine_exam' => 'nullable',
+                'diagnostic_date' => 'nullable',
+                'diagnostic_at' => 'nullable',
+                'instruction' => 'nullable'
+            ];
+        }
+    }
+
+    public function prepareForValidation()
+    {
+        $this->merge([
+            'hematology' => json_decode($this->hematology),
+            'chemistry' => json_decode($this->chemistry),
+            'imaging_studies' => json_decode($this->imaging_studies),
+            'renal_function_test' => json_decode($this->renal_function_test),
+            'urine_exam' => json_decode($this->urine_exam)
+        ]);
     }
 }

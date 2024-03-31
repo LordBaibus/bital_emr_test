@@ -107,7 +107,7 @@
 
 <script type="module">
     $(function() {
-        let table = new DataTable('#usersList', {
+        $('#usersList').DataTable({
             lengthChange: false,
             autoWidth: true,
             responsive: true,
