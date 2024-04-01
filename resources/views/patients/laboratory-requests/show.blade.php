@@ -73,17 +73,25 @@
                                             <i class="fas fa-print mx-2"></i>
                                             {{ $record->request_number }}
                                         </td>
-                                        <td>{{ $record->diagnostic_date }}</td>
+                                        <td>{{ $record->diagnostic_date->format('m/d/Y') }}</td>
                                         <td class="text-center">
+                                            <button data-toggle="tooltip" data-placement="bottom" data-title="View Record" type="button" class="btn btn-primary btn-sm" 
+                                            onclick="@can('view', $record) viewRequestModal({{$record->id}}) @else noAccess() @endcan">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            @can('view', $record) @include('patients.laboratory-requests.view') @endcan
+
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 
-                                            onclick="@can('update', $record) editRecordModal({{$record->id}}) @else noAccess() @endcan">
+                                            onclick="@can('update', $record) editRequestModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-edit"></i>
                                             </button>
+                                            @can('update', $record) @include('patients.laboratory-requests.edit') @endcan
 
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Delete Record" type="button" class="btn btn-danger btn-sm" 
-                                            onclick="@can('delete', $record) deleteRecordModal({{$record->id}}) @else noAccess() @endcan">
+                                            onclick="@can('delete', $record) deleteRequestModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-trash"></i>
                                             </button>
+                                            @can('delete', $record) @include('patients.laboratory-requests.delete') @endcan
                                         </td>
                                     </tr>
                                 @endforeach
@@ -122,14 +130,32 @@
         })
         
         if(newLaboratoryRequestForm.valid()) {
-            //newLaboratoryRequestForm.submit()
             setInputValue()
+            newLaboratoryRequestForm.submit()
         } else {
             Toast.fire({
                 icon: "error",
                 title: "Please fill the necessary information!"
             })
         }
+    }
+
+    function deleteRequestModal(recordId) {
+        Swal.fire({
+            title: 'Delete Record?',
+            icon: 'warning',
+            text: 'Are you sure you want to delete this laboratory request record?',
+            allowOutsideClick: false,
+            showConfirmButton: true,
+            confirmButtonText: 'Delete',
+            confirmButtonColor: '#dc3545',
+            showCancelButton: true,
+            focusCancel: true,
+        }).then(result => {
+            if(result.isConfirmed) {
+                $(`#delete-laboratory-request-form-${recordId}`).submit()
+            }
+        })
     }
 
     function setInputValue() {
@@ -197,7 +223,11 @@
 
         instructionCheckbox.forEach(element => {
             if(element.checked) {
-                instructionString += element.value
+                if(element.id === 'fasting-checkbox') {
+                    instructionString += element.value + ' '
+                } else {
+                    instructionString += element.value
+                }
             }
         })
 
@@ -207,8 +237,6 @@
         renalFunctionInput.value = JSON.stringify(renalFunctionArray)
         urineExamInput.value = JSON.stringify(urineExamArray)
         instructionInput.value = instructionString
-
-        console.log(instructionInput.value)
 
     }
 
@@ -242,8 +270,14 @@
 
     function instructionChecks(checkbox) {
         if(checkbox.id.includes('others')) {
-            document.querySelector('#instructions-others-input').toggleAttribute('disabled')
-            document.querySelector('#instructions-others-input').focus()
+            if (checkbox.checked) {
+                document.querySelector('#instructions-others-input').toggleAttribute('disabled')
+                document.querySelector('#instructions-others-input').focus()
+            } else {
+                document.querySelector('#instructions-others-input').toggleAttribute('disabled')
+                document.querySelector('#instructions-others-input').value = ''
+            }
+            
         } else if(checkbox.id === 'fasting-checkbox') {
             if (checkbox.checked) {
                 document.querySelector('#fasting').toggleAttribute('disabled')

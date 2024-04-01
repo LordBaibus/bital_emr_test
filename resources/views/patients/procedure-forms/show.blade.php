@@ -81,7 +81,7 @@
                                         <td class="text-center">
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="View Record" type="button" class="btn btn-primary btn-sm" 
                                             onclick="@can('view', $record) viewProcedureFormModal({{$record->id}}) @else noAccess() @endcan">
-                                                <i class="fas fa-edit"></i>
+                                                <i class="fas fa-eye"></i>
                                             </button>
                                             @can('view', $record) @include('patients.procedure-forms.view') @endcan
 
@@ -122,7 +122,6 @@
     })
 
     $('#date').datepicker()
-    $('#next-visit').datepicker()
 
 </script>
 <script>
@@ -144,7 +143,20 @@
     }
 
     function sendUpdateProcedureForm(recordId) {
+        const updateProcedureForm = $(`#edit-procedure-form-${recordId}`)
 
+        updateProcedureForm.validate({
+            errorPlacement: $.noop
+        })
+        
+        if(updateProcedureForm.valid()) {
+            updateProcedureForm.submit()
+        } else {
+            Toast.fire({
+                icon: "error",
+                title: "Please fill the necessary information!"
+            })
+        }
     }
 
     function viewProcedureFormModal(recordId) {
@@ -152,7 +164,8 @@
     }
 
     function editProcedureFormModal(recordId) {
-        
+        $(`#edit-procedure-form-modal-${recordId}`).modal('show')
+        $(`#date-${recordId}`).datepicker()
     }
 
     function deleteProcedureFormModal(recordId) {

@@ -45,7 +45,6 @@ class LaboratoryRequestController extends Controller
 
         $validated['request_number'] = 'REQUEST'.$year.str_pad($count + 1, 6, '0', STR_PAD_LEFT);
         $validated['date_created'] = Carbon::now()->format('d-m-Y');
-        //dd($validated);
 
         $patient->laboratoryRequests()->create($validated);
 
@@ -86,6 +85,8 @@ class LaboratoryRequestController extends Controller
      */
     public function destroy(LaboratoryRequest $laboratoryRequest)
     {
-        //
+        $laboratoryRequest->delete();
+
+        return back();
     }
 }

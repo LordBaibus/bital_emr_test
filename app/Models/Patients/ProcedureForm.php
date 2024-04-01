@@ -12,6 +12,7 @@ class ProcedureForm extends Model
 
     protected $fillable = [
         'procedure_number',
+        'type_of_procedure',
         'date',
         'attending_physician',
         'indication',

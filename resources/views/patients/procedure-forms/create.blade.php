@@ -95,8 +95,8 @@
                                 <span class="input-group-text"><i class="fas fa-file"></i></span>
                             </div>
                             <textarea id="findings" name="findings" rows="5" placeholder="Findings"
-                                class="form-control @if($errors->has('findings')) @error('findings') is-invalid @enderror @endif"
-                                value="{{ $errors->has('findings') ? old('findings') : '' }}">{{ $errors->has('findings') ? old('findings') : '' }}</textarea>
+                                class="form-control @if($errors->has('store')) @error('findings') is-invalid @enderror @endif"
+                                value="{{ $errors->has('store') ? old('findings') : '' }}">{{ $errors->has('store') ? old('findings') : '' }}</textarea>
                         </div>
                     </div>
                     
@@ -107,8 +107,8 @@
                                 <span class="input-group-text"><i class="fas fa-file"></i></span>
                             </div>
                             <textarea id="diagnosis" name="diagnosis" placeholder="Diagnosis"
-                                class="form-control @if($errors->has('diagnosis')) @error('diagnosis') is-invalid @enderror @endif"
-                                value="{{ $errors->has('diagnosis') ? old('diagnosis') : '' }}">{{ $errors->has('diagnosis') ? old('diagnosis') : '' }}</textarea>
+                                class="form-control @if($errors->has('store')) @error('diagnosis') is-invalid @enderror @endif"
+                                value="{{ $errors->has('store') ? old('diagnosis') : '' }}">{{ $errors->has('store') ? old('diagnosis') : '' }}</textarea>
                         </div>
                     </div>
 
@@ -119,8 +119,8 @@
                                 <span class="input-group-text"><i class="fas fa-file"></i></span>
                             </div>
                             <textarea id="medications" name="medications" placeholder="Medications"
-                                class="form-control @if($errors->has('medications')) @error('medications') is-invalid @enderror @endif"
-                                value="{{ $errors->has('medications') ? old('medications') : '' }}">{{ $errors->has('medications') ? old('medications') : '' }}</textarea>
+                                class="form-control @if($errors->has('store')) @error('medications') is-invalid @enderror @endif"
+                                value="{{ $errors->has('store') ? old('medications') : '' }}">{{ $errors->has('store') ? old('medications') : '' }}</textarea>
                         </div>
                     </div>
 

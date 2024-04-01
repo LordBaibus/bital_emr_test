@@ -16,6 +16,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('patient_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();
             $table->string('procedure_number');
+            $table->string('type_of_procedure');
             $table->date('date');
             $table->string('attending_physician');
             $table->string('indication');

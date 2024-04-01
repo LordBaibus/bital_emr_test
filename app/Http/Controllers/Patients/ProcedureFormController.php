@@ -47,11 +47,17 @@ class ProcedureFormController extends Controller
                 $base64 = base64_encode($imageToSave);
                 $images = $images. 'data:'.$mimeType.';base64,'.$base64.'(ending)';
             }
+            $validated['images'] = $images;
         }
 
         $validated['procedure_number'] = 'OR'.$year.str_pad($count + 1, 6, '0', STR_PAD_LEFT);
-        $validated['images'] = $images;
         $validated['name_of_doctor'] = $validated['attending_physician'];
+
+        foreach($validated as $key => $value) {
+            if($value === null) {
+                $validated[$key] = '';
+            }
+        }
 
         $patient->procedureForms()->create($validated);
 
@@ -85,7 +91,23 @@ class ProcedureFormController extends Controller
      */
     public function update(ProcedureFormRequest $request, ProcedureForm $procedureForm)
     {
-        //
+        $validated = $request->validated();
+        $images = '';
+
+        if(array_key_exists('image', $validated)) {
+            foreach($validated['image'] as $image) {
+                $path = $image->getRealPath();
+                $mimeType = $image->getMimeType();
+                $imageToSave = file_get_contents($path);
+                $base64 = base64_encode($imageToSave);
+                $images = $images. 'data:'.$mimeType.';base64,'.$base64.'(ending)';
+            }
+            $validated['images'] = $images;
+        }
+
+        $procedureForm->update($validated);
+
+        return back();
     }
 
     /**

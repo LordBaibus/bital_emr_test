@@ -50,8 +50,8 @@ class LaboratoryFormRequest extends FormRequest
     {
         $this->merge([
             'hematology' => json_decode($this->hematology),
-            'chemistry' => json_decode($this->chemistry),
-            'imaging_studies' => json_decode($this->imaging_studies),
+            'chemistry' => json_decode($this->chemistry, true),
+            'imaging_studies' => json_decode($this->imaging_studies, true),
             'renal_function_test' => json_decode($this->renal_function_test),
             'urine_exam' => json_decode($this->urine_exam)
         ]);
