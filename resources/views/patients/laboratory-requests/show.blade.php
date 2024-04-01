@@ -140,6 +140,33 @@
         }
     }
 
+    function sendUpdateLaboratoryRequest(recordId) {
+        const updateLaboratoryRequestForm = $(`#edit-laboratory-request-form-${recordId}`)
+
+        updateLaboratoryRequestForm.validate({
+            errorPlacement: $.noop
+        })
+        
+        if(updateLaboratoryRequestForm.valid()) {
+            setUpdateInputValue(recordId)
+            updateLaboratoryRequestForm.submit()
+        } else {
+            Toast.fire({
+                icon: "error",
+                title: "Please fill the necessary information!"
+            })
+        }
+    }
+
+    function viewRequestModal(recordId) {
+
+    }
+
+    function editRequestModal(recordId) {
+        $(`#edit-laboratory-request-modal-${recordId}`).modal('show')
+        $(`#diagnostic-date-${recordId}`).datepicker()
+    }
+
     function deleteRequestModal(recordId) {
         Swal.fire({
             title: 'Delete Record?',
@@ -237,38 +264,110 @@
         renalFunctionInput.value = JSON.stringify(renalFunctionArray)
         urineExamInput.value = JSON.stringify(urineExamArray)
         instructionInput.value = instructionString
-
     }
 
-    function chemistryOther() {
+    function setUpdateInputValue(recordId) {
+        let hematologyArray = []
+        let chemistryArray = {}
+        let imagingArray = {}
+        let renalFunctionArray = []
+        let urineExamArray = []
+        let instructionString = ''
+        
+        const hematologyCheckbox =  document.querySelectorAll(`#hematology-${recordId} input`)
+        const hematologyInput = document.querySelector(`#hematology-input-${recordId}`)
+        const chemistryCheckbox = document.querySelectorAll(`#chemistry-${recordId} input, textarea`)
+        const chemistryInput = document.querySelector(`#chemistry-input-${recordId}`)
+        const imagingCheckbox = document.querySelectorAll(`#imaging-studies-${recordId} input`)
+        const imagingInput = document.querySelector(`#imaging-studies-input-${recordId}`)
+        const renalFunctionCheckbox = document.querySelectorAll(`#renal-function-test-${recordId} input`)
+        const renalFunctionInput = document.querySelector(`#renal-function-test-input-${recordId}`)
+        const urineExamCheckbox = document.querySelectorAll(`#urine-exam-${recordId} input`)
+        const urineExamInput = document.querySelector(`#urine-exam-input-${recordId}`)
+        const instructionCheckbox = document.querySelectorAll(`#instruction-${recordId} input`)
+        const instructionInput = document.querySelector(`#instruction-input-${recordId}`)
+
+        hematologyCheckbox.forEach(element => {
+            if(element.checked) {
+                hematologyArray.push(element.value)
+            }
+        })
+
+        chemistryCheckbox.forEach((element, index) => {
+            if (element.id.includes('others')) {  
+                if(element.checked) {
+                    chemistryArray['others'] = element.value
+                }
+            } else {   
+                if(element.checked) {
+                    chemistryArray[index] = element.value
+                }
+            }
+        })
+
+        imagingCheckbox.forEach((element, index) => {
+            if (element.id.includes('others')) {  
+                if(element.checked) {
+                    imagingArray['others'] = element.value
+                }
+            } else {   
+                if(element.checked) {
+                    imagingArray[index] = element.value
+                }
+            }
+        })
+
+        renalFunctionCheckbox.forEach(element => {
+            if(element.checked) {
+                renalFunctionArray.push(element.value)
+            }
+        })
+
+        urineExamCheckbox.forEach(element => {
+            if(element.checked) {
+                urineExamArray.push(element.value)
+            }
+        })
+
+        instructionCheckbox.forEach(element => {
+            if(element.checked) {
+                if(element.id === 'fasting-checkbox') {
+                    instructionString += element.value + ' '
+                } else {
+                    instructionString += element.value
+                }
+            }
+        })
+
+        hematologyInput.value = JSON.stringify(hematologyArray)
+        chemistryInput.value = JSON.stringify(chemistryArray)
+        imagingInput.value = JSON.stringify(imagingArray)
+        renalFunctionInput.value = JSON.stringify(renalFunctionArray)
+        urineExamInput.value = JSON.stringify(urineExamArray)
+        instructionInput.value = instructionString
+    }
+
+    function newChemistryOther() {
         document.querySelector('#chemistry-others-textarea').toggleAttribute('disabled')
         document.querySelector('#chemistry-others-textarea').focus()
+        document.querySelector('#chemistry-others-textarea').value = ''
     }
 
-    function imagingOther() {
+    function newImagingOther() {
         document.querySelector('#imaging-studies-others-input').toggleAttribute('disabled')
         document.querySelector('#imaging-studies-others-input').focus()
+        document.querySelector('#imaging-studies-others-input').value = ''
     }
 
-    function forInstruction(checkbox) {
+    function newForInstruction(checkbox) {
         document.querySelectorAll('#instruction input').forEach((element) => {
             if (element !== checkbox) {
                 element.checked = false
             }
         })
-
-        // if(checkbox.id.includes('others')) {
-        //     document.querySelector('#instructions-others-input').toggleAttribute('disabled')
-        //     document.querySelector('#instructions-others-input').focus()
-        // } else if(checkbox.id.includes('fasting-checkbox')) {
-        //     document.querySelector('#fasting').toggleAttribute('disabled')
-        //     document.querySelectorAll('#fasting input').forEach((element) => {
-        //         element.checked = false
-        //     })
-        // }
     }
 
-    function instructionChecks(checkbox) {
+    function newInstructionChecks(checkbox) {
         if(checkbox.id.includes('others')) {
             if (checkbox.checked) {
                 document.querySelector('#instructions-others-input').toggleAttribute('disabled')
@@ -291,7 +390,7 @@
         }
     }
 
-    function forFasting(checkbox) {
+    function newForFasting(checkbox) {
         document.querySelectorAll('#fasting input').forEach((element) => {
             if (element !== checkbox) {
                 element.checked = false
@@ -299,16 +398,82 @@
         })
     }
 
-    function setChemistryOtherValue(textarea) {
+    function setNewChemistryOtherValue(textarea) {
         document.querySelector('#chemistry-others').value = textarea.value 
     }
 
-    function setImagingStudyOtherValue(input) {
+    function setNewImagingStudyOtherValue(input) {
         document.querySelector('#imaging-studies-others').value = input.value
     }
 
-    function setInstructionOtherValue(input) {
+    function setNewInstructionOtherValue(input) {
         document.querySelector('#instructions-others').value = input.value
     }
+
+
+    function updateChemistryOther(recordId) {
+        document.querySelector(`#chemistry-others-textarea-${recordId}`).toggleAttribute('disabled')
+        document.querySelector(`#chemistry-others-textarea-${recordId}`).focus()
+        document.querySelector(`#chemistry-others-textarea-${recordId}`).value = ''
+    }
+
+    function updateImagingOther(recordId) {
+        document.querySelector(`#imaging-studies-others-input-${recordId}`).toggleAttribute('disabled')
+        document.querySelector(`#imaging-studies-others-input-${recordId}`).focus()
+        document.querySelector(`#imaging-studies-others-input-${recordId}`).value = ''
+    }
+
+    function updateForInstruction(checkbox, recordId) {
+        document.querySelectorAll(`#instruction-${recordId} input`).forEach((element) => {
+            if (element !== checkbox) {
+                element.checked = false
+            }
+        })
+    }
+
+    function updateInstructionChecks(checkbox, recordId) {
+        if(checkbox.id.includes('others')) {
+            if (checkbox.checked) {
+                document.querySelector(`#instructions-others-input-${recordId}`).toggleAttribute('disabled')
+                document.querySelector(`#instructions-others-input-${recordId}`).focus()
+            } else {
+                document.querySelector(`#instructions-others-input-${recordId}`).toggleAttribute('disabled')
+                document.querySelector(`#instructions-others-input-${recordId}`).value = ''
+            }
+            
+        } else if(checkbox.id === `fasting-checkbox-${recordId}`) {
+            if (checkbox.checked) {
+                document.querySelector(`#fasting-${recordId}`).toggleAttribute('disabled')
+            } else {
+                document.querySelector(`#fasting-${recordId}`).toggleAttribute('disabled')
+                document.querySelectorAll(`#fasting-${recordId} input`).forEach((element) => {
+                    element.checked = false
+                })
+            }
+            
+        }
+    }
+
+    function updateForFasting(checkbox, recordId) {
+        document.querySelectorAll(`#fasting-${recordId} input`).forEach((element) => {
+            if (element !== checkbox) {
+                element.checked = false
+            }
+        })
+    }
+
+    function setUpdateChemistryOtherValue(textarea, recordId) {
+        document.querySelector(`#chemistry-others-${recordId}`).value = textarea.value 
+    }
+
+    function setUpdateImagingStudyOtherValue(input, recordId) {
+        document.querySelector(`#imaging-studies-others-${recordId}`).value = input.value
+    }
+
+    function setUpdateInstructionOtherValue(input, recordId) {
+        document.querySelector(`#instructions-others-${recordId}`).value = input.value
+    }
+
+    
 </script>
 @endsection

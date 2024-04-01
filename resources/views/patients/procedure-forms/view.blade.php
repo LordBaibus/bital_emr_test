@@ -1,9 +1,5 @@
-@php
-    $images = explode('(ending)', $record->images);
-@endphp
-
-<div class="modal fade" id="view-procedure-form-modal-{{$record->id}}" data-backdrop="static" keyboard="false" tabindex="-1">
-    <div class="modal-dialog modal-dialog-scrollable">
+<div class="modal fade" id="view-procedure-form-modal-{{$record->id}}" data-backdrop="static" data-keyboard="false" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content text-left">
             <div class="modal-header bg-alphamed p-2 text-white align-items-center">
                 <h5 class="modal-title"><i class="fas fa-print mx-2"></i>{{ $record->procedure_number }}</h5>
@@ -12,12 +8,119 @@
                 </button>
             </div>
             <div class="modal-body">
-                @foreach ($images as $image)
-                    <img src="{{$image}}" alt="" class="d-block" style="width: 100%; height: auto;">
-                @endforeach
+                <div class="container-fluid">
+                    <div class="d-flex justify-content-around">
+                        <div class="text-center">
+                            <img src="{{ $settings->logo1_image }}" width="100" height="100" class="rounded-circle">
+                        </div>
+                        <div class="text-center d-flex flex-column justify-content-center">
+                            <h4 class="font-weight-bold m-0">{{ strtoupper($settings->header_report['header_title']) }}</h4>
+                            <h5 class="font-weight-bold m-0">{{ $settings->header_report['header_sub'] }}</h5>
+                            <div class="mt-2 text-center">
+                                <div>
+                                    <span>Greencity Medical Center (room 29) Mon-Wed-Fri 2-5pm</span>
+                                </div>
+                                <div>
+                                    <span>St. John Paul II Medical Center (OPD) every Tues 3-5pm</span>
+                                </div>
+                                <div>
+                                    <span>Alphamed Building - every Thurs 3-5pm</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-center">
+                            <img src="{{ $settings->logo2_image }}" width="100" height="100" class="rounded-circle">
+                        </div>
+                    </div>
+                    <div class="row my-4 justify-content-center">
+                        <h4 class="font-weight-bold"><u>PROCEDURE REPORT</u></h4>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-sm-7 border-bottom border-dark">
+                            <span class="font-weight-bold text-uppercase mr-2">Type of Procedure:</span><br>
+                            <div class="{{ $record->type_of_procedure === '' ? 'p-2' : 'px-3' }} text-wrap">{{ $record->type_of_procedure }}</div>
+                        </div>
+                        <div class="col-sm-5 border-bottom border-dark">
+                            <span class="font-weight-bold text-uppercase mr-2">Procedure Number:</span>
+                            <div class="{{ $record->procedure_number === '' ? 'p-2' : 'px-3' }} text-wrap">{{ $record->procedure_number }}</div>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-sm-7 border-bottom border-dark">
+                            <span class="font-weight-bold text-uppercase mr-2">Name:</span>
+                            <div class="{{ $patient->full_name === '' ? 'p-2' : 'px-3' }} text-wrap">{{ $patient->full_name }}</div>
+                        </div>
+                        <div class="col-sm-5 border-bottom border-dark">
+                            <span class="font-weight-bold text-uppercase mr-2">Date:</span>
+                            <div class="{{ $record->date === '' ? 'p-2' : 'px-3' }} text-wrap">{{ $record->date->format('m/d/Y') }}</div>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-sm-4 border-bottom border-dark">
+                            <span class="font-weight-bold text-uppercase mr-2">Gender:</span>
+                            <div class="{{ $patient->gender === '' ? 'p-2' : 'px-3' }} text-wrap">{{ $patient->gender }}</div>
+                        </div>
+                        <div class="col-sm-4 border-bottom border-dark">
+                            <span class="font-weight-bold text-uppercase mr-2">Age:</span>
+                            <div class="{{ $patient->age === '' ? 'p-2' : 'px-3' }} text-wrap">{{ $patient->age }}</div>
+                        </div>
+                        <div class="col-sm-4 border-bottom border-dark">
+                            <span class="font-weight-bold text-uppercase mr-2">Birthdate:</span>
+                            <div class="{{ $patient->birthdate === '' ? 'p-2' : 'px-3' }} text-wrap">{{ $patient->birthdate }}</div>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-sm-12 border-bottom border-dark">
+                            <span class="font-weight-bold text-uppercase mr-2">Address:</span>
+                            <div class="{{ $patient->address === '' ? 'p-2' : 'px-3' }} text-wrap">{{ $patient->address }}</div>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-sm-12 border-bottom border-dark ">
+                            <span class="font-weight-bold text-uppercase mr-2">Attending Physician:</span><br>
+                            <div class="{{ $record->attending_physician === '' ? 'p-2' : 'px-3' }} text-wrap">{{ $record->attending_physician }}</div>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-sm-12 border-bottom border-dark ">
+                            <span class="font-weight-bold text-uppercase mr-2">Indication:</span><br>
+                            <div class="{{ $record->indication === '' ? 'p-2' : 'px-3' }} text-wrap">{{ $record->indication }}</div>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-sm-12 border-bottom border-dark ">
+                            <span class="font-weight-bold text-uppercase mr-2">Findings:</span><br>
+                            <div class="{{ $record->findings === '' ? 'p-2' : 'px-3' }} text-wrap">{{ $record->findings }}</div>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-sm-12 border-bottom border-dark ">
+                            <span class="font-weight-bold text-uppercase mr-2">Diagnosis:</span><br>
+                            <div class="{{ $record->diagnosis === '' ? 'p-2' : 'px-3' }} text-wrap">{{ $record->diagnosis }}</div>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-sm-12 border-bottom border-dark ">
+                            <span class="font-weight-bold text-uppercase mr-2">Medications:</span><br>
+                            <div class="{{ $record->medications === '' ? 'p-2' : 'px-3' }} text-wrap">{{ $record->medications }}</div>
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-sm-12 border-bottom border-dark ">
+                            <span class="font-weight-bold text-uppercase mr-2">Images/Illustrations:</span><br>
+                            <div class="{{ $record->images ? 'p-2' : 'px-3' }} text-wrap border border-dark" style="height: 400px; width: 100%; overflow: scroll;">
+                                @if ($record->images)
+                                    @foreach (explode('(ending)', rtrim($record->images, '(ending)')) as $image)
+                                        <img src="{{$image}}" style="height: auto; width: 100%; margin-bottom: 10px; border: 5px solid black;">
+                                    @endforeach
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
             <div class="modal-footer py-1">
-                <button onclick="$('#visiting-record-document-{{$record->id}}').print()" class="btn btn-success btn-sm">
+                <button onclick="$('#procedure-form-document-{{$record->id}}').print()" class="btn btn-success btn-sm">
                     <i class="fas fa-print px-1"></i>
                     Print
                 </button>

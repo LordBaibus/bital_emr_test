@@ -105,6 +105,12 @@ class ProcedureFormController extends Controller
             $validated['images'] = $images;
         }
 
+        foreach($validated as $key => $value) {
+            if($value === null) {
+                $validated[$key] = '';
+            }
+        }
+
         $procedureForm->update($validated);
 
         return back();

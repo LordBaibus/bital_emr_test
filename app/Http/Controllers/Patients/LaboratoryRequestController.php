@@ -77,7 +77,17 @@ class LaboratoryRequestController extends Controller
      */
     public function update(LaboratoryFormRequest $request, LaboratoryRequest $laboratoryRequest)
     {
-        //
+        $validated = $request->validated();
+
+        foreach($validated as $key => $value) {
+            if ($value === null) {
+                $validated[$key] = '';
+            }
+        }
+
+        $laboratoryRequest->update($validated);
+
+        return back();
     }
 
     /**

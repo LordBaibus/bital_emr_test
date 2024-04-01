@@ -1,4 +1,4 @@
-<div class="modal fade" id="new-medical-clearance-modal" data-backdrop="static" keyboard="false" tabindex="-1">
+<div class="modal fade" id="new-medical-clearance-modal" data-backdrop="static" data-keyboard="false" tabindex="-1">
     <div class="modal-dialog modal-dialog-scrollable">
         <div class="modal-content">
             <div class="modal-header bg-alphamed p-2 text-white align-items-center">

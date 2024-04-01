@@ -1,4 +1,4 @@
-<div class="modal fade" id="view-clinical-abstract-modal-{{$record->id}}" data-backdrop="static" keyboard="false" tab-index="-1">
+<div class="modal fade" id="view-clinical-abstract-modal-{{$record->id}}" data-backdrop="static" data-keyboard="false" tab-index="-1">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content text-left">
             <div class="modal-header bg-alphamed p-2 text-white align-items-center">

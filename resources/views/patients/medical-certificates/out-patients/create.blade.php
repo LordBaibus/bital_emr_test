@@ -1,4 +1,4 @@
-<div class="modal fade" id="new-out-patient-modal" data-backdrop="static" keyboard="false" tab-index="-1">
+<div class="modal fade" id="new-out-patient-modal" data-backdrop="static" data-keyboard="false" tab-index="-1">
     <div class="modal-dialog modal-dialog-scrollable ">
         <div class="modal-content text-left">
             <div class="modal-header bg-alphamed p-2 text-white align-items-center">
@@ -151,43 +151,3 @@
     </div>
 </div>
 
-
-{{-- 
-<div class="col-sm-12">
-    <span>Certificate No. <input id="" class="form-control form-control-sm d-inline w-auto"></span>
-</div>
-<div class="col-sm-12">
-    <span>To Whom It May Concern;</span>
-</div>
-<div class="col-sm-12">
-    <p class="text-justify mb-0">
-        This is to certify that 
-        <span class="border-bottom border-dark text-wrap px-2 mr-2"> {{ $patient->first_name . ' ' . $patient->middle_name . ' ' . $patient->last_name }}, </span>
-        @if($patient->birthdate->age < 1)
-            @if($patient->birthdate->diffInMonths() < 1)
-                @if ($patient->birthdate->diffInDays() < 2)
-                    <span class="border-bottom border-dark text-wrap px-2">{{ number_format($patient->birthdate->diffInDays(), 0, '', '') }}</span>day old
-                @else
-                    <span class="border-bottom border-dark text-wrap px-2">{{ number_format($patient->birthdate->diffInDays(), 0, '', '') }}</span>days old
-                @endif
-            @else
-                @if ($patient->birthdate->diffInMonths() < 2)
-                    <span class="border-bottom border-dark text-wrap px-2">{{ number_format($patient->birthdate->diffInMonths(), 0, '', '') }}</span>month old 
-                @else
-                    <span class="border-bottom border-dark text-wrap px-2">{{ number_format($patient->birthdate->diffInMonths(), 0, '', '') }}</span>months old 
-                @endif
-            @endif
-        @else
-            @if($patient->birthdate->age < 2)
-                <span class="border-bottom border-dark text-wrap px-2">{{ $patient->birthdate->age }}</span>year old
-            @else
-                <span class="border-bottom border-dark text-wrap px-2">{{ $patient->birthdate->age }}</span>years old
-            @endif
-        @endif
-        a resident of <span class="border-bottom border-dark text-wrap px-2 mx-2">{{ $patient->address }}, </span> was seen and examined at the clinic on
-        <input id="" class="form-control form-control-sm d-inline w-auto"> and was diagnosed to have:
-
-        
-
-    </p>
-</div> --}}

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\OperativeTechniqueRequest;
 use App\Models\Patients\OperativeTechnique;
 use App\Models\Patients\Patient;
+use App\Models\Setting;
 use Carbon\Carbon;
 
 class OperativeTechniqueController extends Controller
@@ -33,7 +34,6 @@ class OperativeTechniqueController extends Controller
     public function store(OperativeTechniqueRequest $request)
     {
         $year = Carbon::now()->format('Y');
-        //dd($request->validated());
         $validated = $request->validated();
 
         $patient = Patient::findOrFail($request->patient);
@@ -56,8 +56,9 @@ class OperativeTechniqueController extends Controller
      */
     public function show(Patient $patient)
     {
+        $settings = Setting::first();
         $operativeTechniques = $patient->operativeTechniques()->latest()->get();
-        return view('patients.operative-techniques.show', compact('operativeTechniques', 'patient'));
+        return view('patients.operative-techniques.show', compact('operativeTechniques', 'patient', 'settings'));
     }
 
     /**

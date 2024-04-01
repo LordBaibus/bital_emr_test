@@ -1,4 +1,4 @@
-<div class="modal fade" id="new-laboratory-request-modal" data-backdrop="static" keyboard="false" tabindex="-1">
+<div class="modal fade" id="new-laboratory-request-modal" data-backdrop="static" data-keyboard="false" tabindex="-1">
     <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content text-left">
             <div class="modal-header bg-alphamed p-2 text-white align-items-center">
@@ -107,9 +107,9 @@
                                         <label class="form-check-label" for="sgpt">SGPT</label>
                                     </div>
                                     <div class="form-check ml-4">
-                                        <input class="form-check-input" type="checkbox" value="" id="chemistry-others" onchange="chemistryOther()">
+                                        <input class="form-check-input" type="checkbox" value="" id="chemistry-others" onchange="newChemistryOther()">
                                         <label class="form-check-label" for="chemistry-others">Others, please specify</label>
-                                        <textarea id="chemistry-others-textarea" rows="3" disabled oninput="setChemistryOtherValue(this)"></textarea>
+                                        <textarea id="chemistry-others-textarea" rows="3" class="d-block" disabled oninput="setNewChemistryOtherValue(this)"></textarea>
                                     </div>
                                 </div>
                             </fieldset>
@@ -168,9 +168,9 @@
                                             <label class="form-check-label" for="2-dechocardiography-with-doppler">2 Dechocardiography (With Doppler)</label>
                                         </div>
                                         <div class="form-check ml-4">
-                                            <input class="form-check-input" type="checkbox" value="" id="imaging-studies-others" onchange="imagingOther()">
+                                            <input class="form-check-input" type="checkbox" value="" id="imaging-studies-others" onchange="newImagingOther()">
                                             <label class="form-check-label" for="imaging-studies-others">Others</label>
-                                            <input id="imaging-studies-others-input" disabled oninput="setImagingStudyOtherValue(this)">
+                                            <input id="imaging-studies-others-input" disabled oninput="setNewImagingStudyOtherValue(this)">
                                         </div>
                                     </div>
                                 </div>
@@ -244,31 +244,31 @@
                             <div class="col">
                                 <span class="font-weight-bold text-uppercase d-block">Instructions:</span>
                                 <div class="form-check ml-4">
-                                    <input class="form-check-input" type="checkbox" value="Nonfasting" id="nonfasting" onclick="forInstruction(this)" onchange="instructionChecks(this)">
+                                    <input class="form-check-input" type="checkbox" value="Nonfasting" id="nonfasting" onclick="newForInstruction(this)" onchange="newInstructionChecks(this)">
                                     <label class="form-check-label" for="nonfasting">Nonfasting</label>
                                 </div>
                                 <div class="form-check ml-4 form-check-inline">
-                                    <input class="form-check-input" type="checkbox" value="Fasting" id="fasting-checkbox" onclick="forInstruction(this)" onchange="instructionChecks(this)">
+                                    <input class="form-check-input" type="checkbox" value="Fasting" id="fasting-checkbox" onclick="newForInstruction(this)" onchange="newInstructionChecks(this)">
                                     <label class="form-check-label" for="fasting-checkbox">Fasting</label>
                                 </div>
                                 <fieldset id="fasting" disabled class="d-inline">
                                     <div class="form-check ml-4 form-check-inline">
-                                        <input class="form-check-input" type="checkbox" value="6 Hours" id="6-hours" onclick="forFasting(this)">
+                                        <input class="form-check-input" type="checkbox" value="6 Hours" id="6-hours" onclick="newForFasting(this)">
                                         <label class="form-check-label" for="6-hours">6 Hours</label>
                                     </div>
                                     <div class="form-check ml-4 form-check-inline">
-                                        <input class="form-check-input" type="checkbox" value="8 Hours" id="8-hours" onclick="forFasting(this)">
+                                        <input class="form-check-input" type="checkbox" value="8 Hours" id="8-hours" onclick="newForFasting(this)">
                                         <label class="form-check-label" for="8-hours">8 Hours</label>
                                     </div>
                                     <div class="form-check ml-4 form-check-inline">
-                                        <input class="form-check-input" type="checkbox" value="10 Hours" id="10-hours" onclick="forFasting(this)">
+                                        <input class="form-check-input" type="checkbox" value="10 Hours" id="10-hours" onclick="newForFasting(this)">
                                         <label class="form-check-label" for="10-hours">10 Hours</label>
                                     </div>
                                 </fieldset>
                                 <div class="form-check ml-4">
-                                    <input class="form-check-input" type="checkbox" value="" id="instructions-others" onclick="forInstruction(this)" onchange="instructionChecks(this)">
+                                    <input class="form-check-input" type="checkbox" value="" id="instructions-others" onclick="newForInstruction(this)" onchange="newInstructionChecks(this)">
                                     <label class="form-check-label" for="instructions-others">Others</label>
-                                    <input id="instructions-others-input" disabled class="d-block" oninput="setInstructionOtherValue(this)">
+                                    <input id="instructions-others-input" disabled class="d-block" oninput="setNewInstructionOtherValue(this)">
                                 </div>
                             </div>
                         </fieldset>
