@@ -36,7 +36,7 @@
                 <div class="card card-outline card-alphamed">
                     <div class="card-header py-2">
                         <button class="btn btn-sm btn-dark" 
-                            @can('create', \App\Models\Patients\AdmittingOrder::class) data-toggle="modal" data-target="#new-visit-record-modal" @else onclick="noAccess()" @endcan>
+                            @can('create', \App\Models\Patients\AdmittingOrder::class) data-toggle="modal" data-target="#new-admitting-order-modal" @else onclick="noAccess()" @endcan>
                             <i class="fas fa-plus-circle mx-1"></i>
                             {{ __('Add New Record') }}
                         </button>
