@@ -1,14 +1,14 @@
 <div id="operative-technique-document-{{$record->id}}" style="display: none;">
     <div id="container" style="font-family: sans-serif; border: 1px solid black; height: 100%;">
-        <div class="letter-heading" style="padding: 15px 0;border-bottom: 1px solid black;">
+        <div class="letter-heading" style="padding: 15px 0;">
             <div style="display: flex; justify-content: space-around; align-items: center;">
                 <div style="text-align: center;">
-                    <img src="{{ asset('images/AlphamedLogo.png') }}" width="100" height="100" style="border-radius: 50%;">
+                    <img src="{{ $settings->logo1_image }}" width="100" height="100" style="border-radius: 50%;">
                 </div>
                 <div style="text-align: center; display: flex; flex-direction: column; justify-content: center;">
-                    <h2 style="font-weight: bold; margin: 0;">ALVIN G. PENAFIEL MD, MHA, FPCP, FPCCP</h2>
-                    <p style="font-size: 1.3rem; margin: 0;">Pulmonary Medicine and Critical Care</p>
-                    <div style="margin-top: 15px; font-size: 1.055rem; text-align: center;">
+                    <h3 style="font-weight: bold; margin: 0;">ALVIN G. PENAFIEL MD, MHA, FPCP, FPCCP</h3>
+                    <p style="font-size: 1.1rem; margin: 0;">Pulmonary Medicine and Critical Care</p>
+                    <div style="margin-top: 15px; font-size: 0.9rem; text-align: center;">
                         <div>
                             <span>Greencity Medical Center (room 29) Mon-Wed-Fri 2-5pm</span>
                         </div>
@@ -21,7 +21,7 @@
                     </div>
                 </div>
                 <div style="text-align: center;">
-                    <img src="{{ asset('images/AlphamedLogo.png') }}" width="100" height="100" style="border-radius: 50%;">
+                    <img src="{{ $settings->logo2_image }}" width="100" height="100" style="border-radius: 50%;">
                 </div>
             </div>
         </div>

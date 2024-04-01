@@ -132,3 +132,5 @@
         </div>
     </div>
 </div>
+
+@include('patients.procedure-forms.document-template')
