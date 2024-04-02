@@ -46,8 +46,6 @@ class MedicalCertificateInPatientController extends Controller
             }
         }
 
-        //dd($validated);
-
         $patient->medicalCertificateInPatients()->create($validated);
 
         $patient->documentCount()->update([
@@ -81,7 +79,17 @@ class MedicalCertificateInPatientController extends Controller
      */
     public function update(MedicalCertificateInPatientRequest $request, MedicalCertificateInPatient $medicalCertificateInPatient)
     {
-        //
+        $validated = $request->validated();
+
+        foreach($validated as $key => $value) {
+            if($value === null) {
+                $validated[$key] = '';
+            }
+        }
+
+        $medicalCertificateInPatient->update($validated);
+
+        return back();
     }
 
     /**
