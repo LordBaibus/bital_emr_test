@@ -191,46 +191,128 @@
     </div>
 </div>
 
-<div class="row px-4">
-    <span>
-        Please have this test done on/or before 
-        <input type="text" id="diagnostic-date" name="diagnostic_date">
-        at 
-        <input type="text" id="diagnostic-at" name="diagnostic_at">
-    </span>
+<hr>
 
-    <fieldset id="instruction">
-        <div class="col">
-            <span class="font-weight-bold text-uppercase d-block">Instructions:</span>
-            <div class="form-check ml-4">
-                <input class="form-check-input" type="checkbox" value="Nonfasting" id="nonfasting" onclick="newForInstruction(this)" onchange="newInstructionChecks(this)">
-                <label class="form-check-label" for="nonfasting">Nonfasting</label>
-            </div>
-            <div class="form-check ml-4 form-check-inline">
-                <input class="form-check-input" type="checkbox" value="Fasting" id="fasting-checkbox" onclick="newForInstruction(this)" onchange="newInstructionChecks(this)">
-                <label class="form-check-label" for="fasting-checkbox">Fasting</label>
-            </div>
-            <fieldset id="fasting" disabled class="d-inline">
-                <div class="form-check ml-4 form-check-inline">
-                    <input class="form-check-input" type="checkbox" value="6 Hours" id="6-hours" onclick="newForFasting(this)">
-                    <label class="form-check-label" for="6-hours">6 Hours</label>
+<div class="row">
+    <fieldset id="therapeutic">
+        <span class="mx-1">Therapeutic:</span>
+        <div class="form-check form-check-inline mr-1">
+            <input class="form-check-input" type="checkbox" value="Oxygen" id="oxygen">
+            <label class="form-check-label" for="oxygen">Oxygen</label>
+        </div>
+        <span>Inhalation via</span>
+        <input type="text" id="inhalation-via" disabled>
+        <div class="form-check form-check-inline mr-1">
+            <input class="form-check-input" type="checkbox" value="Nasal Cannula" id="nasal-cannula">
+            <label class="form-check-label" for="nasal-cannula">Nasal Cannula</label>
+        </div>
+        <div class="form-check form-check-inline mr-1">
+            <input class="form-check-input" type="checkbox" value="" id="lpm">
+        </div>
+        <input type="text" id="for-lpm" disabled class="d-inline" style="width: 100px;">
+        <label class="form-check-label" for="lpm">Lpm</label>
+        <div class="row g-3 justify-content-end">
+            <div class="col-4">
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="%FiO2" id="%fi02">
+                    <label class="form-check-label" for="%fi02">%FiO2</label>
                 </div>
-                <div class="form-check ml-4 form-check-inline">
-                    <input class="form-check-input" type="checkbox" value="8 Hours" id="8-hours" onclick="newForFasting(this)">
-                    <label class="form-check-label" for="8-hours">8 Hours</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="Venturi Mask" id="venturi-mask">
+                    <label class="form-check-label" for="venturi-mask">Venturi Mask</label>
                 </div>
-                <div class="form-check ml-4 form-check-inline">
-                    <input class="form-check-input" type="checkbox" value="10 Hours" id="10-hours" onclick="newForFasting(this)">
-                    <label class="form-check-label" for="10-hours">10 Hours</label>
+                <div class="form-check">
+                    <input class="form-check-input" type="checkbox" value="Others" id="others">
+                    <label class="form-check-label" for="others">Others</label>
+                    <input type="text" id="for-others" disabled class="w-auto">
                 </div>
-            </fieldset>
-            <div class="form-check ml-4">
-                <input class="form-check-input" type="checkbox" value="" id="instructions-others" onclick="newForInstruction(this)" onchange="newInstructionChecks(this)">
-                <label class="form-check-label" for="instructions-others">Others</label>
-                <input id="instructions-others-input" disabled class="d-block" oninput="setNewInstructionOtherValue(this)">
             </div>
         </div>
     </fieldset>
+</div>
+
+<div class="row px-3">
+    <div class="col-sm-12">
+        <fieldset id="iv-fluid">
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="IV Fluid" id="iv-fluid-checkbox">
+                <label class="form-check-label" for="iv-fluid-checkbox">IV Fluid :</label>
+            </div>
+            <div class="row g-2 justify-content-center">
+                <div class="col-7 pl-5">
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" value="PNSS 1L x" id="pnss-1l-x">
+                        <label class="form-check-label mr-1" for="pnss-1l-x">PNSS 1L x</label>
+                        <input type="text" id="for-pnss-1l-x" style="border: none; border-bottom: 1px solid black;" disabled>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" value="D5 0.3 NaCl x" id="d5-03-nacl-x">
+                        <label class="form-check-label mr-1" for="d5-03-nacl-x">D5 0.3 NaCl x</label>
+                        <input type="text" id="for-d5-03-nacl-x" style="border: none; border-bottom: 1px solid black;" disabled>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" value="D5 0.9 NaCl x" id="d5-09-nacl-x">
+                        <label class="form-check-label mr-1" for="d5-09-nacl-x">D5 0.9 NaCl x</label>
+                        <input type="text" id="for-d5-09-nacl-x" style="border: none; border-bottom: 1px solid black;" disabled>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" value="D5 Water 50ml x" id="d5-water-50ml-x">
+                        <label class="form-check-label mr-1" for="d5-water-50ml-x">D5 Water 50ml x</label>
+                        <input type="text" id="for-d5-water-50ml-x" style="border: none; border-bottom: 1px solid black;" disabled>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" value="D5 Water 1L x" id="d5-water-1l-x">
+                        <label class="form-check-label mr-1" for="d5-water-1l-x">D5 Water 1L x</label>
+                        <input type="text" id="for-d5-water-1l-x" style="border: none; border-bottom: 1px solid black;" disabled>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" value="D5 NM 1L x" id="d5-nm-1l-x">
+                        <label class="form-check-label mr-1" for="d5-nm-1l-x">D5 NM 1L x</label>
+                        <input type="text" id="for-d5-nm-1l-x" style="border: none; border-bottom: 1px solid black;" disabled>
+                    </div>
+                </div>
+                <div class="col-5">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="10 cc/hr" id="10-cc-hr">
+                        <label class="form-check-label" for="10-cc-hr">10 cc/hr</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="20 cc/hr" id="20-cc-hr">
+                        <label class="form-check-label" for="20-cc-hr">20 cc/hr</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="40 cc/hr" id="40-cc-hr">
+                        <label class="form-check-label" for="40-cc-hr">40 cc/hr</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="60 cc/hr" id="60-cc-hr">
+                        <label class="form-check-label" for="60-cc-hr">60 cc/hr</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="80 cc/hr" id="80-cc-hr">
+                        <label class="form-check-label" for="80-cc-hr">80 cc/hr</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="100 cc/hr" id="100-cc-hr">
+                        <label class="form-check-label" for="100-cc-hr">100 cc/hr</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="120 cc/hr" id="120-cc-hr">
+                        <label class="form-check-label" for="120-cc-hr">120 cc/hr</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="150 cc/hr" id="150-cc-hr">
+                        <label class="form-check-label" for="150-cc-hr">150 cc/hr</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-check mt-3">
+                <input class="form-check-input" type="checkbox" value="Insert Heplock" id="insert-heplock">
+                <label class="form-check-label" for="insert-heplock">Insert Heplock</label>
+            </div>
+        </fieldset>
+    </div>
 </div>
 
 <hr>

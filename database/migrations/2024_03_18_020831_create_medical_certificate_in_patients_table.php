@@ -14,6 +14,16 @@ return new class extends Migration
         Schema::create('medical_certificate_in_patients', function (Blueprint $table) {
             $table->id();
             $table->foreignId('patient_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();
+            $table->string('certificate_number');
+            $table->date('date_of_admission');
+            $table->date('date_of_discharge');
+            $table->text('diagnosis');
+            $table->text('operation');
+            $table->text('remarks');
+            $table->text('disclaimer');
+            $table->string('attending_physician');
+            $table->string('license');
+            $table->string('ptr');
             $table->timestamps();
         });
     }

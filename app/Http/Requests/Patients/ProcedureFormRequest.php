@@ -43,6 +43,7 @@ class ProcedureFormRequest extends FormRequest
                 'indication' => 'sometimes|nullable|string',
                 'findings' => 'sometimes|nullable|string',
                 'diagnosis' => 'sometimes|nullable|string',
+                'medications' => 'sometimes|nullable|string',
                 'image' => 'nullable',
                 'image.*' => File::image()->max(16 * 1024)
             ];

@@ -105,6 +105,8 @@ class ProcedureFormController extends Controller
             $validated['images'] = $images;
         }
 
+        $validated['name_of_doctor'] = $validated['attending_physician'];
+
         foreach($validated as $key => $value) {
             if($value === null) {
                 $validated[$key] = '';

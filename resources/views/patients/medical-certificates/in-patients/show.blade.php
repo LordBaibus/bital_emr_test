@@ -36,7 +36,7 @@
                 <div class="card card-outline card-alphamed">
                     <div class="card-header py-2">
                         <button class="btn btn-sm btn-dark" 
-                            @can('create', \App\Models\Patients\MedicalCertificateInPatient::class) data-toggle="modal" data-target="#new-visit-record-modal" @else onclick="noAccess()" @endcan>
+                            @can('create', \App\Models\Patients\MedicalCertificateInPatient::class) data-toggle="modal" data-target="#new-in-patient-modal" @else onclick="noAccess()" @endcan>
                             <i class="fas fa-plus-circle mx-1"></i>
                             {{ __('Add New Record') }}
                         </button>
@@ -62,9 +62,9 @@
                             <thead class="table-dark">
                                 <tr>
                                     <th>Certificate Number</th>
-                                    <th>Visit Date</th>
-                                    <th>Assessment</th>
-                                    <th>Remarks</th>
+                                    <th>Date of Admission</th>
+                                    <th>Date of Discharge</th>
+                                    <th>Diagnosis</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -73,21 +73,30 @@
                                     <tr>
                                         <td>
                                             <i class="fas fa-print mx-2"></i>
-                                            {{ $record->visit_number }}
+                                            {{ $record->certificate_number }}
                                         </td>
-                                        <td>{{ $record->visit_date->format('m/d/Y') }}</td>
-                                        <td>{{ $record->assessment }}</td>
+                                        <td>{{ $record->date_of_admission->format('m/d/Y') }}</td>
+                                        <td>{{ $record->date_of_discharge->format('m/d/Y') }}</td>
                                         <td>{{ $record->remarks }}</td>
                                         <td class="text-center">
+                                            <button data-toggle="tooltip" data-placement="bottom" data-title="View Record" type="button" class="btn btn-primary btn-sm" 
+                                            onclick="@can('view', $record) viewInPatientModal({{$record->id}}) @else noAccess() @endcan">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            @can('view', $record) @include('patients.medical-certificates.in-patients.view') @endcan
+
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 
-                                            onclick="@can('update', $record) editRecordModal({{$record->id}}) @else noAccess() @endcan">
+                                            onclick="@can('update', $record) editInPatientModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-edit"></i>
                                             </button>
+                                            @can('update', $record) @include('patients.medical-certificates.in-patients.edit') @endcan
 
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Delete Record" type="button" class="btn btn-danger btn-sm" 
-                                            onclick="@can('delete', $record) deleteRecordModal({{$record->id}}) @else noAccess() @endcan">
+                                            onclick="@can('delete', $record) deleteInPatientModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-trash"></i>
                                             </button>
+                                            @can('delete', $record) @include('patients.medical-certificates.in-patients.delete') @endcan
+
                                         </td>
                                     </tr>
                                 @endforeach
@@ -113,27 +122,72 @@
         })
     })
 
-    $('#visit_date').datepicker()
-    $('#next-visit').datepicker()
+    $('#date_of_admission').datepicker()
+    $('#date_of_discharge').datepicker()
 
 </script>
 <script>
 
-    function sendNewVisitingRecord(recordId) {
-        const newVisitRecordForm = $('#new-visiting-record-form')
+    function sendNewInPatient() {
+        const newInPatientForm = $('#new-in-patient-form')
 
-        newVisitRecordForm.validate({
+        newInPatientForm.validate({
             errorPlacement: $.noop
         })
         
-        if(newVisitRecordForm.valid()) {
-            newVisitRecordForm.submit()
+        if(newInPatientForm.valid()) {
+            newInPatientForm.submit()
         } else {
             Toast.fire({
                 icon: "error",
                 title: "Please fill the necessary information!"
             })
         }
+    }
+
+    function sendUpdateInPatient(recordId) {
+        const updateInPatientForm = $(`#edit-in-patient-form-${recordId}`)
+
+        updateInPatientForm.validate({
+            errorPlacement: $.noop
+        })
+        
+        if(updateInPatientForm.valid()) {
+            updateInPatientForm.submit()
+        } else {
+            Toast.fire({
+                icon: "error",
+                title: "Please fill the necessary information!"
+            })
+        }
+    }
+
+    function viewInPatientModal(recordId) {
+        $(`#view-in-patient-modal-${recordId}`).modal('show')
+    }
+
+    function editInPatientModal(recordId) {
+        $(`#edit-in-patient-modal-${recordId}`).modal('show')
+        $(`#date_of_admission_${recordId}`).datepicker()
+        $(`#date_of_discharge_${recordId}`).datepicker()
+    }
+
+    function deleteInPatientModal(recordId) {
+        Swal.fire({
+            title: 'Delete Record?',
+            icon: 'warning',
+            text: 'Are you sure you want to delete this medical certificate record?',
+            allowOutsideClick: false,
+            showConfirmButton: true,
+            confirmButtonText: 'Delete',
+            confirmButtonColor: '#dc3545',
+            showCancelButton: true,
+            focusCancel: true,
+        }).then(result => {
+            if(result.isConfirmed) {
+                $(`#delete-in-patient-form-${recordId}`).submit()
+            }
+        })
     }
 </script>
 @endsection

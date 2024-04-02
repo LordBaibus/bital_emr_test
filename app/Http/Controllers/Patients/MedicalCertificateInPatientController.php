@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\MedicalCertificateInPatientRequest;
 use App\Models\Patients\MedicalCertificateInPatient;
 use App\Models\Patients\Patient;
+use App\Models\Setting;
+use Carbon\Carbon;
 
 class MedicalCertificateInPatientController extends Controller
 {
@@ -31,7 +33,29 @@ class MedicalCertificateInPatientController extends Controller
      */
     public function store(MedicalCertificateInPatientRequest $request)
     {
-        //
+        $year = Carbon::now()->format('Y');
+        $patient = Patient::findOrFail($request->patient);
+        $count = $patient->documentCount->medical_certificate_in_patient_count;
+        $validated = $request->validated();
+
+        $validated['certificate_number'] = 'MC'.$year.str_pad($count + 1, 6, '0', STR_PAD_LEFT);
+
+        foreach($validated as $key => $value) {
+            if($value === null) {
+                $validated[$key] = '';
+            }
+        }
+
+        //dd($validated);
+
+        $patient->medicalCertificateInPatients()->create($validated);
+
+        $patient->documentCount()->update([
+            'medical_certificate_in_patient_count' => $count + 1
+        ]);
+
+        return back();
+
     }
 
     /**
@@ -39,8 +63,9 @@ class MedicalCertificateInPatientController extends Controller
      */
     public function show(Patient $patient)
     {
+        $settings = Setting::first();
         $medicalCertificateInPatients = $patient->medicalCertificateInPatients()->latest()->get();
-        return view('patients.medical-certificates.in-patients.show', compact('medicalCertificateInPatients', 'patient'));
+        return view('patients.medical-certificates.in-patients.show', compact('medicalCertificateInPatients', 'patient', 'settings'));
     }
 
     /**
@@ -64,6 +89,8 @@ class MedicalCertificateInPatientController extends Controller
      */
     public function destroy(MedicalCertificateInPatient $medicalCertificateInPatient)
     {
-        //
+        $medicalCertificateInPatient->delete();
+
+        return back();
     }
 }

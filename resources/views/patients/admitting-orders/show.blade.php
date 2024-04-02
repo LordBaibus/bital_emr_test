@@ -118,7 +118,7 @@
 
 </script>
 <script>
-    function sendNewVisitingRecord(recordId) {
+    function sendNewVisitingRecord() {
         const newVisitRecordForm = $('#new-visiting-record-form')
 
         newVisitRecordForm.validate({
@@ -134,5 +134,6 @@
             })
         }
     }
+
 </script>
 @endsection
