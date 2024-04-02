@@ -137,7 +137,7 @@
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-calendar"></i></span>
                             </div>
-                            <input type="text" id="next-visit-{{$record->id}}" name="next_visit" class="form-control @if($errors->has('update')) @error('next_visit') is-invalid @enderror @endif" placeholder="mm/dd/yyyy" value="{{ $errors->has('update') ? old('next_visit') : $record->next_visit }}" autocomplete="off">
+                            <input type="text" id="next-visit-{{$record->id}}" name="next_visit" class="form-control @if($errors->has('update')) @error('next_visit') is-invalid @enderror @endif" placeholder="mm/dd/yyyy" value="{{ $errors->has('update') ? old('next_visit') : $record->next_visit->format('m/d/Y') }}" autocomplete="off">
                         </div>
                     </div>
 

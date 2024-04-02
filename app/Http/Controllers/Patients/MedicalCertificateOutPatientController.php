@@ -71,11 +71,11 @@ class MedicalCertificateOutPatientController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(MedicalCertificateOutPatientRequest $request, MedicalCertificateOutPatient $record)
+    public function update(MedicalCertificateOutPatientRequest $request, MedicalCertificateOutPatient $medicalCertificateOutPatient)
     {
         $validated = $request->validated();
 
-        $record->update($validated);
+        $medicalCertificateOutPatient->update($validated);
 
         return back();
     }

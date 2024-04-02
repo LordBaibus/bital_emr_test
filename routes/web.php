@@ -78,7 +78,7 @@ Route::middleware('auth')->group(function(){
                 Route::get('view/{patient}', 'show')->name('visiting_records.view');
                 Route::post('save', 'store')->can('create', VisitingRecord::class)->name('visiting_records.save');
                 Route::put('update/{visitingRecord}', 'update')->can('update', 'visitingRecord')->name('visiting_records.update');
-                Route::delete('delete/{visitinRrecord}', 'destroy')->can('delete', 'visitingRecord')->name('visiting_records.delete');
+                Route::delete('delete/{visitingRecord}', 'destroy')->can('delete', 'visitingRecord')->name('visiting_records.delete');
             });
         });
 

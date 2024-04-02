@@ -169,6 +169,15 @@
 
     function editOutPatientModal(recordId) {
         $(`#edit-out-patient-modal-${recordId}`).modal('show')
+
+        $(`#date_of_consult_${recordId}`).datepicker()
+
+        $(`#visit-record-diagnosis-container-${recordId}`).select2({
+            placeholder: 'Select record to retrieve diagnosis'
+        })
+        $(`#visit-record-remarks-container-${recordId}`).select2({
+            placeholder: 'Select record to retrieve remarks'
+        })
     }
 
     function deleteOutPatientModal(recordId) {

@@ -59,7 +59,7 @@
                                 <input type="text" id="date_prescribed_{{$record->id}}" name="date_prescribed" required 
                                 class="form-control @if($errors->has('store')) @error('date_prescribed') is-invalid @enderror @endif" 
                                 placeholder="mm/dd/yyyy" autocomplete="off" 
-                                value="{{ $errors->has('store') ? old('date_prescribed') : Carbon\Carbon::now()->format('m/d/Y') }}">
+                                value="{{ $errors->has('store') ? old('date_prescribed') : $record->date_prescribed->format('m/d/Y') }}">
                             </div>
                         </div>
                         <div class="col-lg-4 col-sm-6">
@@ -71,7 +71,7 @@
                                 <input type="text" id="appointment_date_{{$record->id}}" name="appointment_date" 
                                 class="form-control @if($errors->has('store')) @error('appointment_date') is-invalid @enderror @endif" 
                                 placeholder="mm/dd/yyyy" autocomplete="off" 
-                                value="{{ $errors->has('store') ? old('appointment_date') : '' }}" >
+                                value="{{ $errors->has('store') ? old('appointment_date') : ($record->appointment_date ? $record->appointment_date->format('m/d/Y') : '') }}" >
                             </div>
                         </div>
                     </div>

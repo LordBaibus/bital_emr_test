@@ -40,21 +40,22 @@
                     @csrf
                     @method('PUT')
                     <div class="form-group row mb-2">
-                        <label for="date_of_consult" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Date of Consult:</label>
+                        <label for="date_of_consult_{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Date of Consult:</label>
                         <div class="col-sm-6 input-group input-group-sm">
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-calendar"></i></span>
                             </div>
-                            <input type="text" id="date_of_consult" name="date_of_consult" required class="form-control @if($errors->has('update')) @error('date_of_consult') is-invalid @enderror @endif" placeholder="mm/dd/yyyy" value="{{ $errors->has('update') ? old('date_of_consult') : '' }}" autocomplete="off">
+                            <input type="text" id="date_of_consult_{{$record->id}}" name="date_of_consult" required class="form-control @if($errors->has('update')) @error('date_of_consult') is-invalid @enderror @endif" placeholder="mm/dd/yyyy" value="{{ $errors->has('update') ? old('date_of_consult') : $record->date_of_consult->format('m/d/Y') }}" autocomplete="off">
                         </div>
                     </div>
                     <div class="form-group row mb-1">
-                        <label for="diagnosis" class="col-sm-3 col-form-label col-form-label-sm"><span class="text-danger">*</span> Diagnosis:</label>
+                        <label for="diagnosis_{{$record->id}}" class="col-sm-3 col-form-label col-form-label-sm"><span class="text-danger">*</span> Diagnosis:</label>
                         <div class="col-sm-6 input-group input-group-sm mb-2">
-                            <select type="text" id="visit-record-diagnosis-container" class="form-control form-control-sm">
+                            <select type="text" id="visit-record-diagnosis-container-{{$record->id}}" class="form-control form-control-sm">
+                                <option></option>
                                 @if($patient->visitingRecords()->exists())
                                     @foreach ($patient->visitingRecords()->latest()->get() as $value)
-                                        <option value="{{ $value->assessment }}" >{{ $value->assessment }}</option>
+                                        <option value="{{ $value->assessment }}" >{{ $value->visit_number }}</option>
                                     @endforeach
                                 @endif
                             </select>
@@ -68,25 +69,26 @@
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-file"></i></span>
                             </div>
-                            <textarea type="text" id="diagnosis" name="diagnosis" required class="form-control @if($errors->has('update')) @error('diagnosis') is-invalid @enderror @endif" placeholder="Diagnosis" value="{{ $errors->has('update') ? old('diagnosis') : '' }}"></textarea>
+                            <textarea type="text" id="diagnosis_{{$record->id}}" name="diagnosis" required class="form-control @if($errors->has('update')) @error('diagnosis') is-invalid @enderror @endif" placeholder="Diagnosis" value="{{ $errors->has('update') ? old('diagnosis') : $record->diagnosis }}">{{ $record->diagnosis }}</textarea>
                         </div>
                     </div>
                     <div class="form-group row mb-2">
-                        <label for="operation" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Operation:</label>
+                        <label for="operation_{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Operation:</label>
                         <div class="col-sm-12 input-group input-group-sm">
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-file"></i></span>
                             </div>
-                            <textarea type="text" id="operation" name="operation" required class="form-control @if($errors->has('update')) @error('operation') is-invalid @enderror @endif" placeholder="Operation" value="{{ $errors->has('update') ? old('operation') : '' }}"></textarea>
+                            <textarea type="text" id="operation_{{$record->id}}" name="operation" required class="form-control @if($errors->has('update')) @error('operation') is-invalid @enderror @endif" placeholder="Operation" value="{{ $errors->has('update') ? old('operation') : $record->operation }}">{{ $record->operation }}</textarea>
                         </div>
                     </div>
                     <div class="form-group row mb-1">
-                        <label for="remarks" class="col-sm-3 col-form-label col-form-label-sm">Remarks:</label>
+                        <label for="remarks_{{$record->id}}" class="col-sm-3 col-form-label col-form-label-sm">Remarks:</label>
                         <div class="col-sm-6 input-group input-group-sm mb-2">
-                            <select type="text" id="visit-record-remarks-container" class="form-control form-control-sm">
+                            <select type="text" id="visit-record-remarks-container-{{$record->id}}" class="form-control form-control-sm">
+                                <option></option>
                                 @if($patient->visitingRecords()->exists())
                                     @foreach ($patient->visitingRecords()->latest()->get() as $value)
-                                        <option value="{{ $value->remarks }}" >{{ $value->remarks }}</option>
+                                        <option value="{{ $value->remarks }}" >{{ $value->visit_number }}</option>
                                     @endforeach
                                 @endif
                             </select>
@@ -100,34 +102,34 @@
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-file"></i></span>
                             </div>
-                            <textarea type="text" id="remarks" name="remarks" class="form-control @if($errors->has('update')) @error('remarks') is-invalid @enderror @endif" placeholder="Remarks" value="{{ $errors->has('update') ? old('remarks') : '' }}"></textarea>
+                            <textarea type="text" id="remarks_{{$record->id}}" name="remarks" class="form-control @if($errors->has('update')) @error('remarks') is-invalid @enderror @endif" placeholder="Remarks" value="{{ $errors->has('update') ? old('remarks') : $record->remarks }}">{{ $record->remarks }}</textarea>
                         </div>
                     </div>
                     <div class="form-group row mb-1">
-                        <label for="physician" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Physician:</label>
+                        <label for="physician_{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Physician:</label>
                         <div class="col-sm-12 input-group input-group-sm">
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-user"></i></span>
                             </div>
-                            <input type="text" id="physician" name="physician" required class="form-control @if($errors->has('update')) @error('physician') is-invalid @enderror @endif" placeholder="Physician" value="{{ $errors->has('update') ? old('physician') : '' }}">
+                            <input type="text" id="physician_{{$record->id}}" name="physician" required class="form-control @if($errors->has('update')) @error('physician') is-invalid @enderror @endif" placeholder="Physician" value="{{ $errors->has('update') ? old('physician') : $record->physician }}">
                         </div>
                     </div>
                     <div class="form-group row mb-1">
-                        <label for="license_number" class="col-sm-6 col-form-label col-form-label-sm"><span class="text-danger">*</span> License No.:</label>
-                        <label for="ptr" class="col-sm-6 col-form-label col-form-label-sm"><span class="text-danger">*</span> PTR:</label>
+                        <label for="license_number_{{$record->id}}" class="col-sm-6 col-form-label col-form-label-sm"><span class="text-danger">*</span> License No.:</label>
+                        <label for="ptr_{{$record->id}}" class="col-sm-6 col-form-label col-form-label-sm"><span class="text-danger">*</span> PTR:</label>
                     </div>
                     <div class="form-group row mb-1">
                         <div class="col-sm-6 input-group input-group-sm">
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-credit-card"></i></span>
                             </div>
-                            <input type="text" id="license_number" name="license_number" required class="form-control @if($errors->has('update')) @error('license_number') is-invalid @enderror @endif" placeholder="License Number" value="{{ $errors->has('update') ? old('license_number') : '' }}">
+                            <input type="text" id="license_number_{{$record->id}}" name="license_number" required class="form-control @if($errors->has('update')) @error('license_number') is-invalid @enderror @endif" placeholder="License Number" value="{{ $errors->has('update') ? old('license_number') : $record->license_number }}">
                         </div>
                         <div class="col-sm-6 input-group input-group-sm">
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-credit-card"></i></span>
                             </div>
-                            <input type="text" id="ptr" name="ptr" required class="form-control @if($errors->has('update')) @error('ptr') is-invalid @enderror @endif" placeholder="PTR" value="{{ $errors->has('update') ? old('ptr') : '' }}">
+                            <input type="text" id="ptr_{{$record->id}}" name="ptr" required class="form-control @if($errors->has('update')) @error('ptr') is-invalid @enderror @endif" placeholder="PTR" value="{{ $errors->has('update') ? old('ptr') : $record->ptr }}">
                         </div>
                     </div>
 
