@@ -118,7 +118,7 @@
             autoWidth: false,
             responsive: true,
             order: [],
-            columnDefs: [{ orderable: false, targets: 3,}]
+            columnDefs: [{ orderable: false, targets: 4,}]
         })
     })
 

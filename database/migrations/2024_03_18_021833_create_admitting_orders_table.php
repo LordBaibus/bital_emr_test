@@ -14,6 +14,22 @@ return new class extends Migration
         Schema::create('admitting_orders', function (Blueprint $table) {
             $table->id();
             $table->foreignId('patient_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();
+            $table->string('order_number');
+            $table->date('date_creaated');
+            $table->json('hematology');
+            $table->json('chemistry');
+            $table->json('imaging_studies');
+            $table->json('renal_function_test');
+            $table->json('urine_exam');
+            $table->json('therapeutic');
+            $table->json('iv_fluid');
+            $table->json('oral_medications');
+            $table->json('doctor_referral');
+            $table->json('emergency_dialysis');
+            $table->json('anticoagulant');
+            $table->json('lowflux_dialyzer');
+            $table->json('hiflux_dialyzer');
+            $table->json('comanagement');
             $table->timestamps();
         });
     }

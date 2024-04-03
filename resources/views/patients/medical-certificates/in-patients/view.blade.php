@@ -31,6 +31,62 @@
                         <img src="{{ $settings->logo2_image }}" width="100" height="100" class="rounded-circle">
                     </div>
                 </div>
+                <div class="row my-4 justify-content-center">
+                    <h4 class="font-weight-bold"><u>MEDICAL CERTIFICATE</u></h4>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-8 text-right">
+                        <span class="mr-2">Certificate No.</span> 
+                        <span class="px-2 border-bottom border-dark">{{ $record->certificate_number }}</span>
+                    </div>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-8">To Whom It May Concern,</div>
+                </div>
+
+                <div class="row justify-content-center mt-4">
+                    <div class="col-7">
+                        <p class="text-justify text-wrap">
+                            This is to certify that <span class="border-bottom border-dark px-3">{{ $patient->full_name }}</span>, 
+                            <span class="border-bottom border-dark px-3">{{ $patient->age }}</span>,
+                            resident at <span class="border-bottom border-dark px-3">{{ $patient->address }}</span> was confined in this institution
+                            from <span class="border-bottom border-dark px-3">{{ $record->date_of_admission->format('m/d/Y') }}</span>
+                            to <span class="border-bottom border-dark px-3">{{ $record->date_of_discharge->format('m/d/Y') }}</span>
+                            because of
+                        </p>
+                        <p class="text-justify text-wrap mb-0">
+                            <span class="font-weight-bold text-uppercase">Diagnosis:</span>
+                            <div class="border-bottom border-dark px-3">{{ $record->diagnosis }}</div>
+                        </p>
+                        <p class="text-justify text-wrap mb-0">
+                            <span class="font-weight-bold text-uppercase">Operation:</span>
+                            <div class="border-bottom border-dark px-3">{{ $record->operation }}</div>
+                        </p>
+                        <p class="text-justify text-wrap mb-0">
+                            <span class="font-weight-bold text-uppercase">Remarks:</span>
+                            <div class="border-bottom border-dark px-3">{{ $record->remarks }}</div>
+                        </p>
+                        <p class="text-justify text-wrap mt-5 mb-0">
+                            This certification is issued upon the request of the patient
+                            for whatever purpose/s it may serve
+                            <span class="border-bottom border-dark px-3">{{ $record->disclaimer }}</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="row mt-5 mb-2 justify-content-center">
+                    <div style="font-size: 0.8rem;">
+                        Greecity Medical Center clinic, Jose Abad Santos Avenue, CSFP; tel: 09429744142
+                    </div>
+                    <div style="font-size: 0.8rem;">
+                        St. John Paul II Medical Center, Concepcion-Magalang Road, Magalang, Pampanga; tel: 09193168449
+                    </div>
+                    <div style="font-size: 0.8rem;">
+                        Alphamed Building, MacArthur Highway, City of San Fernando; tel: 09429744142
+                    </div>
+                </div>
             </div>
             <div class="modal-footer py-1">
                 <button onclick="$('#in-patient-document-{{$record->id}}').print()" class="btn btn-success btn-sm">
