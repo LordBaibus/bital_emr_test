@@ -38,14 +38,31 @@
 
                 <form id="new-admitting-order-form" method="POST" action="{{ route('admitting_orders.save') }}" autocomplete="on">
                     @csrf
-
                     @include('patients.admitting-orders.partials.diagnostics')
                     @include('patients.admitting-orders.partials.oral-medication')
                     @include('patients.admitting-orders.partials.others')
+
+
+                    <input type="hidden" name="patient" value="{{$patient->id}}">
+                    <input type="hidden" name="hematology" id="hematology-input-field" value="">
+                    <input type="hidden" name="chemistry" id="chemistry-input-field" value="">
+                    <input type="hidden" name="imagin_studies" id="imaging-studies-input-field" value="">
+                    <input type="hidden" name="renal_function_test" id="renal-function-test-input-field" value="">
+                    <input type="hidden" name="urine_exam" id="urine-exam-input-field" value="">
+                    <input type="hidden" name="therapeutic" id="therapeutic-input-field" value="">
+                    <input type="hidden" name="iv_fluid" id="iv-fluid-input-field" value="">
+                    <input type="hidden" name="oral_medications" id="oral-medication-input-field" value="">
+                    <input type="hidden" name="doctor_referral" id="doctor-referral-input-field" value="">
+                    <input type="hidden" name="emergency_dialysis" id="emergency-dialysis-input-field" value="">
+                    <input type="hidden" name="anticoagulant" id="anticoagulant-input-field" value="">
+                    <input type="hidden" name="lowflux_dialyzer" id="lowflux-dialyzer-input-field" value="">
+                    <input type="hidden" name="hiflux_dialyzer" id="hiflux-dialyzer-input-field" value="">
+                    <input type="hidden" name="comanagement" id="comanagement-input-field" value="">
+
                 </form>
             </div>
             <div class="modal-footer py-1">
-                <button onclick="sendNewAppointment()" class="btn btn-success btn-sm">
+                <button onclick="sendNewAdmittingOrder()" class="btn btn-success btn-sm">
                     <i class="fas fa-check px-1"></i>
                     Save
                 </button>

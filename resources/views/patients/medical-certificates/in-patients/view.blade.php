@@ -1,5 +1,5 @@
 <div class="modal fade" id="view-in-patient-modal-{{$record->id}}" data-backdrop="static" data-keyboard="false" tabindex="-1">
-    <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content text-left">
             <div class="modal-header bg-alphamed p-2 text-white align-items-center">
                 <h5 class="modal-title"><i class="fas fa-print mx-2"></i>{{ $record->certificate_number }}</h5>
@@ -8,7 +8,29 @@
                 </button>
             </div>
             <div class="modal-body">
-                
+                <div class="d-flex justify-content-around">
+                    <div class="text-center">
+                        <img src="{{ $settings->logo1_image }}" width="100" height="100" class="rounded-circle">
+                    </div>
+                    <div class="text-center d-flex flex-column justify-content-center">
+                        <h4 class="font-weight-bold m-0">{{ strtoupper($settings->header_report['header_title']) }}</h4>
+                        <h5 class="font-weight-bold m-0">{{ $settings->header_report['header_sub'] }}</h5>
+                        <div class="mt-2 text-center">
+                            <div>
+                                <span>Greencity Medical Center (room 29) Mon-Wed-Fri 2-5pm</span>
+                            </div>
+                            <div>
+                                <span>St. John Paul II Medical Center (OPD) every Tues 3-5pm</span>
+                            </div>
+                            <div>
+                                <span>Alphamed Building - every Thurs 3-5pm</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <img src="{{ $settings->logo2_image }}" width="100" height="100" class="rounded-circle">
+                    </div>
+                </div>
             </div>
             <div class="modal-footer py-1">
                 <button onclick="$('#in-patient-document-{{$record->id}}').print()" class="btn btn-success btn-sm">

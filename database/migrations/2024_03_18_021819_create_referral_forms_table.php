@@ -14,6 +14,16 @@ return new class extends Migration
         Schema::create('referral_forms', function (Blueprint $table) {
             $table->id();
             $table->foreignId('patient_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();
+            $table->string('referral_number');
+            $table->date('date_of_referral');
+            $table->string('name_of_doctor');
+            $table->string('specialty_of_doctor');
+            $table->text('symptoms');
+            $table->text('impression');
+            $table->text('remarks');
+            $table->string('physician');
+            $table->string('license');
+            $table->string('ptr');
             $table->timestamps();
         });
     }
