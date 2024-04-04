@@ -78,7 +78,8 @@
                             </ul>
                         @endif
 
-                        <p>Please have this test done on/or before 
+                        <p>
+                            Please have this test done on/or before 
                             <span class="px-2 border-dark border-bottom">{{ $record->diagnostic_date->format('m/d/Y') }}</span> 
                             at 
                             <span class="px-2 border-dark border-bottom">{{ $record->diagnostic_at }}</span>
