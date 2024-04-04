@@ -207,7 +207,7 @@
             <label class="form-check-label" for="nasal-cannula">Nasal Cannula</label>
         </div>
         <div class="form-check form-check-inline mr-1">
-            <input class="form-check-input" type="checkbox" value="" id="lpm"  onchange="document.querySelector('#for-lpm').toggleAttribute('disabled'); document.querySelector('#for-lpm').focus()">
+            <input class="form-check-input" type="checkbox" value="" id="lpm"  onchange="document.querySelector('#for-lpm').toggleAttribute('disabled'); document.querySelector('#for-lpm').focus(); document.querySelector('#for-lpm').value = '' ">
         </div>
         <input type="text" id="for-lpm" disabled class="d-inline" style="width: 100px;">
         <label class="form-check-label" for="lpm">Lpm</label>

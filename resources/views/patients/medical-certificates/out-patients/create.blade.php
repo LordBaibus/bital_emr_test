@@ -1,4 +1,4 @@
-<div class="modal fade" id="new-out-patient-modal" data-backdrop="static" data-keyboard="false" tab-index="-1">
+<div class="modal fade" id="new-out-patient-modal" data-backdrop="static" data-keyboard="false" tabindex="-1">
     <div class="modal-dialog modal-dialog-scrollable ">
         <div class="modal-content text-left">
             <div class="modal-header bg-alphamed p-2 text-white align-items-center">
@@ -102,6 +102,18 @@
                                 <span class="input-group-text"><i class="fas fa-file"></i></span>
                             </div>
                             <textarea type="text" id="remarks" name="remarks" class="form-control @if($errors->has('store')) @error('remarks') is-invalid @enderror @endif" placeholder="Remarks" value="{{ $errors->has('store') ? old('remarks') : '' }}"></textarea>
+                        </div>
+                    </div>
+                    <div class="form-group row mb-2">
+                        <label for="disclaimer" class="col-sm-12 col-form-label col-form-label-sm">Disclaimer:</label>
+                        <span class="text-justify px-3 text-wrap w-100">This certification is issued upon the request of the patient for whatever purpose/s it may serve;</span>
+                        <div class="col-sm-12 input-group input-group-sm">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fas fa-file"></i></span>
+                            </div>
+                            <textarea type="text" id="disclaimer" name="disclaimer" 
+                                class="form-control @if($errors->has('store')) @error('disclaimer') is-invalid @enderror @endif" 
+                                placeholder="Disclaimer" value="{{ $errors->has('store') ? old('disclaimer') : '' }}"></textarea>
                         </div>
                     </div>
                     <div class="form-group row mb-1">

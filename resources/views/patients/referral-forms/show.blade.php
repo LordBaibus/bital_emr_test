@@ -36,7 +36,7 @@
                 <div class="card card-outline card-alphamed">
                     <div class="card-header py-2">
                         <button class="btn btn-sm btn-dark" 
-                            @can('create', \App\Models\Patients\ReferralForm::class) data-toggle="modal" data-target="#new-visit-record-modal" @else onclick="noAccess()" @endcan>
+                            @can('create', \App\Models\Patients\ReferralForm::class) data-toggle="modal" data-target="#new-referral-form-modal" @else onclick="noAccess()" @endcan>
                             <i class="fas fa-plus-circle mx-1"></i>
                             {{ __('Add New Record') }}
                         </button>
@@ -61,10 +61,10 @@
                         <table id="recordList" class="table table-sm table-responsive-md table-responsive-sm table-striped table-bordered nowrap">
                             <thead class="table-dark">
                                 <tr>
-                                    <th>Document Code</th>
-                                    <th>Visit Date</th>
-                                    <th>Assessment</th>
-                                    <th>Remarks</th>
+                                    <th>Referral Number</th>
+                                    <th>Referral Date</th>
+                                    <th>Symptoms / Findings</th>
+                                    <th>Impression</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -73,21 +73,29 @@
                                     <tr>
                                         <td>
                                             <i class="fas fa-print mx-2"></i>
-                                            {{ $record->visit_number }}
+                                            {{ $record->referral_number }}
                                         </td>
-                                        <td>{{ $record->visit_date->format('m/d/Y') }}</td>
-                                        <td>{{ $record->assessment }}</td>
-                                        <td>{{ $record->remarks }}</td>
+                                        <td>{{ $record->date_of_referral->format('m/d/Y') }}</td>
+                                        <td>{{ $record->symptoms }}</td>
+                                        <td>{{ $record->impression }}</td>
                                         <td class="text-center">
+                                            <button data-toggle="tooltip" data-placement="bottom" data-title="View Record" type="button" class="btn btn-primary btn-sm" 
+                                            onclick="@can('view', $record) viewReferralFormModal({{$record->id}}) @else noAccess() @endcan">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            @can('view', $record) @include('patients.referral-forms.view') @endcan
+
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 
-                                            onclick="@can('update', $record) editRecordModal({{$record->id}}) @else noAccess() @endcan">
+                                            onclick="@can('update', $record) editReferralFormModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-edit"></i>
                                             </button>
+                                            @can('update', $record) @include('patients.referral-forms.edit') @endcan
 
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Delete Record" type="button" class="btn btn-danger btn-sm" 
-                                            onclick="@can('delete', $record) deleteRecordModal({{$record->id}}) @else noAccess() @endcan">
+                                            onclick="@can('delete', $record) deleteReferralFormModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-trash"></i>
                                             </button>
+                                            @can('delete', $record) @include('patients.referral-forms.delete') @endcan
                                         </td>
                                     </tr>
                                 @endforeach
@@ -109,31 +117,85 @@
             autoWidth: false,
             responsive: true,
             order: [],
-            columnDefs: [{ orderable: false, targets: 3,}]
+            columnDefs: [{ orderable: false, targets: 4,}]
         })
     })
 
-    $('#visit_date').datepicker()
-    $('#next-visit').datepicker()
+    $('#date_of_referral').datepicker()
+
+    $('#visit-record-assessment-container').select2({
+        dropdownParent: $('#new-referral-form-modal'),
+        placeholder: 'Select record to retrieve remarks'
+    })
 
 </script>
 <script>
 
-    function sendNewVisitingRecord(recordId) {
-        const newVisitRecordForm = $('#new-visiting-record-form')
+    function sendNewReferralForm() {
+        const newReferralForm = $('#new-referral-form')
 
-        newVisitRecordForm.validate({
+        newReferralForm.validate({
             errorPlacement: $.noop
         })
         
-        if(newVisitRecordForm.valid()) {
-            newVisitRecordForm.submit()
+        if(newReferralForm.valid()) {
+            newReferralForm.submit()
         } else {
             Toast.fire({
                 icon: "error",
                 title: "Please fill the necessary information!"
             })
         }
+    }
+
+    function sendUpdateReferralForm(recordId) {
+        const updateReferralForm = $(`#edit-referral-form-${recordId}`)
+
+        updateReferralForm.validate({
+            errorPlacement: $.noop
+        })
+        
+        if(updateReferralForm.valid()) {
+            updateReferralForm.submit()
+        } else {
+            Toast.fire({
+                icon: "error",
+                title: "Please fill the necessary information!"
+            })
+        }
+    }
+
+    function viewReferralFormModal(recordId) {
+        $(`#view-referral-form-modal-${recordId}`).modal('show')
+    }
+    
+    function editReferralFormModal(recordId) {
+        $(`#edit-referral-form-modal-${recordId}`).modal('show')
+
+        $(`#date_of_referral_${recordId}`).datepicker()
+
+        $(`#visit-record-assessment-container-${recordId}`).select2({
+            dropdownParent: $(`#edit-referral-form-modal-${recordId}`),
+            placeholder: 'Select record to retrieve remarks'
+        })
+    }
+
+    function deleteReferralFormModal(recordId) {
+        Swal.fire({
+            title: 'Delete Record?',
+            icon: 'warning',
+            text: 'Are you sure you want to delete this referral form record?',
+            allowOutsideClick: false,
+            showConfirmButton: true,
+            confirmButtonText: 'Delete',
+            confirmButtonColor: '#dc3545',
+            showCancelButton: true,
+            focusCancel: true,
+        }).then(result => {
+            if(result.isConfirmed) {
+                $(`#delete-referral-form-${recordId}`).submit()
+            }
+        })
     }
 </script>
 @endsection

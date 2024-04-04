@@ -101,3 +101,5 @@
         </div>
     </div>
 </div>
+
+@include('patients.medical-certificates.in-patients.document-template')

@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\ReferralFormRequest;
 use App\Models\Patients\Patient;
 use App\Models\Patients\ReferralForm;
+use App\Models\Setting;
+use Carbon\Carbon;
 
 class ReferralFormController extends Controller
 {
@@ -31,7 +33,26 @@ class ReferralFormController extends Controller
      */
     public function store(ReferralFormRequest $request)
     {
-        //
+        $year = Carbon::now()->format('Y');
+        $validated = $request->validated();
+        $patient = Patient::findOrFail($request->patient);
+        $count = $patient->documentCount->referral_forms_count;
+
+        $validated['referral_number'] = 'RL'.$year.str_pad($count + 1, 6, '0', STR_PAD_LEFT);
+
+        foreach($validated as $key => $value) {
+            if($value === null) {
+                $validated[$key] = '';
+            }
+        }
+
+        $patient->referralForms()->create($validated);
+
+        $patient->documentCount()->update([
+            'referral_forms_count' => $count + 1
+        ]);
+
+        return back();
     }
 
     /**
@@ -39,8 +60,9 @@ class ReferralFormController extends Controller
      */
     public function show(Patient $patient)
     {
+        $settings = Setting::first();
         $referralForms = $patient->referralForms()->latest()->get();
-        return view('patients.referral-forms.show', compact('referralForms', 'patient'));
+        return view('patients.referral-forms.show', compact('referralForms', 'patient', 'settings'));
     }
 
     /**
@@ -56,7 +78,17 @@ class ReferralFormController extends Controller
      */
     public function update(ReferralFormRequest $request, ReferralForm $referralForm)
     {
-        //
+        $validated = $request->validated();
+
+        foreach($validated as $key => $value) {
+            if($value === null) {
+                $validated[$key] = '';
+            }
+        }
+
+        $referralForm->update($validated);
+        
+        return back();
     }
 
     /**
@@ -64,6 +96,8 @@ class ReferralFormController extends Controller
      */
     public function destroy(ReferralForm $referralForm)
     {
-        //
+        $referralForm->delete();
+
+        return back();
     }
 }

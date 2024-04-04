@@ -19,6 +19,7 @@ return new class extends Migration
             $table->text('diagnosis');
             $table->text('operation');
             $table->text('remarks')->nullable();
+            $table->text('disclaimer')->nullable();
             $table->string('physician');
             $table->string('license_number');
             $table->string('ptr');

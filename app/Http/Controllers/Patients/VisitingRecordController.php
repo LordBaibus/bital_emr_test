@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\VisitingRecordRequest;
 use App\Models\Patients\Patient;
 use App\Models\Patients\VisitingRecord;
+use App\Models\Setting;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -58,8 +59,9 @@ class VisitingRecordController extends Controller
      */
     public function show(Patient $patient)
     {
+        $settings = Setting::first();
         $visitingRecords = $patient->visitingRecords()->latest()->get();
-        return view('patients.visiting-records.show', compact('visitingRecords', 'patient'));
+        return view('patients.visiting-records.show', compact('visitingRecords', 'patient', 'settings'));
     }
 
     /**

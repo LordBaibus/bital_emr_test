@@ -80,6 +80,7 @@
                                             onclick="@can('view', $record) viewOutPatientModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-eye"></i>
                                             </button>
+                                            @can('view', $record) @include('patients.medical-certificates.out-patients.view') @endcan
 
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 
                                             onclick="@can('update', $record) editOutPatientModal({{$record->id}}) @else noAccess() @endcan">
@@ -119,10 +120,12 @@
     $('#date_of_consult').datepicker()
 
     $('#visit-record-diagnosis-container').select2({
+        dropdownParent: $('#new-out-patient-modal'),
         placeholder: 'Select record to retrieve diagnosis'
     })
 
     $('#visit-record-remarks-container').select2({
+        dropdownParent: $('#new-out-patient-modal'),
         placeholder: 'Select record to retrieve remarks'
     })
 </script>
@@ -164,7 +167,7 @@
     }
 
     function viewOutPatientModal(recordId) {
-
+        $(`#view-out-patient-modal-${recordId}`).modal('show')
     }
 
     function editOutPatientModal(recordId) {

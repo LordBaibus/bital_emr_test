@@ -29,6 +29,7 @@ class MedicalCertificateOutPatientRequest extends FormRequest
                 'diagnosis' => 'required|string',
                 'operation' => 'required|string',
                 'remarks' => 'sometimes|nullable|string',
+                'disclaimer' => 'sometimes|nullable|string',
                 'physician' => 'required|string',
                 'license_number' => 'required|string',
                 'ptr' => 'required|string'
@@ -40,6 +41,7 @@ class MedicalCertificateOutPatientRequest extends FormRequest
                 'diagnosis' => 'required|string',
                 'operation' => 'required|string',
                 'remarks' => 'sometimes|nullable|string',
+                'disclaimer' => 'sometimes|nullable|string',
                 'physician' => 'required|string',
                 'license_number' => 'required|string',
                 'ptr' => 'required|string'

@@ -105,6 +105,18 @@
                             <textarea type="text" id="remarks_{{$record->id}}" name="remarks" class="form-control @if($errors->has('update')) @error('remarks') is-invalid @enderror @endif" placeholder="Remarks" value="{{ $errors->has('update') ? old('remarks') : $record->remarks }}">{{ $record->remarks }}</textarea>
                         </div>
                     </div>
+                    <div class="form-group row mb-2">
+                        <label for="disclaimer_{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm">Disclaimer:</label>
+                        <span class="text-justify px-3 w-100 text-wrap">This certification is issued upon the request of the patient for whatever purpose/s it may serve;</span>
+                        <div class="col-sm-12 input-group input-group-sm">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fas fa-file"></i></span>
+                            </div>
+                            <textarea type="text" id="disclaimer_{{$record->id}}" name="disclaimer" 
+                                class="form-control @if($errors->has('update')) @error('disclaimer') is-invalid @enderror @endif" 
+                                placeholder="Disclaimer" value="{{ $errors->has('update') ? old('disclaimer') : $record->disclaimer }}">{{ $record->disclaimer }}</textarea>
+                        </div>
+                    </div>
                     <div class="form-group row mb-1">
                         <label for="physician_{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Physician:</label>
                         <div class="col-sm-12 input-group input-group-sm">

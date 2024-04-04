@@ -16,6 +16,7 @@ class MedicalCertificateOutPatient extends Model
         'diagnosis',
         'operation',
         'remarks',
+        'disclaimer',
         'physician',
         'license_number',
         'ptr'

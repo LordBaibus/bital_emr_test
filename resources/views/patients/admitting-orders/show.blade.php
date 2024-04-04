@@ -190,7 +190,81 @@
         let hiFluxArray = []
         let otherDataArray = []
 
-        
+        const hematologyCheckbox =  document.querySelectorAll('#hematology input')
+        const chemistryCheckbox = document.querySelectorAll('#chemistry input, textarea')
+        const imagingCheckbox = document.querySelectorAll('#imaging-studies input')
+        const renalFunctionCheckbox = document.querySelectorAll('#renal-function-test input')
+        const urineExamCheckbox = document.querySelectorAll('#urine-exam input')
+        const therapeuticCheckbox = document.querySelectorAll('#therapeutic input')
+        const ivFluidCheckbox = document.querySelectorAll('#iv-fluid input')
+        const oralMedicationCheckbox = document.querySelectorAll('#oral-medication input')
+        const doctorReferralCheckbox = document.querySelectorAll('#doctor-referral input')
+        const emergencyDialysisCheckbox = document.querySelectorAll('#emergency-dialysis-prescription input')
+        const anticoagulantCheckbox = document.querySelectorAll('#anticoagulant-fieldset input')
+        const lowFluxDialyzerCheckbox = document.querySelectorAll('#lowflux-dialyzer-fieldset input')
+        const hiFluxCheckbox = document.querySelectorAll('#hiflux-dialyzer-fieldset input')
+        const otherDataCheckbox = document.querySelectorAll('#other-data-fieldset input')
+
+        hematologyCheckbox.forEach(element => {
+            if(element.checked) {
+                hematologyArray.push(element.value)
+            }
+        })
+
+        chemistryCheckbox.forEach((element, index) => {
+            if (element.id.includes('others')) {  
+                if(element.checked) {
+                    chemistryArray['others'] = element.value
+                }
+            } else {   
+                if(element.checked) {
+                    chemistryArray[index] = element.value
+                }
+            }
+        })
+
+        imagingCheckbox.forEach((element, index) => {
+            if (element.id.includes('others')) {  
+                if(element.checked) {
+                    imagingArray['others'] = element.value
+                }
+            } else {   
+                if(element.checked) {
+                    imagingArray[index] = element.value
+                }
+            }
+        })
+
+        renalFunctionCheckbox.forEach(element => {
+            if(element.checked) {
+                renalFunctionArray.push(element.value)
+            }
+        })
+
+        urineExamCheckbox.forEach(element => {
+            if(element.checked) {
+                urineExamArray.push(element.value)
+            }
+        })
+
+        therapeuticCheckbox.forEach(element => {
+            if(element.checked) {
+                if(element.id !== 'lpm' && element.id !== 'Others') {
+                    therapeuticArray.push(element.value)
+                }
+            } else {
+                if(element.id === 'inhalation-via' && element.value !== '') {
+                    therapeuticArray['inahalation'] = 'Inhalation via ' + element.value
+                } else if(element.id === 'for-lpm' && element.value !== '') {
+                    therapeuticArray['lpm'] = element.value + ' Lpm'
+                } else if(element.id === 'for-others' && element.value !== '') {
+                    therapeuticArray['others'] = element.value
+                }
+            }
+        })
+
+        console.log(therapeuticArray)
+
     }
 
     function setUpdateValue(recordId) {

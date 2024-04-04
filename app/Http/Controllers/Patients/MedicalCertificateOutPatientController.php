@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\MedicalCertificateOutPatientRequest;
 use App\Models\Patients\MedicalCertificateOutPatient;
 use App\Models\Patients\Patient;
+use App\Models\Setting;
 use Carbon\Carbon;
 
 class MedicalCertificateOutPatientController extends Controller
@@ -56,8 +57,9 @@ class MedicalCertificateOutPatientController extends Controller
      */
     public function show(Patient $patient)
     {
+        $settings = Setting::first();
         $medicalCertificates = $patient->medicalCertificateOutPatients()->latest()->get();
-        return view('patients.medical-certificates.out-patients.show', compact('medicalCertificates', 'patient'));
+        return view('patients.medical-certificates.out-patients.show', compact('medicalCertificates', 'patient', 'settings'));
     }
 
     /**

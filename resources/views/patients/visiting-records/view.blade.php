@@ -107,3 +107,5 @@
         </div>
     </div>
 </div>
+
+@include('patients.visiting-records.document-template')

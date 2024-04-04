@@ -159,7 +159,7 @@
     }
 
     function viewRequestModal(recordId) {
-
+        $(`#view-laboratory-request-modal-${recordId}`).modal('show')
     }
 
     function editRequestModal(recordId) {

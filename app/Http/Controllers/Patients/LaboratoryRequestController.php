@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Patients\LaboratoryRequest;
 use App\Http\Requests\Patients\LaboratoryFormRequest;
 use App\Models\Patients\Patient;
+use App\Models\Setting;
 use Carbon\Carbon;
 
 class LaboratoryRequestController extends Controller
@@ -60,8 +61,9 @@ class LaboratoryRequestController extends Controller
      */
     public function show(Patient $patient)
     {
+        $settings = Setting::first();
         $laboratoryRequests = $patient->laboratoryRequests()->latest()->get();
-        return view('patients.laboratory-requests.show', compact('laboratoryRequests', 'patient'));
+        return view('patients.laboratory-requests.show', compact('laboratoryRequests', 'patient', 'settings'));
     }
 
     /**
