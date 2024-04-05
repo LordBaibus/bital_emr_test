@@ -197,7 +197,7 @@
     <fieldset id="therapeutic">
         <span class="mx-1">Therapeutic:</span>
         <div class="form-check form-check-inline mr-1">
-            <input class="form-check-input" type="checkbox" value="Oxygen" id="oxygen" onchange="document.querySelector('#inhalation-via').toggleAttribute('disabled'); document.querySelector('#inhalation-via').focus()">
+            <input class="form-check-input" type="checkbox" value="Oxygen" id="oxygen" onchange="document.querySelector('#inhalation-via').toggleAttribute('disabled'); document.querySelector('#inhalation-via').focus(); document.querySelector('#inhalation-via').value = '' ">
             <label class="form-check-label" for="oxygen">Oxygen</label>
         </div>
         <span>Inhalation via</span>
@@ -222,7 +222,7 @@
                     <label class="form-check-label" for="venturi-mask">Venturi Mask</label>
                 </div>
                 <div class="form-check">
-                    <input class="form-check-input" type="checkbox" value="Others" id="others" onchange="document.querySelector('#for-others').toggleAttribute('disabled'); document.querySelector('#for-others').focus()">
+                    <input class="form-check-input" type="checkbox" value="" id="others" onchange="document.querySelector('#for-others').toggleAttribute('disabled'); document.querySelector('#for-others').focus(); document.querySelector('#for-others').value = '' ">
                     <label class="form-check-label" for="others">Others</label>
                     <input type="text" id="for-others" disabled class="w-auto">
                 </div>

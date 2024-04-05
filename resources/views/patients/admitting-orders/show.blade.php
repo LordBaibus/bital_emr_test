@@ -249,7 +249,7 @@
 
         therapeuticCheckbox.forEach(element => {
             if(element.checked) {
-                if(element.id !== 'lpm' && element.id !== 'Others') {
+                if(element.id !== 'lpm' && element.id !== 'others') {
                     therapeuticArray.push(element.value)
                 }
             } else {

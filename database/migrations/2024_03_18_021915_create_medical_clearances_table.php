@@ -19,7 +19,7 @@ return new class extends Migration
             $table->text('symptoms');
             $table->text('salient_features');
             $table->text('diagnosis');
-            $table->string('recommendation');
+            $table->text('recommendation');
             $table->string('physician');
             $table->string('license_number');
             $table->string('ptr');

@@ -79,15 +79,23 @@
                                         <td>{{ $record->symptoms }}</td>
                                         <td>{{ $record->diagnosis }}</td>
                                         <td class="text-center">
+                                            <button data-toggle="tooltip" data-placement="bottom" data-title="View Record" type="button" class="btn btn-primary btn-sm" 
+                                            onclick="@can('view', $record) viewMedicalClearanceModal({{$record->id}}) @else noAccess() @endcan">
+                                                <i class="fas fa-eye"></i>
+                                            </button>
+                                            @can('view', $record) @include('patients.medical-clearances.view') @endcan
+
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 
-                                            onclick="@can('update', $record) editRecordModal({{$record->id}}) @else noAccess() @endcan">
+                                            onclick="@can('update', $record) editMedicalClearanceModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-edit"></i>
                                             </button>
+                                            @can('view', $record) @include('patients.medical-clearances.edit') @endcan
 
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Delete Record" type="button" class="btn btn-danger btn-sm" 
-                                            onclick="@can('delete', $record) deleteRecordModal({{$record->id}}) @else noAccess() @endcan">
+                                            onclick="@can('delete', $record) deleteMedicalClearanceModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-trash"></i>
                                             </button>
+                                            @can('view', $record) @include('patients.medical-clearances.delete') @endcan
                                         </td>
                                     </tr>
                                 @endforeach
@@ -123,18 +131,182 @@
 </script>
 <script>
     function sendNewMedicalClearance() {
-        const newVisitRecordForm = $('#new-medical-clearance-form')
+        const newMedicalClearanceForm = $('#new-medical-clearance-form')
 
-        newVisitRecordForm.validate({
+        newMedicalClearanceForm.validate({
             errorPlacement: $.noop
         })
         
-        if(newVisitRecordForm.valid()) {
-            newVisitRecordForm.submit()
+        if(newMedicalClearanceForm.valid()) {
+            setValue()
+            newMedicalClearanceForm.submit()
         } else {
             Toast.fire({
                 icon: "error",
                 title: "Please fill the necessary information!"
+            })
+        }
+    }
+
+    function sendUpdateMedicalClearance(recordId) {
+        const updateMedicalClearanceForm = $(`#edit-medical-clearance-form-${recordId}`)
+
+        updateMedicalClearanceForm.validate({
+            errorPlacement: $.noop
+        })
+        
+        if(updateMedicalClearanceForm.valid()) {
+            setUpdateValue(recordId)
+            updateMedicalClearanceForm.submit()
+        } else {
+            Toast.fire({
+                icon: "error",
+                title: "Please fill the necessary information!"
+            })
+        }
+    }
+
+    function viewMedicalClearanceModal(recordId) {
+        $(`#view-medical-clearance-modal-${recordId}`).modal('show')
+    }
+
+    function editMedicalClearanceModal(recordId) {
+        $(`#edit-medical-clearance-modal-${recordId}`).modal('show')
+
+        $(`#date_of_clearance_${recordId}`).datepicker()
+
+        $(`#visit-record-diagnosis-container-${recordId}`).select2({
+            dropdownParent: $(`#edit-medical-clearance-modal-${recordId}`),
+            placeholder: 'Select visiting record assessment record',
+        })
+    }
+
+    function deleteMedicalClearanceModal(recordId) {
+        Swal.fire({
+            title: 'Delete Record?',
+            icon: 'warning',
+            text: 'Are you sure you want to delete this medical clearance record?',
+            allowOutsideClick: false,
+            showConfirmButton: true,
+            confirmButtonText: 'Delete',
+            confirmButtonColor: '#dc3545',
+            showCancelButton: true,
+            focusCancel: true,
+        }).then(result => {
+            if(result.isConfirmed) {
+                $(`#delete-medical-clearance-form-${recordId}`).submit()
+            }
+        })
+    }
+
+    function setValue() {
+        let recommendationString = ''
+
+        const firstInputCheckbox = document.querySelector('#first')
+        const secondInputCheckbox = document.querySelector('#second')
+
+        const firstInputCheckboxFieldset = document.querySelectorAll('#first-fieldset input')
+        const secondInputCheckboxFieldset = document.querySelectorAll('#second-fieldset input')
+
+        if(firstInputCheckbox.checked) {
+            recommendationString += firstInputCheckbox.value
+            firstInputCheckboxFieldset.forEach(element => {
+                if (element.checked) {
+                    recommendationString += ', ' + element.value
+                }
+            });
+        }
+
+        if(secondInputCheckbox.checked) {
+            recommendationString += ', ' + secondInputCheckbox.value
+            secondInputCheckboxFieldset.forEach(element => {
+                if (element.checked) {
+                    recommendationString += ', ' + element.value
+                }
+            });
+        }
+
+        document.querySelector('#recommendation-input').value = recommendationString
+    }
+
+    function setUpdateValue(recordId) {
+        let recommendationString = ''
+
+        const firstUpdateInputCheckbox = document.querySelector(`#first_${recordId}`)
+        const secondUpdateInputCheckbox = document.querySelector(`#second_${recordId}`)
+
+        const firstUpdateInputCheckboxFieldset = document.querySelectorAll(`#first-fieldset-${recordId} input`)
+        const secondUpdateInputCheckboxFieldset = document.querySelectorAll(`#second-fieldset-${recordId} input`)
+
+        if(firstUpdateInputCheckbox.checked) {
+            recommendationString += firstUpdateInputCheckbox.value
+            firstUpdateInputCheckboxFieldset.forEach(element => {
+                if (element.checked) {
+                    recommendationString += ', ' + element.value
+                }
+            });
+        }
+
+        if(secondUpdateInputCheckbox.checked) {
+            recommendationString += ', ' + secondUpdateInputCheckbox.value
+            secondUpdateInputCheckboxFieldset.forEach(element => {
+                if (element.checked) {
+                    recommendationString += ', ' + element.value
+                }
+            });
+        }
+
+        document.querySelector(`#recommendation-input-${recordId}`).value = recommendationString
+    }
+
+    function firstCheckbox() {
+        if(document.querySelector('#first').checked) {
+            document.querySelector('#first-fieldset').toggleAttribute('disabled')
+        } else {
+            document.querySelector('#first-fieldset').toggleAttribute('disabled')
+            document.querySelectorAll('#first-fieldset input').forEach(element => {
+                if(element.checked) {
+                    element.checked  = false
+                }
+            })
+        }
+    }
+
+    function secondCheckbox() {
+        if(document.querySelector('#second').checked) {
+            document.querySelector('#second-fieldset').toggleAttribute('disabled')
+        } else {
+            document.querySelector('#second-fieldset').toggleAttribute('disabled')
+            document.querySelectorAll('#second-fieldset input').forEach(element => {
+                if(element.checked) {
+                    element.checked  = false
+                }
+            })
+        }
+    }
+
+    function firstUpdateCheckbox(recordId) {
+        if(document.querySelector(`#first_${recordId}`).checked) {
+            document.querySelector(`#first-fieldset-${recordId}`).toggleAttribute('disabled')
+        } else {
+            document.querySelector(`#first-fieldset-${recordId}`).toggleAttribute('disabled')
+            document.querySelectorAll(`#first-fieldset-${recordId} input`).forEach(element => {
+                if(element.checked) {
+                    element.checked = false
+                }
+            })
+        }
+    }
+
+    function secondUpdateCheckbox(recordId) {
+        if(document.querySelector(`#second_${recordId}`).checked) {
+            document.querySelector(`#second-fieldset-${recordId}`).toggleAttribute('disabled')
+        } else {
+            document.querySelector(`#second-fieldset-${recordId}`).toggleAttribute('disabled')
+            document.querySelectorAll(`#second-fieldset-${recordId} input`).forEach(element => {
+                if(element.checked) {
+                    element.checked = false
+                }
             })
         }
     }

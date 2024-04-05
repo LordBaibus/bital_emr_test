@@ -2,6 +2,7 @@
 
 namespace App\Models\Patients;
 
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -27,6 +28,13 @@ class MedicalClearance extends Model
         return [
             'date_of_clearance' => 'date'
         ];
+    }
+
+    public function recommendation(): Attribute
+    {
+        return Attribute::make(
+            get: fn(string $value) => explode(', ', $value)
+        );
     }
 
     public function patient(): BelongsTo

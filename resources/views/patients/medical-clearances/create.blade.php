@@ -1,6 +1,6 @@
 <div class="modal fade" id="new-medical-clearance-modal" data-backdrop="static" data-keyboard="false" tabindex="-1">
     <div class="modal-dialog modal-dialog-scrollable">
-        <div class="modal-content">
+        <div class="modal-content text-left">
             <div class="modal-header bg-alphamed p-2 text-white align-items-center">
                 <h5 class="modal-title">New Medical Clearance</h5>
                 <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
@@ -95,10 +95,10 @@
                         <label class="col-sm-12 col-form-label col-form-label-sm">Recommendation:</label>
                     </div>
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" value="May go ahead with contemplated surgery" id="first">
+                        <input class="form-check-input" type="checkbox" value="May go ahead with contemplated surgery" id="first" onchange="firstCheckbox()">
                         <label class="form-check-label" for="first">May go ahead with contemplated surgery</label>
                     </div>
-                    <fieldset disabled class="ml-5">
+                    <fieldset id="first-fieldset" disabled class="ml-5 text-wrap">
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" value="No NSAIDs and COX-2 inhibitors as pain reliever" id="first_sub_first">
                             <label class="form-check-label" for="first_sub_first">No NSAIDs and COX-2 inhibitors as pain reliever</label>
@@ -113,10 +113,10 @@
                         </div>
                     </fieldset>
                     <div class="form-check">
-                        <input class="form-check-input" type="checkbox" value="May go ahead with contemplated CT Scan with contrast" id="second">
+                        <input class="form-check-input" type="checkbox" value="May go ahead with contemplated CT Scan with contrast" id="second" onchange="secondCheckbox()">
                         <label class="form-check-label" for="second">May go ahead with contemplated CT Scan with contrast</label>
                     </div>
-                    <fieldset disabled class="ml-5">
+                    <fieldset id="second-fieldset" disabled class="ml-5 text-wrap">
                         <div class="form-check">
                             <input class="form-check-input" type="checkbox" value="Please use non ionic iso osmolar contrast(GE Visipaque) less than 100mL" id="second_sub_first">
                             <label class="form-check-label" for="second_sub_first">Please use non ionic iso osmolar contrast(GE Visipaque) less than 100mL</label>
@@ -179,6 +179,7 @@
                     </div>
 
                     <input type="hidden" name="patient" value="{{ $patient->id }}">
+                    <input type="hidden" name="recommendation" id="recommendation-input" value="">
                 </form>
             </div>
             <div class="modal-footer py-1">
