@@ -49,7 +49,7 @@
                             <div class="row font-weight-bold">CHEMISTRY</div>
                             <ul class="d-flex flex-wrap w-auto">
                                 @foreach ($record->chemistry as $value)
-                                    <li class="w-50 text-wrap">-{{ $value }}</li>
+                                    <li class="w-50 text-wrap">{{ $value }}</li>
                                 @endforeach
                             </ul>
                         @endif

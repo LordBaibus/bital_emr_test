@@ -108,8 +108,8 @@
                             <label class="form-check-label" for="first_sub_second">Avoid fluid overload</label>
                         </div>
                         <div class="form-check">
-                            <input class="form-check-input" type="checkbox" value="No NSAIDs and COX-2 inhibitors as pain reliever" id="first_sub_third">
-                            <label class="form-check-label" for="first_sub_third">No NSAIDs and COX-2 inhibitors as pain reliever</label>
+                            <input class="form-check-input" type="checkbox" value="No potassium containing IV Fluid" id="first_sub_third">
+                            <label class="form-check-label" for="first_sub_third">No potassium containing IV Fluid</label>
                         </div>
                     </fieldset>
                     <div class="form-check">
@@ -118,8 +118,32 @@
                     </div>
                     <fieldset disabled class="ml-5">
                         <div class="form-check">
-                            <input class="form-check-input" type="checkbox" value="No NSAIDs and COX-2 inhibitors as pain reliever" id="second_sub_first">
-                            <label class="form-check-label" for="second_sub_first">No NSAIDs and COX-2 inhibitors as pain reliever</label>
+                            <input class="form-check-input" type="checkbox" value="Please use non ionic iso osmolar contrast(GE Visipaque) less than 100mL" id="second_sub_first">
+                            <label class="form-check-label" for="second_sub_first">Please use non ionic iso osmolar contrast(GE Visipaque) less than 100mL</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="Give N Acetylcystein 600mg 2x a day 2 days before and after CT Scan" id="second_sub_second">
+                            <label class="form-check-label" for="second_sub_second">Give N Acetylcystein 600mg 2x a day 2 days before and after CT Scan</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="Give Trimetazidine 35mg 2x a day 2days before and after CT Scan" id="second_sub_third">
+                            <label class="form-check-label" for="second_sub_third">Give Trimetazidine 35mg 2x a day 2days before and after CT Scan</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="Oral hydration at least 2 liters per day" id="second_sub_fourth">
+                            <label class="form-check-label" for="second_sub_fourth">Oral hydration at least 2 liters per day</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="Repeat Creatinine 2 days after CT Scan" id="second_sub_fifth">
+                            <label class="form-check-label" for="second_sub_fifth">Repeat Creatinine 2 days after CT Scan</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="For Cystatin C immediately after CT Scan" id="second_sub_sixth">
+                            <label class="form-check-label" for="second_sub_sixth">For Cystatin C immediately after CT Scan</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" value="Urine NGAL immediately after CT Scan" id="second_sub_seventh">
+                            <label class="form-check-label" for="second_sub_seventh">Urine NGAL immediately after CT Scan</label>
                         </div>
                     </fieldset>
 

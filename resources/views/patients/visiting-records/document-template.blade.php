@@ -37,7 +37,7 @@
                     </div>
                     <div>
                         <div style="font-weight: bold;">Next Visit Date:</div>
-                        <div style="margin-top: 10px;">{{ $record->next_visit->format('m/d/Y') }}</div>
+                        <div style="margin-top: 10px;">{{ $record->next_visit ? $record->next_visit->format('m/d/Y') : '' }}</div>
                     </div>
                 </div>
                 <div style="margin-top: 50px;">
