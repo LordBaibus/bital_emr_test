@@ -276,7 +276,7 @@
         
         const hematologyCheckbox =  document.querySelectorAll(`#hematology-${recordId} input`)
         const hematologyInput = document.querySelector(`#hematology-input-${recordId}`)
-        const chemistryCheckbox = document.querySelectorAll(`#chemistry-${recordId} input, textarea`)
+        const chemistryCheckbox = document.querySelectorAll(`#chemistry-${recordId} input`)
         const chemistryInput = document.querySelector(`#chemistry-input-${recordId}`)
         const imagingCheckbox = document.querySelectorAll(`#imaging-studies-${recordId} input`)
         const imagingInput = document.querySelector(`#imaging-studies-input-${recordId}`)
@@ -331,7 +331,7 @@
 
         instructionCheckbox.forEach(element => {
             if(element.checked) {
-                if(element.id === 'fasting-checkbox') {
+                if(element.id === `fasting-checkbox-${recordId}`) {
                     instructionString += element.value + ' '
                 } else {
                     instructionString += element.value

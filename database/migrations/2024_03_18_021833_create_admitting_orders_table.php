@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('patient_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();
             $table->string('order_number');
-            $table->date('date_creaated');
+            $table->date('date_created');
             $table->json('hematology');
             $table->json('chemistry');
             $table->json('imaging_studies');

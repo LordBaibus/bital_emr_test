@@ -46,7 +46,7 @@
                     <input type="hidden" name="patient" value="{{$patient->id}}">
                     <input type="hidden" name="hematology" id="hematology-input-field" value="">
                     <input type="hidden" name="chemistry" id="chemistry-input-field" value="">
-                    <input type="hidden" name="imagin_studies" id="imaging-studies-input-field" value="">
+                    <input type="hidden" name="imaging_studies" id="imaging-studies-input-field" value="">
                     <input type="hidden" name="renal_function_test" id="renal-function-test-input-field" value="">
                     <input type="hidden" name="urine_exam" id="urine-exam-input-field" value="">
                     <input type="hidden" name="therapeutic" id="therapeutic-input-field" value="">

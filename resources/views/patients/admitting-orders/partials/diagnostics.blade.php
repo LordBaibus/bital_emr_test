@@ -240,35 +240,35 @@
             </div>
             <div class="row g-2 justify-content-center">
                 <div class="col-7 pl-5">
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="checkbox" value="PNSS 1L x" id="pnss-1l-x" onchange="document.querySelector('#for-pnss-1l-x').toggleAttribute('disabled'); document.querySelector('#for-pnss-1l-x').focus()">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="PNSS 1L x" id="pnss-1l-x" onchange="document.querySelector('#for-pnss-1l-x').toggleAttribute('disabled'); document.querySelector('#for-pnss-1l-x').focus(); document.querySelector('#for-pnss-1l-x').value='' ">
                         <label class="form-check-label mr-1" for="pnss-1l-x">PNSS 1L x</label>
-                        <input type="text" id="for-pnss-1l-x" style="border: none; border-bottom: 1px solid black;" disabled>
+                        <input type="text" id="for-pnss-1l-x" class="d-inline" style="border: none; border-bottom: 1px solid black;" disabled>
                     </div>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="checkbox" value="D5 0.3 NaCl x" id="d5-03-nacl-x" onchange="document.querySelector('#for-d5-03-nacl-x').toggleAttribute('disabled'); document.querySelector('#for-d5-03-nacl-x').focus()">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="D5 0.3 NaCl x" id="d5-03-nacl-x" onchange="document.querySelector('#for-d5-03-nacl-x').toggleAttribute('disabled'); document.querySelector('#for-d5-03-nacl-x').focus(); document.querySelector('#for-d5-03-nacl-x').value='' ">
                         <label class="form-check-label mr-1" for="d5-03-nacl-x">D5 0.3 NaCl x</label>
-                        <input type="text" id="for-d5-03-nacl-x" style="border: none; border-bottom: 1px solid black;" disabled>
+                        <input type="text" id="for-d5-03-nacl-x" class="d-inline" style="border: none; border-bottom: 1px solid black;" disabled>
                     </div>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="checkbox" value="D5 0.9 NaCl x" id="d5-09-nacl-x" onchange="document.querySelector('#for-d5-09-nacl-x').toggleAttribute('disabled'); document.querySelector('#for-d5-09-nacl-x').focus()">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="D5 0.9 NaCl x" id="d5-09-nacl-x" onchange="document.querySelector('#for-d5-09-nacl-x').toggleAttribute('disabled'); document.querySelector('#for-d5-09-nacl-x').focus(); document.querySelector('#for-d5-09-nacl-x').value='' ">
                         <label class="form-check-label mr-1" for="d5-09-nacl-x">D5 0.9 NaCl x</label>
-                        <input type="text" id="for-d5-09-nacl-x" style="border: none; border-bottom: 1px solid black;" disabled>
+                        <input type="text" id="for-d5-09-nacl-x" class="d-inline" style="border: none; border-bottom: 1px solid black;" disabled>
                     </div>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="checkbox" value="D5 Water 50ml x" id="d5-water-50ml-x" onchange="document.querySelector('#for-d5-water-50ml-x').toggleAttribute('disabled'); document.querySelector('#for-d5-water-50ml-x').focus()">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="D5 Water 50ml x" id="d5-water-50ml-x" onchange="document.querySelector('#for-d5-water-50ml-x').toggleAttribute('disabled'); document.querySelector('#for-d5-water-50ml-x').focus(); document.querySelector('#for-d5-water-50ml-x').value='' ">
                         <label class="form-check-label mr-1" for="d5-water-50ml-x">D5 Water 50ml x</label>
-                        <input type="text" id="for-d5-water-50ml-x" style="border: none; border-bottom: 1px solid black;" disabled>
+                        <input type="text" id="for-d5-water-50ml-x" class="d-inline" style="border: none; border-bottom: 1px solid black;" disabled>
                     </div>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="checkbox" value="D5 Water 1L x" id="d5-water-1l-x" onchange="document.querySelector('#for-d5-water-1l-x').toggleAttribute('disabled'); document.querySelector('#for-d5-water-1l-x').focus()">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="D5 Water 1L x" id="d5-water-1l-x" onchange="document.querySelector('#for-d5-water-1l-x').toggleAttribute('disabled'); document.querySelector('#for-d5-water-1l-x').focus(); document.querySelector('#for-d5-water-1l-x').value='' ">
                         <label class="form-check-label mr-1" for="d5-water-1l-x">D5 Water 1L x</label>
-                        <input type="text" id="for-d5-water-1l-x" style="border: none; border-bottom: 1px solid black;" disabled>
+                        <input type="text" id="for-d5-water-1l-x" class="d-inline" style="border: none; border-bottom: 1px solid black;" disabled>
                     </div>
-                    <div class="form-check form-check-inline">
-                        <input class="form-check-input" type="checkbox" value="D5 NM 1L x" id="d5-nm-1l-x" onchange="document.querySelector('#for-d5-nm-1l-x').toggleAttribute('disabled'); document.querySelector('#for-d5-nm-1l-x').focus()">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" value="D5 NM 1L x" id="d5-nm-1l-x" onchange="document.querySelector('#for-d5-nm-1l-x').toggleAttribute('disabled'); document.querySelector('#for-d5-nm-1l-x').focus(); document.querySelector('#for-d5-nm-1l-x').value='' ">
                         <label class="form-check-label mr-1" for="d5-nm-1l-x">D5 NM 1L x</label>
-                        <input type="text" id="for-d5-nm-1l-x" style="border: none; border-bottom: 1px solid black;" disabled>
+                        <input type="text" id="for-d5-nm-1l-x" class="d-inline" style="border: none; border-bottom: 1px solid black;" disabled>
                     </div>
                 </div>
                 <div class="col-5">

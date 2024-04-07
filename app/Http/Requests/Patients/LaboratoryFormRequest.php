@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Patients;
 
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 
 class LaboratoryFormRequest extends FormRequest
@@ -55,5 +56,20 @@ class LaboratoryFormRequest extends FormRequest
             'renal_function_test' => json_decode($this->renal_function_test),
             'urine_exam' => json_decode($this->urine_exam)
         ]);
+    }
+
+    protected function failedValidation(Validator $validator)
+    {
+        if($this->method() === 'POST') {
+            $validator->errors()->add(
+                'store',
+                'add error'
+            );
+        } else if($this->method() === 'PUT') {
+            $validator->errors()->add(
+                'update',
+                $this->laboratoryRequest->id
+            );
+        }
     }
 }

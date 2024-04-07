@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Patients\AdmittingOrder;
 use App\Http\Requests\Patients\AdmittingOrderRequest;
 use App\Models\Patients\Patient;
+use App\Models\Setting;
+use Carbon\Carbon;
 
 class AdmittingOrderController extends Controller
 {
@@ -31,7 +33,21 @@ class AdmittingOrderController extends Controller
      */
     public function store(AdmittingOrderRequest $request)
     {
-        //
+        $year = Carbon::now()->format('Y');
+        $patient = Patient::findOrFail($request->patient);
+        $count = $patient->documentCount->admitting_orders_count;
+        $validated = $request->Validated();
+
+        $validated['order_number'] = 'ORDER'.$year.str_pad($count + 1, 6, '0', STR_PAD_LEFT);
+        $validated['date_created'] = Carbon::now();
+
+        $patient->admittingOrders()->create($validated);
+        
+        $patient->documentCount()->update([
+            'admitting_orders_count' => $count + 1
+        ]);
+
+        return back();
     }
 
     /**
@@ -39,8 +55,9 @@ class AdmittingOrderController extends Controller
      */
     public function show(Patient $patient)
     {
+        $settings = Setting::first();
         $admittingOrders = $patient->admittingOrders()->latest()->get();
-        return view('patients.admitting-orders.show', compact('admittingOrders', 'patient'));
+        return view('patients.admitting-orders.show', compact('admittingOrders', 'patient', 'settings'));
     }
 
     /**
@@ -56,7 +73,11 @@ class AdmittingOrderController extends Controller
      */
     public function update(AdmittingOrderRequest $request, AdmittingOrder $admittingOrder)
     {
-        //
+        $validated = $request->validated();
+
+        $admittingOrder->update($validated);
+
+        return back();
     }
 
     /**
@@ -64,6 +85,8 @@ class AdmittingOrderController extends Controller
      */
     public function destroy(AdmittingOrder $admittingOrder)
     {
-        //
+        $admittingOrder->delete();
+
+        return back();
     }
 }
