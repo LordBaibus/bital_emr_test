@@ -121,10 +121,6 @@
             columnDefs: [{ orderable: false, targets: 3,}]
         })
     })
-
-    $('#visit_date').datepicker()
-    $('#next-visit').datepicker()
-
 </script>
 <script>
     function sendNewAppointment() {
@@ -159,6 +155,10 @@
                 title: "Please fill the necessary information!"
             })
         }
+    }
+
+    function viewAppointmentModal(recordId) {
+        $(`#view-appointment-modal-${recordId}`).modal('show')
     }
 
     function editAppointmentModal(recordId) {

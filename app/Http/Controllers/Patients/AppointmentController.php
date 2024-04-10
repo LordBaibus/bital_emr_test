@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Patients\Appointment;
 use App\Http\Requests\Patients\AppointmentRequest;
 use App\Models\Patients\Patient;
+use App\Models\Setting;
 use Carbon\Carbon;
 
 class AppointmentController extends Controller
@@ -53,8 +54,9 @@ class AppointmentController extends Controller
      */
     public function show(Patient $patient)
     {
+        $settings = Setting::first();
         $appointments = $patient->appointments()->latest()->get();
-        return view('patients.appointments.show', compact('appointments', 'patient'));
+        return view('patients.appointments.show', compact('appointments', 'patient', 'settings'));
     }
 
     /**

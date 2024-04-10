@@ -116,10 +116,6 @@
             columnDefs: [{ orderable: false, targets: 2,}]
         })
     })
-
-    $('#visit_date').datepicker()
-    $('#next-visit').datepicker()
-
 </script>
 <script>
     function sendNewAdmittingOrder() {
@@ -159,7 +155,7 @@
     }
 
     function viewAdmittingOrderModal(recordId) {
-
+        $(`#view-admitting-order-modal-${recordId}`).modal('show')
     }
 
     function editAdmittingOrderModal(recordId) {

@@ -448,9 +448,8 @@
                 <div class="row g-2 justify-content-center">
                     <div class="col px-0">
                         <div class="form-check form-check-inline mr-0">
-                            <input class="form-check-input" type="checkbox" value="Ketosteril 600mg" id="ketosteril" onchange="document.querySelector('#for-ketosteril-600mg').toggleAttribute('disabled'); document.querySelector('#for-ketosteril-600mg').focus();">
+                            <input class="form-check-input" type="checkbox" value="Ketosteril 600mg" id="ketosteril">
                             <label class="form-check-label" for="ketosteril">Ketosteril 600mg</label>
-                            <input type="text" id="for-ketosteril" style="border: none; border-bottom: 1px solid black; width: 25%;" disabled>
                         </div>
                     </div>
                     <div class="col-auto">
