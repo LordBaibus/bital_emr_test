@@ -193,6 +193,10 @@
         calendar.refetchEvents()
     }, 60000);
 
+    $('#new-appointment-modal').on('shown.bs.modal', function(event) {
+        $('#patient').select2('open')
+        document.querySelector('input.select2-search__field').focus()
+    })
 </script>
 
 @endsection
