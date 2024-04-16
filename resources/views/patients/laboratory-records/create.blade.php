@@ -1,91 +1,86 @@
 <div class="modal fade" id="new-laboratory-record-modal" data-backdrop="static" data-keyboard="false" tabindex="-1">
-    <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content text-left">
-            <div class="modal-header bg-alphamed p-2 text-white align-items-center">
+            <div class="modal-header bg-alphamed px-2 py-1 text-white align-items-center">
                 <h5 class="modal-title">New Laboratory Record</h5>
                 <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true" class="mr-1">&times;</span>
                 </button>
             </div>
             <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-2">
+                <div class="row g-3 justify-content-center">
+                    <div class="col-auto">
                         <span class="font-weight-bold">Name:</span>
-                    </div>
-                    <div class="col">
                         <span class="border-bottom border-dark text-wrap px-2"> {{ $patient->full_name }} </span>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-2">
+                    <div class="col-auto">
                         <span class="font-weight-bold">Age:</span>
-                    </div>
-                    <div class="col">
                         <span class="border-bottom border-dark text-wrap px-2">{{ $patient->age }}</span>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-2">
-                        <span class="font-weight-bold">Address:</span>
-                    </div>
                     <div class="col">
+                        <span class="font-weight-bold">Address:</span>
                         <span class="border-bottom border-dark px-2"> {{ $patient->address }} </span>
                     </div>
                 </div>
-                <div class="row my-4 justify-content-center">
+
+                <div class="row mt-3 mb-2 justify-content-center">
                     <h5 class="font-weight-bold"><u>LABORATORY RECORD</u></h5>
                 </div>
                 
                 <form id="new-laboratory-record-form" method="POST" action="{{ route('laboratory_records.save') }}" enctype="multipart/form-data">
                     @csrf
-                    <div class="form-group row mb-1">
-                        <label for="entry-date" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Date</label>
-                        <div class="col-sm-6 input-group input-group-sm">
-                            <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="fas fa-calendar"></i></span>
-                            </div>
-                            <input type="text" id="entry-date" name="entry_date" required 
-                                class="form-control @if($errors->has('store')) @error('entry_date') is-invalid @enderror @endif" 
-                                placeholder="mm/dd/yyyy" value="{{ $errors->has('store') ? old('entry_date') : Carbon\Carbon::now()->format('m/d/Y') }}" 
-                                autocomplete="off">
-                        </div>
-                    </div>
-                    <div class="form-group row mb-3">
-                        <label for="result" class="col-sm-12 col-form-label col-form-label-sm">Result</label>
-                        <div class="col-sm-12 input-group input-group-sm">
-                            <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="fas fa-file"></i></span>
-                            </div>
-                            <textarea type="text" id="result" name="result" 
-                                class="form-control @if($errors->has('store')) @error('result') is-invalid @enderror @endif" 
-                                placeholder="Result" value="{{ $errors->has('store') ? old('result') : '' }}" rows="3"></textarea>
-                        </div>
-                    </div>
-                    <div class="col">
-                        <div class="col">
-                            <div style="outline: 1px solid black; height: 180px; width: 180px; margin: auto; margin-top: 10px;">
-                                <p style="text-align: center; font-weight: bold; margin: 0; border-bottom: 1px solid black;">Image Attachment</p>
-                                <span class="btn w-100 h-100 m-auto p-0" onclick="document.querySelector('#laboratory_image').click()">
-                                    <div class="d-flex justify-content-center align-items-center m-auto" style="height: 150px; width: 150px;">
-                                        <i id="img-icon" class="far fa-image fa-2x"></i>
-                                        <img src="#" id="img-preview" width="150" height="150" style="display: none;">
+                    <div class="row g-2 mb-1">
+                        <div class="col-6">
+                            <div class="form-group row mb-1">
+                                <label for="entry-date" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Date</label>
+                                <div class="col-sm-12 input-group input-group-sm">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-calendar"></i></span>
                                     </div>
-                                </span>
+                                    <input type="text" id="entry-date" name="entry_date" required 
+                                        class="form-control @if($errors->has('store')) @error('entry_date') is-invalid @enderror @endif" 
+                                        placeholder="mm/dd/yyyy" value="{{ $errors->has('store') ? old('entry_date') : Carbon\Carbon::now()->format('m/d/Y') }}" 
+                                        autocomplete="off">
+                                </div>
+                            </div>
+                            <div class="form-group row mb-3">
+                                <label for="result" class="col-sm-12 col-form-label col-form-label-sm">Result</label>
+                                <div class="col-sm-12 input-group input-group-sm">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-file"></i></span>
+                                    </div>
+                                    <textarea type="text" id="result" name="result" 
+                                        class="form-control @if($errors->has('store')) @error('result') is-invalid @enderror @endif" 
+                                        placeholder="Result" value="{{ $errors->has('store') ? old('result') : '' }}" rows="3"></textarea>
+                                </div>
                             </div>
                         </div>
-                        <div class="col">
-                            <div style="width: 180px; margin: auto;">
-                                <input id="laboratory_image" name="laboratory_image" type="file" style="display: none;" accept="image/*" >
-                                <button type="button" onclick="document.querySelector('#laboratory_image').click()" class="btn btn-sm btn-light w-100 d-block" style="border: 1px solid gray; border-radius: 0; margin-top: 5px;">
-                                    Browse Photo...
-                                </button>
-                                <button type="button" onclick="showModal()" class="btn btn-sm btn-light w-100 d-block" style="border: 1px solid gray; border-radius: 0; margin-top: 5px;">
-                                    Take Photo...
-                                </button>
+                        <div class="col-6">
+                            <div class="col">
+                                <div style="outline: 1px solid black; height: 180px; width: 180px; margin: auto; margin-top: 10px;">
+                                    <p style="text-align: center; font-weight: bold; margin: 0; border-bottom: 1px solid black;">Image Attachment</p>
+                                    <span class="btn w-100 h-100 m-auto p-0" onclick="document.querySelector('#laboratory_image').click()">
+                                        <div class="d-flex justify-content-center align-items-center m-auto" style="height: 150px; width: 150px;">
+                                            <i id="img-icon" class="far fa-image fa-2x"></i>
+                                            <img src="#" id="img-preview" width="150" height="150" style="display: none;">
+                                        </div>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col">
+                                <div style="width: 180px; margin: auto;">
+                                    <input id="laboratory_image" name="laboratory_image" type="file" style="display: none;" accept="image/*" >
+                                    <button type="button" onclick="document.querySelector('#laboratory_image').click()" class="btn btn-sm btn-light w-100 d-block" style="border: 1px solid gray; border-radius: 0; margin-top: 5px;">
+                                        Browse Photo...
+                                    </button>
+                                    <button type="button" onclick="showModal()" class="btn btn-sm btn-light w-100 d-block" style="border: 1px solid gray; border-radius: 0; margin-top: 5px;">
+                                        Take Photo...
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
-
+                    
                     <input type="hidden" name="patient" value="{{$patient->id}}">
 
                 </form>

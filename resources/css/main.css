@@ -72,6 +72,6 @@
     background-color: #e7d2cc;
 }
 
-.form-control:focus {
+.form-control:focus:not(#login-form .form-control) {
     outline: 3px solid #80bdff;
 }
