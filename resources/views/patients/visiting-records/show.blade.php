@@ -126,7 +126,7 @@
     
     $('#diagnosis-select').select2({
         dropdownParent: $('#new-visiting-record-modal'),
-        width: 200,
+        width: 250,
         placeholder: 'Add diagnosis',
         ajax: {
             url: "/get-icd-10-descriptions",
@@ -148,7 +148,7 @@
 
     $('#icd-10-select').select2({
         dropdownParent: $('#new-visiting-record-modal'),
-        width: 140,
+        width: 250,
         placeholder: 'Add ICD-10',
         ajax: {
             url: "/get-icd-10-codes",
@@ -247,7 +247,7 @@
 
         $(`#diagnosis-select-${recordId}`).select2({
             dropdownParent: $(`#edit-visiting-record-modal-${recordId}`),
-            width: 200,
+            width: 250,
             placeholder: 'Add diagnosis',
             ajax: {
                 url: "/get-icd-10-descriptions",
@@ -269,7 +269,7 @@
 
         $(`#icd-10-select-${recordId}`).select2({
             dropdownParent: $(`#edit-visiting-record-modal-${recordId}`),
-            width: 140,
+            width: 250,
             placeholder: 'Add ICD-10',
             ajax: {
                 url: "/get-icd-10-codes",

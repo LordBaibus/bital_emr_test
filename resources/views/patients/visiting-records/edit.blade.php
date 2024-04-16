@@ -1,45 +1,36 @@
 <div class="modal fade" id="edit-visiting-record-modal-{{$record->id}}" data-backdrop="static" data-keyboard="false" tabindex="-1">
-    <div class="modal-dialog modal-dialog-scrollable">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
         <div class="modal-content text-left">
-            <div class="modal-header bg-alphamed p-2 text-white align-items-center">
+            <div class="modal-header bg-alphamed px-2 py-1 text-white align-items-center">
                 <h5 class="modal-title">Edit Visit Record</h5>
                 <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true" class="mr-1">&times;</span>
                 </button>
             </div>
             <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-2">
+                <div class="row g-3 justify-content-center">
+                    <div class="col-auto">
                         <span class="font-weight-bold">Name:</span>
-                    </div>
-                    <div class="col">
                         <span class="border-bottom border-dark text-wrap px-2"> {{ $patient->full_name }} </span>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-2">
+                    <div class="col-auto">
                         <span class="font-weight-bold">Age:</span>
-                    </div>
-                    <div class="col">
                         <span class="border-bottom border-dark text-wrap px-2">{{ $patient->age }}</span>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-2">
-                        <span class="font-weight-bold">Address:</span>
-                    </div>
                     <div class="col">
+                        <span class="font-weight-bold">Address:</span>
                         <span class="border-bottom border-dark px-2"> {{ $patient->address }} </span>
                     </div>
                 </div>
-                <div class="row my-4 justify-content-center">
+
+                <div class="row mt-3 mb-2 justify-content-center">
                     <h5 class="font-weight-bold"><u>VISITING RECORD</u></h5>
                 </div>
                 
                 <form id="edit-visiting-record-form-{{$record->id}}" method="POST" action="{{ route('visiting_records.update', $record) }}">
                     @csrf
                     @method('PUT')
-                    <div class="form-group row mb-1">
+                    <div class="form-group row mb-0">
                         <label for="visit-date-{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Visit Date</label>
                         <div class="col-sm-6 input-group input-group-sm">
                             <div class="input-group-prepend">
@@ -48,90 +39,108 @@
                             <input type="text" id="visit-date-{{$record->id}}" name="visit_date" required class="form-control @if($errors->has('update')) @error('visit_date') is-invalid @enderror @endif" placeholder="mm/dd/yyyy" value="{{ $errors->has('update') ? old('visit_date') : $record->visit_date->format('m/d/Y') }}" autocomplete="off">
                         </div>
                     </div>
-    
-                    <div class="form-group row mb-1">
-                        <label for="subjective-{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Subjective</label>
-                        <div class="col-sm-12 input-group input-group-sm">
-                            <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="fas fa-file"></i></span>
+
+                    <div class="row g-2 mb-0">
+                        <div class="col-6">
+                            <div class="form-group row mb-1">
+                                <label for="subjective-{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Subjective</label>
+                                <div class="col-sm-12 input-group input-group-sm">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-file"></i></span>
+                                    </div>
+                                    <textarea type="text" id="subjective-{{$record->id}}" name="subjective" 
+                                        class="form-control @if($errors->has('update')) @error('subjective') is-invalid @enderror @endif" 
+                                        placeholder="Subjective" value="{{ $errors->has('update') ? old('subjective') : $record->subjective }}" required>{{ $errors->has('update') ? old('subjective') : $record->subjective }}</textarea>
+                                </div>
                             </div>
-                            <textarea type="text" id="subjective-{{$record->id}}" name="subjective" 
-                                class="form-control @if($errors->has('update')) @error('subjective') is-invalid @enderror @endif" 
-                                placeholder="Subjective" value="{{ $errors->has('update') ? old('subjective') : $record->subjective }}" required>{{ $errors->has('update') ? old('subjective') : $record->subjective }}</textarea>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row mb-1">
+                                <label for="objective-{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm">Objective</label>
+                                <div class="col-sm-12 input-group input-group-sm">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-file"></i></span>
+                                    </div>
+                                    <textarea type="text" id="objective-{{$record->id}}" name="objective" 
+                                        class="form-control @if($errors->has('update')) @error('objective') is-invalid @enderror @endif" 
+                                        placeholder="Objective" value="{{ $errors->has('update') ? old('objective') : $record->objective }}">{{ $errors->has('update') ? old('objective') : $record->objective }}</textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-0">
+                        <div class="col-6">
+                            <div class="form-group row mb-1">
+                                <label for="assessment-{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm">Assessment</label>
+                                <div class="col-sm-12 input-group input-group-sm">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-file"></i></span>
+                                    </div>
+                                    <textarea type="text" id="assessment-{{$record->id}}" name="assessment" 
+                                        class="form-control @if($errors->has('update')) @error('assessment') is-invalid @enderror @endif" 
+                                        placeholder="Assessment" value="{{ $errors->has('update') ? old('assessment') : $record->assessment }}">{{ $errors->has('update') ? old('assessment') : $record->assessment }}</textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="row mt-3 mb-1 pl-2">
+                                <div class="col-auto">
+                                    <select id="diagnosis-select-{{$record->id}}" class="form-control form-control-sm">
+        
+                                    </select>
+                                </div>
+                                <div class="col-auto px-0">
+                                    <button type="button" class="btn btn-success btn-sm" onclick="addUpdateDiagnosis({{$record->id}})">
+                                        Add
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="row mb-1 pl-2">
+                                <div class="col-auto">
+                                    <select id="icd-10-select-{{$record->id}}" class="form-control form-control-sm">
+        
+                                    </select>
+                                </div>
+                                <div class="col-auto px-0">
+                                    <button type="button" class="btn btn-success btn-sm" onclick="addUpdateIcd10({{$record->id}})">
+                                        Add
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-0">
+                        <div class="col-6">
+                            <div class="form-group row mb-1">
+                                <label for="plan-{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm">Plan</label>
+                                <div class="col-sm-12 input-group input-group-sm">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-file"></i></span>
+                                    </div>
+                                    <textarea type="text" id="plan-{{$record->id}}" name="plan" 
+                                        class="form-control @if($errors->has('update')) @error('plan') is-invalid @enderror @endif" 
+                                        placeholder="Plan" value="{{ $errors->has('update') ? old('plan') : $record->plan }}">{{ $errors->has('update') ? old('plan') : $record->plan }}</textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="form-group row mb-1">
+                                <label for="remarks-{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm">Remarks</label>
+                                <div class="col-sm-12 input-group input-group-sm">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text"><i class="fas fa-file"></i></span>
+                                    </div>
+                                    <textarea type="text" id="remarks-{{$record->id}}" name="remarks" 
+                                        class="form-control @if($errors->has('update')) @error('remarks') is-invalid @enderror @endif" 
+                                        placeholder="Remarks" value="{{ $errors->has('update') ? old('remarks') : $record->remarks }}">{{ $errors->has('update') ? old('remarks') : $record->remarks }}</textarea>
+                                </div>
+                            </div>
                         </div>
                     </div>
     
-                    <div class="form-group row mb-1">
-                        <label for="objective-{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm">Objective</label>
-                        <div class="col-sm-12 input-group input-group-sm">
-                            <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="fas fa-file"></i></span>
-                            </div>
-                            <textarea type="text" id="objective-{{$record->id}}" name="objective" 
-                                class="form-control @if($errors->has('update')) @error('objective') is-invalid @enderror @endif" 
-                                placeholder="Objective" value="{{ $errors->has('update') ? old('objective') : $record->objective }}">{{ $errors->has('update') ? old('objective') : $record->objective }}</textarea>
-                        </div>
-                    </div>
-    
-                    <div class="form-group row mb-1">
-                        <label for="assessment-{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm">Assessment</label>
-                        <div class="row mb-1 pl-2">
-                            <div class="col-auto">
-                                <select id="diagnosis-select-{{$record->id}}" class="form-control form-control-sm">
-    
-                                </select>
-                            </div>
-                            <div class="col-auto px-0">
-                                <button type="button" class="btn btn-success btn-sm" onclick="addUpdateDiagnosis({{$record->id}})">
-                                    Add
-                                </button>
-                            </div>
-                            <div class="col-auto">
-                                <select id="icd-10-select-{{$record->id}}" class="form-control form-control-sm">
-    
-                                </select>
-                            </div>
-                            <div class="col-auto px-0">
-                                <button type="button" class="btn btn-success btn-sm" onclick="addUpdateIcd10({{$record->id}})">
-                                    Add
-                                </button>
-                            </div>
-                        </div>
-                        <div class="col-sm-12 input-group input-group-sm">
-                            <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="fas fa-file"></i></span>
-                            </div>
-                            <textarea type="text" id="assessment-{{$record->id}}" name="assessment" 
-                                class="form-control @if($errors->has('update')) @error('assessment') is-invalid @enderror @endif" 
-                                placeholder="Assessment" value="{{ $errors->has('update') ? old('assessment') : $record->assessment }}">{{ $errors->has('update') ? old('assessment') : $record->assessment }}</textarea>
-                        </div>
-                    </div>
-    
-                    <div class="form-group row mb-1">
-                        <label for="plan-{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm">Plan</label>
-                        <div class="col-sm-12 input-group input-group-sm">
-                            <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="fas fa-file"></i></span>
-                            </div>
-                            <textarea type="text" id="plan-{{$record->id}}" name="plan" 
-                                class="form-control @if($errors->has('update')) @error('plan') is-invalid @enderror @endif" 
-                                placeholder="Plan" value="{{ $errors->has('update') ? old('plan') : $record->plan }}">{{ $errors->has('update') ? old('plan') : $record->plan }}</textarea>
-                        </div>
-                    </div>
-    
-                    <div class="form-group row mb-1">
-                        <label for="remarks-{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm">Remarks</label>
-                        <div class="col-sm-12 input-group input-group-sm">
-                            <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="fas fa-file"></i></span>
-                            </div>
-                            <textarea type="text" id="remarks-{{$record->id}}" name="remarks" 
-                                class="form-control @if($errors->has('update')) @error('remarks') is-invalid @enderror @endif" 
-                                placeholder="Remarks" value="{{ $errors->has('update') ? old('remarks') : $record->remarks }}">{{ $errors->has('update') ? old('remarks') : $record->remarks }}</textarea>
-                        </div>
-                    </div>
-    
-                    <div class="form-group row mb-1">
+                    <div class="form-group row mb-0">
                         <label for="next-visit-{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm">Next Visit Date</label>
                         <div class="col-sm-6 input-group input-group-sm">
                             <div class="input-group-prepend">

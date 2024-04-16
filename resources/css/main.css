@@ -72,7 +72,6 @@
     background-color: #e7d2cc;
 }
 
-
 .form-control:focus {
-    border: 3px solid #80bdff;
+    outline: 3px solid #80bdff;
 }
