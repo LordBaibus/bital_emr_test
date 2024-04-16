@@ -1,40 +1,32 @@
 <div class="modal fade" id="edit-prescription-modal-{{$record->id}}" data-backdrop="static" data-keyboard="false" tabindex="-1">
     <div class="modal-dialog modal-dialog-scrollable modal-lg">
         <div class="modal-content text-left">
-            <div class="modal-header bg-alphamed p-2 text-white align-items-center">
+            <div class="modal-header bg-alphamed px-2 py-1 text-white align-items-center">
                 <h5 class="modal-title">New Prescription Record</h5>
                 <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true" class="mr-1">&times;</span>
                 </button>
             </div>
             <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-2">
+                <div class="row g-3 justify-content-center">
+                    <div class="col-auto">
                         <span class="font-weight-bold">Name:</span>
-                    </div>
-                    <div class="col">
                         <span class="border-bottom border-dark text-wrap px-2"> {{ $patient->full_name }} </span>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-2">
+                    <div class="col-auto">
                         <span class="font-weight-bold">Age:</span>
-                    </div>
-                    <div class="col">
                         <span class="border-bottom border-dark text-wrap px-2">{{ $patient->age }}</span>
                     </div>
-                </div>
-                <div class="row">
-                    <div class="col-sm-2">
-                        <span class="font-weight-bold">Address:</span>
-                    </div>
                     <div class="col">
+                        <span class="font-weight-bold">Address:</span>
                         <span class="border-bottom border-dark px-2"> {{ $patient->address }} </span>
                     </div>
                 </div>
-                <div class="row my-4 justify-content-center">
+
+                <div class="row mt-3 mb-2 justify-content-center">
                     <h5 class="font-weight-bold"><u>PRESCRIPTIONS</u></h5>
                 </div>
+
                 <form id="edit-prescription-form-{{$record->id}}" method="POST" action="{{ route('prescriptions.update', $record) }}" autocomplete="on">
                     @csrf
                     @method('PUT')
@@ -75,7 +67,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="row mt-2" style="max-height: 350px; overflow-y: auto;">
+                    <div class="row mt-2" style="max-height: 290px; overflow-y: auto;">
                         <table class="table table-sm table-bordered table-striped text-start" id="prescription-table-{{$record->id}}" style="font-size: 0.9rem;">
                             <thead class="table-dark" style="position: sticky; top: 0; left: 0; right: 0; margin: 0;">
                                 <tr>
