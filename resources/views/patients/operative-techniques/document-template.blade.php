@@ -112,7 +112,7 @@
                 </div>
                 <div style="padding: 10px;">
                     <span style="margin-right: 5px;">Date Performed</span>
-                    <span style="border-bottom: 1px solid black; padding: 0 5px;">{{ $record->date_performed->format('m/d/Y') }}</span><br>
+                    <span style="border-bottom: 1px solid black; padding: 0 5px;">{{ $record->date_performed?->format('m/d/Y') }}</span><br>
                     <input type="checkbox" {{ $record->option === 'Major' ? 'checked' : '' }} style="margin-left: 10px;"> Major
                     <input type="checkbox" {{ $record->option === 'Medium' ? 'checked' : '' }} style="margin-left: 5px;"> Medium
                     <input type="checkbox" {{ $record->option === 'Minor' ? 'checked' : '' }} style="margin-left: 5px;"> Minor

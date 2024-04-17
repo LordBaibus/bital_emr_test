@@ -162,6 +162,7 @@
 
     function editOperativeTechniqueModal(recordId) {
         $(`#edit-operative-technique-modal-${recordId}`).modal('show')
+        $(`#edit_date_performed_${recordId}`).datepicker()
     }
 
     function deleteOperativeTechnique(recordId) {
