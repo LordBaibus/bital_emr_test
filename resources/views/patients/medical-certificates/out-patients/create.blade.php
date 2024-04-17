@@ -43,18 +43,18 @@
                         <div class="col-6">
                             <div class="form-group row mb-1">
                                 <label for="diagnosis" class="col-sm-3 col-form-label col-form-label-sm"><span class="text-danger">*</span> Diagnosis:</label>
-                                <div class="col-sm-6 input-group input-group-sm mb-2">
-                                    <select type="text" id="visit-record-diagnosis-container" class="form-control form-control-sm">
+                                <div class="col-sm-8 input-group input-group-sm mb-2">
+                                    <select type="text" id="visit-record-diagnosis-container" class="form-control form-control-sm" style="width: 95%;">
                                         <option></option>
                                         @if($patient->visitingRecords()->exists())
                                             @foreach ($patient->visitingRecords()->latest()->get() as $value)
-                                                <option>{{ $value->visit_number }}</option>
+                                                <option value="{{$value->assessment}}">{{ $value->visit_number }}</option>
                                             @endforeach
                                         @endif
                                     </select>
                                 </div>
-                                <div class="col-sm-3 input-group input-group-sm mb-2 justify-content-end">
-                                    <button type="button" class="btn btn-sm btn-success px-2">
+                                <div class="col-sm-1 input-group input-group-sm mb-2 justify-content-end">
+                                    <button type="button" onclick="addDiagnosis()" class="btn btn-sm btn-success px-2">
                                         Add
                                     </button>
                                 </div>
@@ -69,18 +69,18 @@
                         <div class="col-6">
                             <div class="form-group row mb-1">
                                 <label for="remarks" class="col-sm-3 col-form-label col-form-label-sm">Remarks:</label>
-                                <div class="col-sm-6 input-group input-group-sm mb-2">
-                                    <select type="text" id="visit-record-remarks-container" class="form-control form-control-sm">
+                                <div class="col-sm-8 input-group input-group-sm mb-2">
+                                    <select type="text" id="visit-record-remarks-container" class="form-control form-control-sm" style="width: 95%;">
                                         <option></option>
                                         @if($patient->visitingRecords()->exists())
                                             @foreach ($patient->visitingRecords()->latest()->get() as $value)
-                                                <option>{{ $value->visit_number }}</option>
+                                                <option value="{{ $value->remarks }}">{{ $value->visit_number }}</option>
                                             @endforeach
                                         @endif
                                     </select>
                                 </div>
-                                <div class="col-sm-3 input-group input-group-sm mb-2 justify-content-end">
-                                    <button type="button" class="btn btn-sm btn-success px-2">
+                                <div class="col-sm-1 input-group input-group-sm mb-2 justify-content-end">
+                                    <button type="button" onclick="addRemarks()" class="btn btn-sm btn-success px-2">
                                         Add
                                     </button>
                                 </div>
@@ -93,8 +93,6 @@
                             </div>
                         </div>
                     </div>
-
-                    
 
                     <div class="row g-2 mb-0">
                         <div class="col-6">
@@ -132,8 +130,6 @@
                             </div>
                         </div>
                     </div>
-                    
-                    
                     
                     <div class="form-group row g-2 mb-2">
                         <div class="col px-0">

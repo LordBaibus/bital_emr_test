@@ -120,11 +120,13 @@
     $('#date_of_consult').datepicker()
 
     $('#visit-record-diagnosis-container').select2({
+        width: 'resolve',
         dropdownParent: $('#new-out-patient-modal'),
-        placeholder: 'Select record to retrieve diagnosis'
+        placeholder: 'Select record to retrieve assessment'
     })
 
     $('#visit-record-remarks-container').select2({
+        width: 'resolve',
         dropdownParent: $('#new-out-patient-modal'),
         placeholder: 'Select record to retrieve remarks'
     })
@@ -176,9 +178,13 @@
         $(`#date_of_consult_${recordId}`).datepicker()
 
         $(`#visit-record-diagnosis-container-${recordId}`).select2({
-            placeholder: 'Select record to retrieve diagnosis'
+            width: 'resolve',
+            dropdownParent: $(`#edit-out-patient-modal-${recordId}`),
+            placeholder: 'Select record to retrieve assessment'
         })
         $(`#visit-record-remarks-container-${recordId}`).select2({
+            width: 'resolve',
+            dropdownParent: $(`#edit-out-patient-modal-${recordId}`),
             placeholder: 'Select record to retrieve remarks'
         })
     }
@@ -200,6 +206,34 @@
             }
         })
         
+    }
+
+    function addDiagnosis() {
+        const diagnosisSelect = document.querySelector('#visit-record-diagnosis-container')
+        let diagnosisInput = document.querySelector('#diagnosis')
+
+        diagnosisInput.value += diagnosisSelect.value
+    }
+
+    function addRemarks() {
+        const remarksSelect = document.querySelector('#visit-record-remarks-container')
+        let remarksInput = document.querySelector('#remarks')
+
+        remarksInput.value += remarksSelect.value
+    }
+
+    function addUpdateDiagnosis(recordId) {
+        const diagnosisSelect = document.querySelector(`#visit-record-diagnosis-container-${recordId}`)
+        let diagnosisInput = document.querySelector(`#diagnosis_${recordId}`)
+
+        diagnosisInput.value += diagnosisSelect.value
+    }
+
+    function addUpdateRemarks(recordId) {
+        const remarksSelect = document.querySelector(`#visit-record-remarks-container-${recordId}`)
+        let remarksInput = document.querySelector(`#remarks_${recordId}`)
+
+        remarksInput.value += remarksSelect.value
     }
 </script>
 @endsection
