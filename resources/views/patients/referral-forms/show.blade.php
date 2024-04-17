@@ -124,8 +124,9 @@
     $('#date_of_referral').datepicker()
 
     $('#visit-record-assessment-container').select2({
+        width: 'resolve',
         dropdownParent: $('#new-referral-form-modal'),
-        placeholder: 'Select record to retrieve remarks'
+        placeholder: 'Select record to retrieve assessment'
     })
 
 </script>
@@ -175,8 +176,9 @@
         $(`#date_of_referral_${recordId}`).datepicker()
 
         $(`#visit-record-assessment-container-${recordId}`).select2({
+            width: 'resolve',
             dropdownParent: $(`#edit-referral-form-modal-${recordId}`),
-            placeholder: 'Select record to retrieve remarks'
+            placeholder: 'Select record to retrieve assessment'
         })
     }
 
@@ -196,6 +198,20 @@
                 $(`#delete-referral-form-${recordId}`).submit()
             }
         })
+    }
+
+    function addAssessment() {
+        const  assessmentSelect = document.querySelector('#visit-record-assessment-container')
+        let impressionInput = document.querySelector('#impression')
+
+        impressionInput.value += assessmentSelect.value
+    }
+
+    function addUpdateAssessment(recordId) {
+        const  assessmentSelect = document.querySelector(`#visit-record-assessment-container-${recordId}`)
+        let impressionInput = document.querySelector(`#impression_${recordId}`)
+
+        impressionInput.value += assessmentSelect.value
     }
 </script>
 @endsection
