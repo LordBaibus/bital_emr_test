@@ -125,6 +125,17 @@
     $('#date_of_admission').datepicker()
     $('#date_of_discharge').datepicker()
 
+    $('#visit-record-diagnosis-container').select2({
+        width: 'resolve',
+        dropdownParent: $('#new-in-patient-modal'),
+        placeholder: 'Select record to retrieve assessment'
+    })
+
+    $('#visit-record-remarks-container').select2({
+        width: 'resolve',
+        dropdownParent: $('#new-in-patient-modal'),
+        placeholder: 'Select record to retrieve remarks'
+    })
 </script>
 <script>
 
@@ -170,6 +181,18 @@
         $(`#edit-in-patient-modal-${recordId}`).modal('show')
         $(`#date_of_admission_${recordId}`).datepicker()
         $(`#date_of_discharge_${recordId}`).datepicker()
+
+        $(`#visit-record-diagnosis-container-${recordId}`).select2({
+            width: 'resolve',
+            dropdownParent: $(`#edit-in-patient-modal-${recordId}`),
+            placeholder: 'Select record to retrieve assessment'
+        })
+
+        $(`#visit-record-remarks-container-${recordId}`).select2({
+            width: 'resolve',
+            dropdownParent: $(`#edit-in-patient-modal-${recordId}`),
+            placeholder: 'Select record to retrieve remarks'
+        })
     }
 
     function deleteInPatientModal(recordId) {
@@ -188,6 +211,34 @@
                 $(`#delete-in-patient-form-${recordId}`).submit()
             }
         })
+    }
+
+    function addDiagnosis() {
+        const diagnosisSelect = document.querySelector('#visit-record-diagnosis-container')
+        let diagnosisInput = document.querySelector('#diagnosis')
+
+        diagnosisInput.value += diagnosisSelect.value
+    }
+
+    function addRemarks() {
+        const remarksSelect = document.querySelector('#visit-record-remarks-container')
+        let remarksInput = document.querySelector('#remarks')
+
+        remarksInput.value += remarksSelect.value
+    }
+
+    function addUpdateDiagnosis(recordId) {
+        const diagnosisSelect = document.querySelector(`#visit-record-diagnosis-container-${recordId}`)
+        let diagnosisInput = document.querySelector(`#diagnosis_${recordId}`)
+
+        diagnosisInput.value += diagnosisSelect.value
+    }
+
+    function addUpdateRemarks(recordId) {
+        const remarksSelect = document.querySelector(`#visit-record-remarks-container-${recordId}`)
+        let remarksInput = document.querySelector(`#remarks_${recordId}`)
+
+        remarksInput.value += remarksSelect.value
     }
 </script>
 @endsection

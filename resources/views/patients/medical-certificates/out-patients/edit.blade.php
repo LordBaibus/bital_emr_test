@@ -45,7 +45,7 @@
                             <div class="form-group row mb-1">
                                 <label for="diagnosis_{{$record->id}}" class="col-sm-3 col-form-label col-form-label-sm"><span class="text-danger">*</span> Diagnosis:</label>
                                 <div class="col-sm-8 input-group input-group-sm mb-2">
-                                    <select type="text" id="visit-record-diagnosis-container-{{$record->id}}" class="form-control form-control-sm" style="width: 95%;">
+                                    <select id="visit-record-diagnosis-container-{{$record->id}}" class="form-control form-control-sm" style="width: 95%;">
                                         <option></option>
                                         @if($patient->visitingRecords()->exists())
                                             @foreach ($patient->visitingRecords()->latest()->get() as $value)
@@ -71,7 +71,7 @@
                             <div class="form-group row mb-1">
                                 <label for="remarks_{{$record->id}}" class="col-sm-3 col-form-label col-form-label-sm">Remarks:</label>
                                 <div class="col-sm-8 input-group input-group-sm mb-2">
-                                    <select type="text" id="visit-record-remarks-container-{{$record->id}}" class="form-control form-control-sm" style="width: 95%;">
+                                    <select id="visit-record-remarks-container-{{$record->id}}" class="form-control form-control-sm" style="width: 95%;">
                                         <option></option>
                                         @if($patient->visitingRecords()->exists())
                                             @foreach ($patient->visitingRecords()->latest()->get() as $value)
