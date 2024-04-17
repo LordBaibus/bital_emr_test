@@ -124,6 +124,7 @@
     $('#date_of_clearance').datepicker()
 
     $('#visit-record-diagnosis-container').select2({
+        width: 'resolve',
         dropdownParent: $('#new-medical-clearance-modal'),
         placeholder: 'Select visiting record assessment record',
     })
@@ -176,6 +177,7 @@
         $(`#date_of_clearance_${recordId}`).datepicker()
 
         $(`#visit-record-diagnosis-container-${recordId}`).select2({
+            width: 'resolve',
             dropdownParent: $(`#edit-medical-clearance-modal-${recordId}`),
             placeholder: 'Select visiting record assessment record',
         })
@@ -197,6 +199,20 @@
                 $(`#delete-medical-clearance-form-${recordId}`).submit()
             }
         })
+    }
+
+    function addAssessment() {
+        const assessmentSelect = document.querySelector('#visit-record-diagnosis-container')
+        let assessmentInput = document.querySelector('#diagnosis')
+
+        assessmentInput.value += assessmentSelect.value
+    }
+
+    function addUpdateAssessment(recordId) {
+        const assessmentSelect = document.querySelector(`#visit-record-diagnosis-container-${recordId}`)
+        let assessmentInput = document.querySelector(`#diagnosis_${recordId}`)
+
+        assessmentInput.value += assessmentSelect.value
     }
 
     function setValue() {
