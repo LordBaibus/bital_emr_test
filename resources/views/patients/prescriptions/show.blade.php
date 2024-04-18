@@ -109,6 +109,33 @@
 @endsection
 
 @section('scripts')
+
+@if($errors->has('store'))
+<script type="module">
+    $(function() {
+        $('#new-prescription-modal').modal('show')
+
+        Toast.fire({
+            icon: "error",
+            title: "Update all invalid inputs!"
+        })
+    })
+</script>
+
+@elseif($errors->has('update'))
+<script type="module">
+    $(function() {
+        const userId = {{ $errors->first('update')}}
+        $(`#edit-prescription-modal-${userId}`).modal('show')
+        
+        Toast.fire({
+            icon: "error",
+            title: "Update all invalid inputs!"
+        })
+    })
+</script>
+@endif
+
 <script type="module">
     $(function() {
         $('#recordList').DataTable({

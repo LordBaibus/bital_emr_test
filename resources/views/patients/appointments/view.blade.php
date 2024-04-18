@@ -1,7 +1,7 @@
 <div class="modal fade" id="view-appointment-modal-{{$record->id}}" data-backdrop="static" data-keyboard="false" tabindex="-1">
     <div class="modal-dialog modal-dialog-scrollable">
         <div class="modal-content text-left">
-            <div class="modal-header bg-alphamed p-2 text-white align-items-center">
+            <div class="modal-header bg-alphamed px-2 py-1 text-white align-items-center">
                 <h5 class="modal-title"><i class="fas fa-print mx-2"></i>{{ $record->appointment_number }}</h5>
                 <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true" class="mr-1">&times;</span>

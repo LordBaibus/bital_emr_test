@@ -109,6 +109,7 @@
 @endsection
 
 @section('scripts')
+
 @if($errors->has('store'))
 <script type="module">
     $(function() {
@@ -120,12 +121,13 @@
         })
     })
 </script>
+
 @elseif($errors->has('update'))
 <script type="module">
     $(function() {
-        const modalId = {{ $errors->first('update') }}
-        $(`#edit-laboratory-record-modal-${modalId}`).modal('show')
-
+        const userId = {{ $errors->first('update')}}
+        $(`#edit-laboratory-record-modal-${userId}`).modal('show')
+        
         Toast.fire({
             icon: "error",
             title: "Update all invalid inputs!"
@@ -133,6 +135,7 @@
     })
 </script>
 @endif
+
 <script type="module">
     $(function() {
         $('#recordList').DataTable({
