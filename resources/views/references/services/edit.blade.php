@@ -2,7 +2,7 @@
     <div class="modal-dialog">
         <div class="modal-content text-left">
             <div class="modal-header bg-alphamed p-2 text-white align-items-center">
-                <h5 class="modal-title">New Service</h5>
+                <h5 class="modal-title">Edit Service</h5>
                 <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true" class="mr-1">&times;</span>
                 </button>

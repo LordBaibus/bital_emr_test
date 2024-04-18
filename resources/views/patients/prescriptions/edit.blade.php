@@ -2,7 +2,7 @@
     <div class="modal-dialog modal-dialog-scrollable modal-lg">
         <div class="modal-content text-left">
             <div class="modal-header bg-alphamed px-2 py-1 text-white align-items-center">
-                <h5 class="modal-title">New Prescription Record</h5>
+                <h5 class="modal-title">Edit Prescription Record</h5>
                 <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true" class="mr-1">&times;</span>
                 </button>
