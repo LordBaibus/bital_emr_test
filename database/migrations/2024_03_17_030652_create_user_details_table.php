@@ -21,11 +21,11 @@ return new class extends Migration
             $table->string('address')->nullable();
             $table->string('telephone')->nullable();
             $table->string('mobile');
-            $table->binary('avatar')->nullable();
+            //$table->binary('avatar')->nullable();
             $table->timestamps();
         });
 
-        DB::statement('ALTER TABLE user_details MODIFY COLUMN avatar MEDIUMBLOB');
+        //DB::statement('ALTER TABLE user_details MODIFY COLUMN avatar MEDIUMBLOB');
     }
 
     /**

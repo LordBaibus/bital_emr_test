@@ -3,6 +3,8 @@ window.axios = axios;
 
 window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
 
+
+
 // import '../adminlte/plugins/jquery/jquery';
 // import '../adminlte/plugins/jquery-ui/jquery-ui';
 // import '../adminlte/plugins/jquery-validation/jquery.validate';

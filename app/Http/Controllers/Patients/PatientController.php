@@ -34,11 +34,13 @@ class PatientController extends Controller
     public function store(PatientRequest $request)
     {
         $validated = $request->validated();
-        $validated['type_of_transaction'] = str_replace('-others', '', $request->validated('type_of_transaction'));
+        $validated['type_of_transaction'] = str_replace('-hmo', '', $request->validated('type_of_transaction'));
         $previousUrl = $request->previousUrl;
 
         if (DB::table('type_of_transactions')->where('name', $validated['type_of_transaction'])->doesntExist()) {
-            if ($validated['type_of_transaction'] != 'Cash') {
+            if ($validated['type_of_transaction'] != 'NC' && 
+                $validated['type_of_transaction'] != 'GCash' && 
+                $validated['type_of_transaction'] != 'Cash') {
                 DB::table('type_of_transactions')->insert([
                     'name' => $validated['type_of_transaction']
                 ]);
@@ -74,10 +76,12 @@ class PatientController extends Controller
     public function update(PatientRequest $request, Patient $patient)
     {
         $validated = $request->validated();
-        $validated['type_of_transaction'] = str_replace('-others', '', $request->validated('type_of_transaction'));
+        $validated['type_of_transaction'] = str_replace('-hmo', '', $request->validated('type_of_transaction'));
 
         if (DB::table('type_of_transactions')->where('name', $validated['type_of_transaction'])->doesntExist()) {
-            if ($validated['type_of_transaction'] != 'Cash') {
+            if ($validated['type_of_transaction'] != 'NC' && 
+                $validated['type_of_transaction'] != 'GCash' && 
+                $validated['type_of_transaction'] != 'Cash') {
                 DB::table('type_of_transactions')->insert([
                     'name' => $validated['type_of_transaction']
                 ]);

@@ -148,7 +148,10 @@
         })
     })
 
-    $('#date_of_clearance').datepicker()
+    $('#date_of_clearance').datepicker({
+        changeYear: true,
+        changeMonth: true,
+    })
 
     $('#visit-record-diagnosis-container').select2({
         width: 'resolve',
@@ -201,7 +204,10 @@
     function editMedicalClearanceModal(recordId) {
         $(`#edit-medical-clearance-modal-${recordId}`).modal('show')
 
-        $(`#date_of_clearance_${recordId}`).datepicker()
+        $(`#date_of_clearance_${recordId}`).datepicker({
+            changeYear: true,
+            changeMonth: true,
+        })
 
         $(`#visit-record-diagnosis-container-${recordId}`).select2({
             width: 'resolve',

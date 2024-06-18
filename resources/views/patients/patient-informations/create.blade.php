@@ -226,17 +226,19 @@
                                                     </div>
                                                     <select id="type_of_transaction" name="type_of_transaction" required onchange="typeOfTransaction()" class="form-control @if($errors->has('store')) @error('type_of_transaction') is-invalid @enderror @endif">
                                                         <option disabled selected value="">Select</option>
+                                                        <option @selected($errors->has('store') && (old('type_of_transaction') === 'NC')) value="NC">NC</option>
                                                         <option @selected($errors->has('store') && (old('type_of_transaction') === 'Cash')) value="Cash">Cash</option>
+                                                        <option @selected($errors->has('store') && (old('type_of_transaction') === 'GCash')) value="GCash">GCash</option>
                                                         @foreach($typeOfTransaction as $item)
                                                             <option @selected($errors->has('store') && (old('type_of_transaction') === $item)) value="{{$item}}">{{$item}}</option>
                                                         @endforeach
-                                                        <option @selected($errors->has('store') && (old('type_of_transaction') === 'Others')) value="Others">Others</option>
+                                                        <option @selected($errors->has('store') && (old('type_of_transaction') === 'HMO')) value="HMO">HMO</option>
                                                     </select>
                                                     
                                                 </div>
                                             </div>
                                             <div class="form-group row mb-1">
-                                                <label for="type_of_transaction" class="col-sm-12 col-form-label col-form-label-sm text-muted">Other </label>
+                                                <label for="type_of_transaction" class="col-sm-12 col-form-label col-form-label-sm text-muted">HMO </label>
                                                 <div class="col-sm-12 input-group input-group-sm">
                                                     <input type="text" id="hmo_option" name="type_of_transaction" class="form-control" disabled>
                                                 </div>
@@ -410,7 +412,7 @@
 
 <script>
     function typeOfTransaction() {
-        if($('#type_of_transaction').val() === 'Others') {
+        if($('#type_of_transaction').val() === 'HMO') {
             $('#hmo_option').removeAttr('disabled')
             $('#hmo_option').focus()
         } else {
@@ -421,14 +423,17 @@
 
     function appendOthers() {
         $('#hmo_option').val(function(){
-            return this.value + '-others'
+            return this.value + '-hmo'
         })
     }
 </script>
 
 <script type="module">
     $(function() {
-        $('#birthdate').datepicker()
+        $('#birthdate').datepicker({
+            changeYear: true,
+            changeMonth: true,
+        })
         const inputField = document.getElementById("mobile")
 
         inputField.addEventListener("input", function (event) {

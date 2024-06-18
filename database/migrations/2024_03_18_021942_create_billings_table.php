@@ -14,6 +14,13 @@ return new class extends Migration
         Schema::create('billings', function (Blueprint $table) {
             $table->id();
             $table->foreignId('patient_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();
+            $table->string('billing_number');
+            $table->date('date_of_transaction');
+            $table->string('clinic');
+            $table->json('particulars');
+            $table->text('diagnosis')->nullable();
+            $table->text('remarks')->nullable();
+            $table->string('attending_physician');
             $table->timestamps();
         });
     }

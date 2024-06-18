@@ -32,7 +32,7 @@
             <div class="col-lg-12">
                 <div class="card card-outline card-alphamed">
                     <div class="card-header py-2">
-                        <button class="btn btn-sm btn-dark" @can('create', \App\Models\Service::class) data-toggle="modal" data-target="#new-service-modal" @else onclick="noAccess()" @endcan>
+                        <button class="btn btn-sm btn-dark" @can('create', \App\Models\References\Service::class) data-toggle="modal" data-target="#new-service-modal" @else onclick="noAccess()" @endcan>
                             <i class="fas fa-plus-circle mx-1"></i>
                             {{ __('Add New Service') }}
                         </button>
@@ -42,10 +42,9 @@
                         <table id="groupList" class="table table-sm table-responsive-md table-responsive-sm table-striped table-bordered nowrap">
                             <thead class="table-dark">
                                 <tr>
-                                    <th>Service Number</th>
-                                    <th>Service Description</th>
+                                    <th>Service Name</th>
+                                    <th>Description</th>
                                     <th>Amount</th>
-                                    <th>Notes</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -54,11 +53,10 @@
                                     <tr>
                                         <td>
                                             <i class="fas fa-print mx-2"></i>
-                                            {{ $record->service_number }}
+                                            {{ $record->name }}
                                         </td>
-                                        <td>{{ $record->serviceDescription->description }}</td>
-                                        <td>{{ $record->amount }}</td>
-                                        <td>{{ $record->note }}</td>
+                                        <td>{{ $record->description }}</td>
+                                        <td class="text-right service-amount">{{ $record->amount }}</td>
                                         <td class="text-center">
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 
                                             onclick="@can('update', $record) editServiceModal({{$record->id}}) @else noAccess() @endcan">
@@ -119,8 +117,19 @@
             autoWidth: true,
             responsive: true,
             order: [],
-            columnDefs: [{ orderable: false, targets: 2,}]
+            columnDefs: [{ orderable: false, targets: 3,}]
         })
+
+        const FORMATTER = new Intl.NumberFormat('fil-PH', {
+            style: 'currency',
+            currency: 'PHP',
+        });
+
+        const AMOUNTS = document.querySelectorAll('.service-amount')
+
+        AMOUNTS.forEach(element => {
+            element.innerText = FORMATTER.format(element.innerText)
+        });
     })
 </script>
 

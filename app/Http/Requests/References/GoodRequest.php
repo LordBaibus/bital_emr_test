@@ -5,7 +5,7 @@ namespace App\Http\Requests\References;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 
-class ServiceDescriptionRequest extends FormRequest
+class GoodRequest extends FormRequest
 {
     /**
      * Determine if the user is authorized to make this request.
@@ -24,13 +24,15 @@ class ServiceDescriptionRequest extends FormRequest
     {
         if($this->method() === 'POST') {
             return [
-                'description' => 'required|string',
-                'remarks' => 'required|string'
+                'name' => 'required',
+                'description' => 'sometimes|nullable|string',
+                'amount' => 'required'
             ];
         } else if ($this->method() === 'PUT') {
             return [
-                'description' => 'required|string',
-                'remarks' => 'required|string'
+                'name' => 'required',
+                'description' => 'sometimes|nullable|string',
+                'amount' => 'required'
             ];
         }
     }

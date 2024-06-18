@@ -45,13 +45,15 @@ class VisitingRecordController extends Controller
 
         $validated['visit_number'] = 'VR'. $year. str_pad($count + 1, 6, '0', STR_PAD_LEFT);
 
-        $patient->visitingRecords()->create($validated);
+        $latest = $patient->visitingRecords()->create($validated);
 
         $patient->documentCount()->update([
             'visiting_record_count' => $count + 1
         ]);
 
-        return back();
+        session(['latest' => $latest]);
+
+        return back()->with('newly-saved', 'saved succesful');
     }
 
     /**
@@ -126,5 +128,13 @@ class VisitingRecordController extends Controller
         }
 
         return response()->json($searchResult);
+    }
+
+    /**
+     * Set session if yes is selected in billing
+     */
+    public function newBilling($data)
+    {
+        session(['billing' => $data]);
     }
 }

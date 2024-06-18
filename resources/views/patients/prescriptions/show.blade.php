@@ -146,8 +146,14 @@
         })
     })
 
-    $('#date_prescribed').datepicker()
-    $('#appointment_date').datepicker()
+    $('#date_prescribed').datepicker({
+        changeYear: true,
+        changeMonth: true,
+    })
+    $('#appointment_date').datepicker({
+        changeYear: true,
+        changeMonth: true,
+    })
 
 </script>
 <script>
@@ -226,8 +232,14 @@
 
     function editPrescriptionModal(recordId) {
         $(`#edit-prescription-modal-${recordId}`).modal('show')
-        $(`#date_prescribed_${recordId}`).datepicker()
-        $(`#appointment_date_${recordId}`).datepicker()
+        $(`#date_prescribed_${recordId}`).datepicker({
+            changeYear: true,
+            changeMonth: true,
+        })
+        $(`#appointment_date_${recordId}`).datepicker({
+            changeYear: true,
+            changeMonth: true,
+        })
     }
 
     function deletePrescriptionModal(recordId) {
@@ -268,24 +280,38 @@
         medication.forEach((element, index) => {
             if(element.value !== '') {
                 meds.push(element.value)
+            } else {
+                meds.push('')
             }
             if(quantity[index].value !== '') {
                 qty.push(quantity[index].value)
+            } else {
+                qty.push('')
             }
             if(am[index].value !== '') {
                 amArray.push(am[index].value)
+            } else {
+                amArray.push('')
             }
             if(nn[index].value !== '') {
                 nnArray.push(nn[index].value)
+            } else {
+                nnArray.push('')
             }
             if(pm[index].value !== '') {
                 pmArray.push(pm[index].value)
+            } else {
+                pmArray.push('')
             }
             if(bedtime[index].value !== '') {
                 bedArray.push(bedtime[index].value)
+            } else {
+                bedArray.push('')
             }
             if(remarks[index].value !== '') {
                 remarkArray.push(remarks[index].value)
+            } else {
+                remarkArray.push('')
             }
         })
 
@@ -318,24 +344,38 @@
         newMeds.forEach((element, index) => {
             if(element.value !== '') {
                 meds.push(element.value)
+            } else {
+                meds.push('')
             }
             if(newQty[index].value !== '') {
                 qty.push(newQty[index].value)
+            } else {
+                qty.push('')
             }
             if(newAM[index].value !== '') {
                 amArray.push(newAM[index].value)
+            } else {
+                amArray.push('')
             }
             if(newNN[index].value !== '') {
                 nnArray.push(newNN[index].value)
+            } else {
+                nnArray.push('')
             }
             if(newPM[index].value !== '') {
                 pmArray.push(newPM[index].value)
+            } else {
+                pmArray.push('')
             }
             if(newBedtime[index].value !== '') {
                 bedArray.push(newBedtime[index].value)
+            } else {
+                bedArray.push('')
             }
             if(newRemarks[index].value !== '') {
                 remarkArray.push(newRemarks[index].value)
+            } else {
+                remarkArray.push('')
             }
         });
 
@@ -443,9 +483,10 @@
     function addUpdateRow(id) {
         const table = document.querySelector('#prescription-table-' + id).getElementsByTagName('tbody')[0];
         let rowNum = table.rows.length;
+        let lastRow = Number(table.lastElementChild.id.replace('edited_row', ''))
 
         let newRow = table.insertRow(rowNum);
-        newRow.setAttribute('id', 'edited_row' + (rowNum + 1));
+        newRow.setAttribute('id', 'edited_row' + (lastRow + 1));
 
         let icon = document.createElement('i');
         icon.setAttribute('class', 'fas fa-trash');
@@ -453,50 +494,50 @@
         let medication = document.createElement('input');
         medication.setAttribute('class', 'form-control form-control-sm');
         medication.setAttribute('type', 'text');
-        medication.setAttribute('id', 'meds' + (rowNum + 1));
+        medication.setAttribute('id', 'meds' + (lastRow + 1));
         medication.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
 
         let quantity = document.createElement('input');
         quantity.setAttribute('class', 'form-control form-control-sm');
         quantity.setAttribute('type', 'text');
-        quantity.setAttribute('id', 'qty' + (rowNum + 1));
+        quantity.setAttribute('id', 'qty' + (lastRow + 1));
         quantity.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
         
         let am = document.createElement('input');
         am.setAttribute('class', 'form-control form-control-sm');
         am.setAttribute('type', 'text');
-        am.setAttribute('id', 'editAM' + (rowNum + 1));
+        am.setAttribute('id', 'editAM' + (lastRow + 1));
         am.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
         
         let nn = document.createElement('input');
         nn.setAttribute('class', 'form-control form-control-sm');
         nn.setAttribute('type', 'text');
-        nn.setAttribute('id', 'editNN' + (rowNum + 1));
+        nn.setAttribute('id', 'editNN' + (lastRow + 1));
         nn.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
         
         let pm = document.createElement('input');
         pm.setAttribute('class', 'form-control form-control-sm');
         pm.setAttribute('type', 'text');
-        pm.setAttribute('id', 'editPM' + (rowNum + 1));
+        pm.setAttribute('id', 'editPM' + (lastRow + 1));
         pm.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
         
 
         let bedtime = document.createElement('input');
         bedtime.setAttribute('class', 'form-control form-control-sm');
         bedtime.setAttribute('type', 'text');
-        bedtime.setAttribute('id', 'editBed' + (rowNum + 1));
+        bedtime.setAttribute('id', 'editBed' + (lastRow + 1));
         bedtime.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
         
         let remarks = document.createElement('input');
         remarks.setAttribute('class', 'form-control form-control-sm');
         remarks.setAttribute('type', 'text');
-        remarks.setAttribute('id', 'editRemarks' + (rowNum + 1));
+        remarks.setAttribute('id', 'editRemarks' + (lastRow + 1));
         remarks.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
 
         let action = document.createElement('button');
         action.setAttribute('class', 'btn btn-sm btn-danger');
         action.setAttribute('type', 'button');
-        action.setAttribute('onclick', "deleteUpdateRow('edited_row" + (rowNum + 1) + "', " + id + ")");
+        action.setAttribute('onclick', "deleteUpdateRow('edited_row" + (lastRow + 1) + "', " + id + ")");
         action.appendChild(icon);
         
         let currentCell = newRow.insertCell(-1);
@@ -522,8 +563,6 @@
 
         currentCell = newRow.insertCell(-1);
         currentCell.appendChild(action);
-
-        rowNumber++;
 
     }
 

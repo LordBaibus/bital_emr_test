@@ -41,15 +41,15 @@
                 </a>
                 <ul class="nav nav-treeview nav-child-indent">
                     <li class="nav-item">
-                        <a href="{{ route('service_descriptions.index') }}" class="nav-link {{ str_contains(Request::path(), 'service-descriptions') ? 'active' : ''}}">
-                            <i class="nav-icon fas fa-file"></i>
-                            <p>Services Description</p>
-                        </a>
-                    </li>
-                    <li class="nav-item">
                         <a href="{{ route('services.index') }}" class="nav-link {{ str_contains(Request::path(), 'services') ? 'active' : ''}}">
                             <i class="nav-icon fas fa-wrench"></i>
                             <p>Services</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('goods.index') }}" class="nav-link {{ str_contains(Request::path(), 'goods') ? 'active' : ''}}">
+                            <i class="nav-icon fas fa-pills"></i>
+                            <p>Goods</p>
                         </a>
                     </li>
                 </ul>
@@ -65,9 +65,15 @@
                 </a>
                 <ul class="nav nav-treeview nav-child-indent">
                     <li class="nav-item">
-                        <a href="{{ route('user_groups.index') }}" class="nav-link {{ str_contains(Request::path(), 'users/groups/') ? 'active' : ''}}">
+                        <a href="{{ route('owner_profile.index') }}" class="nav-link {{ str_contains(Request::path(), 'users/profile') ? 'active' : ''}}">
+                            <i class="nav-icon fas fa-user-md"></i>
+                            <p>Owner's Profile</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('user_credentials.index') }}" class="nav-link {{ str_contains(Request::path(), 'users/credentials/') ? 'active' : ''}}">
                             <i class="nav-icon fas fa-users"></i>
-                            <p>User Groups</p>
+                            <p>User Credentials</p>
                         </a>
                     </li>
                     <li class="nav-item">

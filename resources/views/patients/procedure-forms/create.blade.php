@@ -135,7 +135,7 @@
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fas fa-image"></i></span>
                                     </div>
-                                    <input type="file" name="image[]" id="images" class="form-control form-control-file" multiple>
+                                    <input type="file" name="image[]" id="images" class="form-control form-control-file" multiple accept="image/*">
                                 </div>
                             </div>
                         </div>

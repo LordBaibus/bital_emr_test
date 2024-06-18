@@ -145,7 +145,10 @@
             columnDefs: [{ orderable: false, targets: 3,}]
         })
 
-        $('#entry-date').datepicker()
+        $('#entry-date').datepicker({
+            changeYear: true,
+            changeMonth: true,
+        })
     })
 </script>
 <script>

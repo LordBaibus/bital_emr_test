@@ -148,7 +148,10 @@
         })
     })
 
-    $('#date_of_referral').datepicker()
+    $('#date_of_referral').datepicker({
+        changeYear: true,
+        changeMonth: true,
+    })
 
     $('#visit-record-assessment-container').select2({
         width: 'resolve',
@@ -200,7 +203,10 @@
     function editReferralFormModal(recordId) {
         $(`#edit-referral-form-modal-${recordId}`).modal('show')
 
-        $(`#date_of_referral_${recordId}`).datepicker()
+        $(`#date_of_referral_${recordId}`).datepicker({
+            changeYear: true,
+            changeMonth: true,
+        })
 
         $(`#visit-record-assessment-container-${recordId}`).select2({
             width: 'resolve',

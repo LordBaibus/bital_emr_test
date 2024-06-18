@@ -5,7 +5,7 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-sm-6">
-                <h3 class="m-0 p-0 font-weight-bold"><i class="fas fa-users px-2"></i>{{ __('User Groups') }}</h3>
+                <h3 class="m-0 p-0 font-weight-bold"><i class="fas fa-users px-2"></i>{{ __('User Credentials') }}</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
@@ -17,8 +17,8 @@
                     <li class="breadcrumb-item">
                         {{ __('Users') }}
                     </li>
-                    <li class="breadcrumb-item {{ str_contains(Request::path(), 'users/groups') ? 'active' : ''}}">
-                        {{ __('User Groups') }}
+                    <li class="breadcrumb-item {{ str_contains(Request::path(), 'users/credentials') ? 'active' : ''}}">
+                        {{ __('User Credentials') }}
                     </li>
                 </ol>
             </div>
@@ -34,15 +34,15 @@
                     <div class="card-header py-2">
                         <button class="btn btn-sm btn-dark" @if(auth()->user()->can('create', \App\Models\Role::class)) data-toggle="modal" data-target="#new-user-group" @else onclick="noAccess()" @endif>
                             <i class="fas fa-plus-circle mx-1"></i>
-                            {{ __('Add New Group') }}
+                            {{ __('Add New Credential') }}
                         </button>
-                        @include('users.groups.create')
+                        @include('users.credentials.create')
                     </div>
                     <div class="card-body">
                         <table id="groupList" class="table table-sm table-responsive-md table-responsive-sm table-striped table-bordered nowrap">
                             <thead class="table-dark">
                                 <tr>
-                                    <th>User Group</th>
+                                    <th>User Credential Name</th>
                                     <th>Description</th>
                                     <th>Action</th>
                                 </tr>
@@ -57,13 +57,13 @@
                                             onclick="@can('update', $role) openUpdateModal('{{$role->name}}', {{$role->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-edit"></i>
                                             </button>
-                                            @include('users.groups.edit')
+                                            @include('users.credentials.edit')
 
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Delete Record" type="button" class="btn btn-danger btn-sm" 
                                             onclick="@can('delete', $role) openDeleteModal('{{$role->name}}', {{$role->id}}, '{{ $role->users()->exists() ? 'with-data' : 'no-data' }}') @else noAccess() @endcan">
                                                 <i class="fas fa-trash"></i>
                                             </button>
-                                            @include('users.groups.delete')
+                                            @include('users.credentials.delete')
                                         </td>
                                     </tr>
                                 @endforeach

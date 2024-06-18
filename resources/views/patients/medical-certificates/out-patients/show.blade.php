@@ -144,7 +144,10 @@
             columnDefs: [{ orderable: false, targets: 3,}]
         })
     })
-    $('#date_of_consult').datepicker()
+    $('#date_of_consult').datepicker({
+        changeYear: true,
+        changeMonth: true,
+    })
 
     $('#visit-record-diagnosis-container').select2({
         width: 'resolve',
@@ -202,7 +205,10 @@
     function editOutPatientModal(recordId) {
         $(`#edit-out-patient-modal-${recordId}`).modal('show')
 
-        $(`#date_of_consult_${recordId}`).datepicker()
+        $(`#date_of_consult_${recordId}`).datepicker({
+            changeYear: true,
+            changeMonth: true,
+        })
 
         $(`#visit-record-diagnosis-container-${recordId}`).select2({
             width: 'resolve',

@@ -3,19 +3,19 @@
 namespace App\Http\Controllers\References;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\References\ServiceDescriptionRequest;
-use App\Models\References\ServiceDescription;
+use App\Http\Requests\References\GoodRequest;
+use App\Models\References\Good;
 
-class ServiceDescriptionController extends Controller
+class GoodController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
     public function index()
     {
-        $serviceDescriptions = ServiceDescription::latest()->get();
+        $goods = Good::latest()->get();
 
-        return view('references.service-description.index', compact('serviceDescriptions'));
+        return view('references.goods.index', compact('goods'));
     }
 
     /**
@@ -29,11 +29,11 @@ class ServiceDescriptionController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(ServiceDescriptionRequest $request)
+    public function store(GoodRequest $request)
     {
         $validated = $request->validated();
 
-        ServiceDescription::create($validated);
+        Good::create($validated);
 
         return back();
     }
@@ -41,7 +41,7 @@ class ServiceDescriptionController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(ServiceDescription $serviceDescription)
+    public function show(Good $good)
     {
         //
     }
@@ -49,7 +49,7 @@ class ServiceDescriptionController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(ServiceDescription $serviceDescription)
+    public function edit(Good $good)
     {
         //
     }
@@ -57,11 +57,11 @@ class ServiceDescriptionController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(ServiceDescriptionRequest $request, ServiceDescription $serviceDescription)
+    public function update(GoodRequest $request, Good $good)
     {
         $validated = $request->validated();
 
-        $serviceDescription->update($validated);
+        $good->update($validated);
 
         return back();
     }
@@ -69,9 +69,9 @@ class ServiceDescriptionController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(ServiceDescription $serviceDescription)
+    public function destroy(Good $good)
     {
-        $serviceDescription->delete();
+        $good->delete();
 
         return back();
     }

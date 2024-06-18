@@ -16,9 +16,10 @@ use App\Http\Controllers\Patients\PrescriptionController;
 use App\Http\Controllers\Patients\ProcedureFormController;
 use App\Http\Controllers\Patients\ReferralFormController;
 use App\Http\Controllers\Patients\VisitingRecordController;
+use App\Http\Controllers\References\GoodController;
 use App\Http\Controllers\References\ServiceController;
-use App\Http\Controllers\References\ServiceDescriptionController;
 use App\Http\Controllers\SettingController;
+use App\Http\Controllers\Users\OwnerProfileController;
 use App\Http\Controllers\Users\UserController;
 use App\Http\Controllers\Users\RoleController;
 use App\Models\Patients\AdmittingOrder;
@@ -37,8 +38,8 @@ use App\Models\Patients\OperativeTechnique;
 use App\Models\Patients\Prescription;
 use App\Models\Patients\ProcedureForm;
 use App\Models\Patients\ReferralForm;
+use App\Models\References\Good;
 use App\Models\References\Service;
-use App\Models\References\ServiceDescription;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
@@ -233,17 +234,6 @@ Route::middleware('auth')->group(function(){
 
     //References routes
     Route::prefix('references')->group(function() {
-        //services description routes
-        Route::prefix('service-descriptions')->group(function() {
-            Route::controller(ServiceDescriptionController::class)->group(function() {
-                Route::get('index', 'index')->name('service_descriptions.index');
-                Route::get('view/{patient}', 'show')->name('service_descriptions.view');
-                Route::post('save', 'store')->can('create', ServiceDescription::class)->name('service_descriptions.save');
-                Route::put('update/{serviceDescription}', 'update')->can('update', 'serviceDescription')->name('service_descriptions.update');
-                Route::delete('delete/{serviceDescription}', 'destroy')->can('delete', 'serviceDescription')->name('service_descriptions.delete');
-            });
-        });
-
         //services routes
         Route::prefix('services')->group(function() {
             Route::controller(ServiceController::class)->group(function() {
@@ -254,6 +244,17 @@ Route::middleware('auth')->group(function(){
                 Route::delete('delete/{service}', 'destroy')->can('delete', 'service')->name('services.delete');
             });
         });
+
+        //goods routes
+        Route::prefix('goods')->group(function() {
+            Route::controller(GoodController::class)->group(function() {
+                Route::get('index', 'index')->name('goods.index');
+                Route::get('view/{patient}', 'show')->name('goods.view');
+                Route::post('save', 'store')->can('create', Good::class)->name('goods.save');
+                Route::put('update/{good}', 'update')->can('update', 'good')->name('goods.update');
+                Route::delete('delete/{good}', 'destroy')->can('delete', 'good')->name('goods.delete');
+            });
+        });
     });
 
     //Users routes
@@ -261,11 +262,11 @@ Route::middleware('auth')->group(function(){
 
         //Grouped routes using RoleController || User Groups routes
         Route::controller(RoleController::class)->group(function(){
-            Route::prefix('groups')->group(function() {
-                Route::get('index', 'index')->name('user_groups.index');
-                Route::post('save', 'store')->can('create', Role::class)->name('user_groups.save');
-                Route::put('update/{role}', 'update')->can('update', 'role')->name('user_groups.update');
-                Route::delete('delete/{role}', 'destroy')->can('delete', 'role')->name('user_groups.delete');
+            Route::prefix('credentials')->group(function() {
+                Route::get('index', 'index')->name('user_credentials.index');
+                Route::post('save', 'store')->can('create', Role::class)->name('user_credentials.save');
+                Route::put('update/{role}', 'update')->can('update', 'role')->name('user_credentials.update');
+                Route::delete('delete/{role}', 'destroy')->can('delete', 'role')->name('user_credentials.delete');
             });
         });
 
@@ -278,12 +279,30 @@ Route::middleware('auth')->group(function(){
                 Route::delete('delete/{user}', 'destroy')->can('delete', 'user')->name('user_accounts.delete');
             });
         });
+
+        //Routes for owner profile
+        Route::controller(OwnerProfileController::class)->group(function() {
+            Route::prefix('profile')->group(function() {
+                Route::get('/', 'index')->name('owner_profile.index');
+                Route::post('/edit-details', 'updateDetails')->name('owner_profile.edit_details');
+                Route::post('/bir-form', 'updateDetails')->name('owner_profile.bir_form');
+            });
+        });
     });
 
     //retrieving data from controllers
     Route::controller(VisitingRecordController::class)->group(function() {
         Route::get('get-icd-10-codes', 'getIcd10Codes');
         Route::get('get-icd-10-descriptions', 'getIcd10Descriptions');
+        Route::get('new-billing/{data}', 'newBilling');
+    });
+
+    //additional billing routes for goods and services
+    Route::controller(BillingController::class)->group(function() {
+        Route::get('get-services', 'getServices');
+        Route::get('get-goods', 'getGoods');
+        Route::get('get-particulars', 'getParticulars');
+        Route::get('get-particulars-of-billing-record/{id}', 'getBillingRecordParticulars');
     });
 
     //settings route
@@ -291,7 +310,6 @@ Route::middleware('auth')->group(function(){
         Route::get('settings', 'index')->name('settings');
         Route::post('settings/save/{settings}', 'saveSettings')->name('settings.save');
     });
-    
 });
 
 //route to migrate database for new use

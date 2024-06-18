@@ -12,39 +12,38 @@
                     @csrf
                     @method('PUT')
                     <div class="form-group row mb-1">
-                        <label for="service_description_{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Service Description:</label>
+                        <label for="name_{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Service Name:</label>
                         <div class="col-sm-12 input-group input-group-sm">
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-file"></i></span>
                             </div>
-                            <select name="service_description" id="service_description_{{$record->id}}"  required
-                                class="form-control @if($errors->has('update')) @error('service_description') is-invalid @enderror @endif">
-                                <option disabled selected>Select</option>
-                                @foreach ($serviceDescriptions as $description)
-                                    <option @selected($errors->has('update') ? (old('service_description') === $description->id ? true : false) : ($record->serviceDescription->id === $description->id)) value="{{$description->id}}">{{ $description->description }}</option>
-                                @endforeach
-                            </select>
+                            <input type="text" id="name" name="name" placeholder="Service Name"
+                                value="{{ $errors->has('update') ? old('name') : $record->name }}" required 
+                                class="form-control @if($errors->has('update')) @error('name') is-invalid @enderror @endif">
                         </div>
                     </div>
+                    
                     <div class="form-group row mb-1">
-                        <label for="amount_{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm">Amount:</label>
+                        <label for="description_{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm">Description:</label>
                         <div class="col-sm-12 input-group input-group-sm">
                             <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="fas fa-money-bill-alt"></i></span>
+                                <span class="input-group-text"><i class="fas fa-file"></i></span>
                             </div>
-                            <input type="text" id="amount_{{$record->id}}" name="amount" placeholder="Amount" value="{{ $errors->has('update') ? old('amount') : $record->amount }}"
-                                class="form-control @if($errors->has('update')) @error('amount') is-invalid @enderror @endif">
+                            <input type="text" id="description" name="description" placeholder="Description" 
+                                value="{{ $errors->has('update') ? old('description') : $record->description }}"
+                                class="form-control @if($errors->has('update')) @error('description') is-invalid @enderror @endif">
                         </div>
                     </div>
 
                     <div class="form-group row mb-1">
-                        <label for="note_{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm">Notes:</label>
+                        <label for="amount_{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Amount:</label>
                         <div class="col-sm-12 input-group input-group-sm">
                             <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="fas fa-file"></i></span>
+                                <span class="input-group-text"><i class="fas fa-money-bill-alt"></i></span>
                             </div>
-                            <textarea type="text" id="note_{{$record->id}}" name="note" placeholder="Notes" value="{{ $errors->has('update') ? old('note') : $record->note }}"
-                                class="form-control @if($errors->has('update')) @error('note') is-invalid @enderror @endif">{{ $errors->has('update') ? old('note') : $record->note }}</textarea>
+                            <input type="text" id="amount" name="amount" placeholder="Amount" 
+                                value="{{ $errors->has('update') ? old('amount') : $record->amount }}" required 
+                                class="form-control @if($errors->has('update')) @error('amount') is-invalid @enderror @endif">
                         </div>
                     </div>
                 </form>

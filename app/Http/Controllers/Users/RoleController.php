@@ -14,7 +14,7 @@ class RoleController extends Controller
     public function index()
     {
         $roles = Role::all()->sortBy('id', SORT_DESC)->except([1]);
-        return view('users.groups.index', compact('roles'));
+        return view('users.credentials.index', compact('roles'));
     }
 
     /**
@@ -32,7 +32,7 @@ class RoleController extends Controller
     {
         Role::create($request->validated());
 
-        return redirect(route('user_groups.index'));
+        return redirect(route('user_credentials.index'));
     }
 
     /**
@@ -58,7 +58,7 @@ class RoleController extends Controller
     {
         $role->update($request->validated());
 
-        return redirect(route('user_groups.index'));
+        return redirect(route('user_credentials.index'));
     }
 
     /**
@@ -68,6 +68,6 @@ class RoleController extends Controller
     {
         $role->delete();
         
-        return redirect(route('user_groups.index'));
+        return redirect(route('user_credentials.index'));
     }
 }

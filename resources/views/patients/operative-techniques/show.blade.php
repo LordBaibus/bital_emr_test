@@ -144,7 +144,10 @@
             columnDefs: [{ orderable: false, targets: 3,}]
         })
 
-        $('#date_performed').datepicker()
+        $('#date_performed').datepicker({
+            changeYear: true,
+            changeMonth: true,
+        })
     })
 </script>
 <script>
@@ -189,7 +192,10 @@
 
     function editOperativeTechniqueModal(recordId) {
         $(`#edit-operative-technique-modal-${recordId}`).modal('show')
-        $(`#edit_date_performed_${recordId}`).datepicker()
+        $(`#edit_date_performed_${recordId}`).datepicker({
+            changeYear: true,
+            changeMonth: true,
+        })
     }
 
     function deleteOperativeTechnique(recordId) {

@@ -27,7 +27,7 @@
                         </div>
                     </div>
                     <div class="form-group row mb-1">
-                        <label for="role" class="col-sm-4 col-form-label">Type of User</label>
+                        <label for="role" class="col-sm-4 col-form-label">User Credential</label>
                         <div class="col-sm-8 input-group">
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-user"></i></span>
@@ -186,7 +186,7 @@
                         </div>
                     </div>
 
-                    <div class="col g-2 justify-content-center align-items-center mb-1">
+                    {{-- <div class="col g-2 justify-content-center align-items-center mb-1">
                         <div class="row">
                             <div style="outline: 1px solid black; height: 180px; width: 180px; margin: auto; margin-top: 10px;">
                                 <p style="text-align: center; font-weight: bold; margin: 0; border-bottom: 1px solid black;">User Photo</p>
@@ -211,7 +211,7 @@
                                 </button>
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
 
                 </form>
             </div>

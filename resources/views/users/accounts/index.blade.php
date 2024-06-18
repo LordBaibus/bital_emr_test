@@ -43,7 +43,10 @@
                             <thead class="table-dark">
                                 <tr>
                                     <th>Username</th>
-                                    <th>Email</th>
+                                    <th>First Name</th>
+                                    <th>Middle Name</th>
+                                    <th>Last Name</th>
+                                    <th>Credentials</th>
                                     <th>Action</th>
                                 </tr>
                             </thead>
@@ -51,7 +54,10 @@
                                 @foreach($users as $user)
                                     <tr>
                                         <td>{{ $user->username }}</td>
-                                        <td>{{ $user->email }}</td>
+                                        <td>{{ $user->userDetail->first_name }}</td>
+                                        <td>{{ $user->userDetail->middle_name }}</td>
+                                        <td>{{ $user->userDetail->last_name }}</td>
+                                        <td>{{ $user->role->name }}</td>
                                         <td class="text-center">
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 
                                             onclick="@if(auth()->user()->can('update', $user)) editUserModal({{$user->id}}, '{{$user->role->name}}', '{{$user->username}}') @else noAccess() @endif">
@@ -125,46 +131,46 @@
 
 
 <script>
-    let idToReference = null;
-    document.querySelector('#avatar').onchange = evnt => {
-        const imgCont = document.querySelector('#avatar-preview');
-        const icons = document.querySelector('#user-img-icon');
-        const [file] = document.querySelector('#avatar').files 
-        if (file) {
-            imgCont.src = URL.createObjectURL(file)
-            imgCont.style.display = 'block'
-            icons.style.display = 'none'
-        }
-    }
+    // let idToReference = null;
+    // document.querySelector('#avatar').onchange = evnt => {
+    //     const imgCont = document.querySelector('#avatar-preview');
+    //     const icons = document.querySelector('#user-img-icon');
+    //     const [file] = document.querySelector('#avatar').files 
+    //     if (file) {
+    //         imgCont.src = URL.createObjectURL(file)
+    //         imgCont.style.display = 'block'
+    //         icons.style.display = 'none'
+    //     }
+    // }
 
-    function uploadEditImage(userId) {
-        document.querySelector(`#edit-avatar-${userId}`).click()
-        idToReference = userId
-    }
+    // function uploadEditImage(userId) {
+    //     document.querySelector(`#edit-avatar-${userId}`).click()
+    //     idToReference = userId
+    // }
 
-    function userUser(idToReference) {
-        const imgCont = document.querySelector(`#edit-avatar-preview-${idToReference}`);
-        const icons = document.querySelector(`#edit-user-img-icon-${idToReference}`);
-        const [file] = document.querySelector(`#edit-avatar-${idToReference}`).files 
-        if (file) {
-            imgCont.src = URL.createObjectURL(file)
-            imgCont.style.display = 'block'
-            icons.style.display = 'none'
-        }
-    }
+    // function userUser(idToReference) {
+    //     const imgCont = document.querySelector(`#edit-avatar-preview-${idToReference}`);
+    //     const icons = document.querySelector(`#edit-user-img-icon-${idToReference}`);
+    //     const [file] = document.querySelector(`#edit-avatar-${idToReference}`).files 
+    //     if (file) {
+    //         imgCont.src = URL.createObjectURL(file)
+    //         imgCont.style.display = 'block'
+    //         icons.style.display = 'none'
+    //     }
+    // }
 
     function editUserModal(userId, userRole, username) {
-        const Toast = Swal.mixin({
-            toast: true,
-            position: "top-end",
-            showConfirmButton: false,
-            timer: 3000,
-            timerProgressBar: true,
-            didOpen: (toast) => {
-                toast.onmouseenter = Swal.stopTimer;
-                toast.onmouseleave = Swal.resumeTimer;
-            }
-        })
+        // const Toast = Swal.mixin({
+        //     toast: true,
+        //     position: "top-end",
+        //     showConfirmButton: false,
+        //     timer: 3000,
+        //     timerProgressBar: true,
+        //     didOpen: (toast) => {
+        //         toast.onmouseenter = Swal.stopTimer;
+        //         toast.onmouseleave = Swal.resumeTimer;
+        //     }
+        // })
 
         if(userRole === 'Admin' && username === 'admin') {
             Toast.fire({
@@ -182,17 +188,17 @@
     }
 
     function deleteUserModal(username, userId, userRole) {
-        const Toast = Swal.mixin({
-            toast: true,
-            position: "top-end",
-            showConfirmButton: false,
-            timer: 3000,
-            timerProgressBar: true,
-            didOpen: (toast) => {
-                toast.onmouseenter = Swal.stopTimer;
-                toast.onmouseleave = Swal.resumeTimer;
-            }
-        })
+        // const Toast = Swal.mixin({
+        //     toast: true,
+        //     position: "top-end",
+        //     showConfirmButton: false,
+        //     timer: 3000,
+        //     timerProgressBar: true,
+        //     didOpen: (toast) => {
+        //         toast.onmouseenter = Swal.stopTimer;
+        //         toast.onmouseleave = Swal.resumeTimer;
+        //     }
+        // })
 
         if(userRole === 'Admin' && username === 'admin') {
             Toast.fire({

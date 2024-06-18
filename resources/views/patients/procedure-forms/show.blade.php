@@ -148,7 +148,10 @@
         })
     })
 
-    $('#date').datepicker()
+    $('#date').datepicker({
+        changeYear: true,
+        changeMonth: true,
+    })
 
 </script>
 <script>
@@ -192,7 +195,10 @@
 
     function editProcedureFormModal(recordId) {
         $(`#edit-procedure-form-modal-${recordId}`).modal('show')
-        $(`#date-${recordId}`).datepicker()
+        $(`#date-${recordId}`).datepicker({
+            changeYear: true,
+            changeMonth: true,
+        })
     }
 
     function deleteProcedureFormModal(recordId) {

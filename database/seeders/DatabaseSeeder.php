@@ -45,6 +45,32 @@ class DatabaseSeeder extends Seeder
         $superAdmin->role()->associate($superAdminRole);
         $superAdmin->save();
 
+        $patient = \App\Models\Patients\Patient::create([
+            'first_name' => 'Juan',
+            'middle_name' => 'Dela',
+            'last_name' => 'Cruz',
+            'birthdate' => '09/05/2000',
+            'gender' => 'Male',
+            'civil_status' => 'Single',
+            'height' => '',
+            'weight' => '',
+            'address' => 'San Fernando, Pampanga',
+            'notes' => '',
+            'mobile' => '09123456789',
+            'telephone' => '',
+            'type_of_transaction' => 'Cash',
+            'referring_physician' => '',
+            'primary_care_physician' => '',
+            'referring_institution' => '',
+            'guardian_address' => '',
+            'guardian_name' => '',
+            'relationship' => '',
+            'occupation' => '',
+            'company_name' => ''
+        ]);
+
+        $patient->documentCount()->create();
+
         $admin = \App\Models\Users\User::make([
             'username' => 'admin',
             'email' => 'admin@email.com',
@@ -52,6 +78,15 @@ class DatabaseSeeder extends Seeder
         ]);
         $admin->role()->associate($adminRole);
         $admin->save();
+
+        $admin->userDetail()->create([
+            'first_name' => 'Admin',
+            'middle_name' => '',
+            'last_name' => 'Admin',
+            'address' => '',
+            'telephone' => '',
+            'mobile' => '',
+        ]);
 
         include_once(base_path() . '/database/icd10_codes.php');
 
@@ -97,9 +132,5 @@ class DatabaseSeeder extends Seeder
         $data['logo2_image'] = 'data:'.$mimeType.';base64,'.$base64;
 
         \App\Models\Setting::create($data);
-
-        DB::table('service_counts')->insert([
-            'count' => 0
-        ]);
     }
 }

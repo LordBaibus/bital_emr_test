@@ -6,8 +6,6 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\References\ServiceRequest;
 use App\Models\References\Service;
 use App\Models\References\ServiceDescription;
-use Carbon\Carbon;
-use Illuminate\Support\Facades\DB;
 
 class ServiceController extends Controller
 {
@@ -16,9 +14,8 @@ class ServiceController extends Controller
      */
     public function index()
     {
-        $serviceDescriptions = ServiceDescription::latest()->get();
         $services = Service::latest()->get();
-        return view('references.services.index', compact('services', 'serviceDescriptions'));
+        return view('references.services.index', compact('services'));
     }
 
     /**
@@ -34,22 +31,9 @@ class ServiceController extends Controller
      */
     public function store(ServiceRequest $request)
     {
-        $year = Carbon::now()->format('Y');
         $validated = $request->validated();
-        $serviceDescription = ServiceDescription::findOrFail($validated['service_description']);
-        $count = DB::table('service_counts')->pluck('count')->first();
 
-        $validated['service_number'] = 'SERVICE-'.$year.'-'.str_pad($count + 1, 6, '0', STR_PAD_LEFT);
-        
-        foreach($validated as $key => $value) {
-            if($value === null) {
-                $validated[$key] = '';
-            }
-        }
-
-        $serviceDescription->services()->create($validated);
-
-        DB::table('service_counts')->update(['count' => $count + 1]);
+        Service::create($validated);
 
         return back();
     }
@@ -76,16 +60,7 @@ class ServiceController extends Controller
     public function update(ServiceRequest $request, Service $service)
     {
         $validated = $request->validated();
-        $serviceDescription = ServiceDescription::findOrFail($validated['service_description']);
         
-        foreach($validated as $key => $value) {
-            if($value === null) {
-                $validated[$key] = '';
-            }
-        }
-
-        $service->serviceDescription()->dissociate();
-        $service->serviceDescription()->associate($serviceDescription);
         $service->update($validated);
 
         return back();

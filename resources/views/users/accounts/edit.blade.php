@@ -187,7 +187,7 @@
                         </div>
                     </div>
 
-                    <div class="col g-2 justify-content-center align-items-center mb-1">
+                    {{-- <div class="col g-2 justify-content-center align-items-center mb-1">
                         <div class="row">
                             <div style="outline: 1px solid black; height: 180px; width: 180px; margin: auto; margin-top: 10px;">
                                 <p style="text-align: center; font-weight: bold; margin: 0; border-bottom: 1px solid black;">User Photo</p>
@@ -212,7 +212,7 @@
                                 </button>
                             </div>
                         </div>
-                    </div>
+                    </div> --}}
 
                 </form>
             </div>

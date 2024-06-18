@@ -149,8 +149,14 @@
         })
     })
 
-    $('#date_of_admission').datepicker()
-    $('#date_of_discharge').datepicker()
+    $('#date_of_admission').datepicker({
+        changeYear: true,
+        changeMonth: true,
+    })
+    $('#date_of_discharge').datepicker({
+        changeYear: true,
+        changeMonth: true,
+    })
 
     $('#visit-record-diagnosis-container').select2({
         width: 'resolve',
@@ -206,8 +212,14 @@
 
     function editInPatientModal(recordId) {
         $(`#edit-in-patient-modal-${recordId}`).modal('show')
-        $(`#date_of_admission_${recordId}`).datepicker()
-        $(`#date_of_discharge_${recordId}`).datepicker()
+        $(`#date_of_admission_${recordId}`).datepicker({
+            changeYear: true,
+            changeMonth: true,
+        })
+        $(`#date_of_discharge_${recordId}`).datepicker({
+            changeYear: true,
+            changeMonth: true,
+        })
 
         $(`#visit-record-diagnosis-container-${recordId}`).select2({
             width: 'resolve',

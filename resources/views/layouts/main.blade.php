@@ -138,8 +138,16 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.full.min.js" integrity="sha512-RtZU3AyMVArmHLiW0suEZ9McadTdegwbgtiQl5Qqo9kunkVg1ofwueXD8/8wv3Af8jkME3DDe3yLfR8HSJfT2g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert2/11.10.7/sweetalert2.min.js" integrity="sha512-csaTzpLFmF+Zl81hRtaZMsMhaeQDHO8E3gBkN3y3sCX9B1QSut68NxqcrxXH60BXPUQ/GB3LZzzIq9ZrxPAMTg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/6.1.11/index.global.min.js" integrity="sha512-WPqMaM2rVif8hal2KZZSvINefPKQa8et3Q9GOK02jzNL51nt48n+d3RYeBCfU/pfYpb62BeeDf/kybRY4SJyyw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="{{ asset('js/bs-custom-file-input.js') }}"></script>
+
 @vite('resources/js/app.js')
 
+<script>
+    const formatter = new Intl.NumberFormat('fil-PH', {
+        style: 'currency',
+        currency: 'PHP',
+    })
+</script>
 @yield('scripts')
 <script type="module">
     $(function() {
@@ -200,6 +208,12 @@
             return this
         }
     })
+
+    // window.onpageshow = function(event) {
+    //     if (event.persisted) {
+    //         window.location.reload()
+    //     }
+    // }
 </script>
 </body>
 </html>

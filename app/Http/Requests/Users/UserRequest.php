@@ -75,7 +75,7 @@ class UserRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'role_id.required' => 'Type of user field is required'
+            'role_id.required' => 'User credential field is required'
         ];
     }
 }

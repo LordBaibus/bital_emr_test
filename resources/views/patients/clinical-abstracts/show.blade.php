@@ -146,9 +146,15 @@
         })
     })
 
-    $('#date_of_admission').datepicker()
+    $('#date_of_admission').datepicker({
+        changeYear: true,
+        changeMonth: true,
+    })
 
-    $('#date_of_discharge').datepicker()
+    $('#date_of_discharge').datepicker({
+        changeYear: true,
+        changeMonth: true,
+    })
 </script>
 <script>
 

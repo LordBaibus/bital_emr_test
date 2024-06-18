@@ -228,11 +228,13 @@
                                                     </div>
                                                     <select id="type_of_transaction" name="type_of_transaction" required onchange="typeOfTransaction()" class="form-control @if($errors->has('update')) @error('type_of_transaction') is-invalid @enderror @endif">
                                                         <option disabled selected value="">Select</option>
+                                                        <option @selected($errors->has('update') ? (old('type_of_transaction') === 'NC') : ($patient->type_of_transaction === 'NC')) value="NC">NC</option>
+                                                        <option @selected($errors->has('update') ? (old('type_of_transaction') === 'GCash') : ($patient->type_of_transaction === 'GCash')) value="GCash">GCash</option>
                                                         <option @selected($errors->has('update') ? (old('type_of_transaction') === 'Cash') : ($patient->type_of_transaction === 'Cash')) value="Cash">Cash</option>
                                                         @foreach($typeOfTransaction as $item)
                                                             <option @selected($errors->has('update') ? (old('type_of_transaction') === $item) : ($patient->type_of_transaction === $item)) value="{{$item}}">{{$item}}</option>
                                                         @endforeach
-                                                        <option @selected($errors->has('update') ? (old('type_of_transaction') === 'Others') : ($patient->type_of_transaction === 'Others')) value="Others">Others</option>
+                                                        <option @selected($errors->has('update') ? (old('type_of_transaction') === 'HMO') : ($patient->type_of_transaction === 'HMO')) value="HMO">HMO</option>
                                                     </select>
                                                     
                                                 </div>
@@ -399,11 +401,11 @@
     const select = document.querySelector('#type_of_transaction')
     let hmoInput = document.querySelector('#hmo_option')
 
-    if(oldInput.includes('-others')) {
+    if(oldInput.includes('-hmo')) {
         console.log(oldInput)
         select.options[select.length - 1].setAttribute('selected', '')
         hmoInput.removeAttribute('disabled')
-        hmoInput.value = oldInput.replace('-others', '')
+        hmoInput.value = oldInput.replace('-hmo', '')
     }
 </script>
 @endif
@@ -411,7 +413,7 @@
 
 <script>
     function typeOfTransaction() {
-        if($('#type_of_transaction').val() === 'Others') {
+        if($('#type_of_transaction').val() === 'HMO') {
             $('#hmo_option').removeAttr('disabled')
             $('#hmo_option').focus()
         } else {
@@ -422,7 +424,7 @@
     
     function appendOthers() {
         $('#hmo_option').val(function(){
-            return this.value + '-others'
+            return this.value + '-hmo'
         })
     }
 
@@ -430,7 +432,10 @@
 
 <script type="module">
     $(function() {
-        $('#birthdate').datepicker()
+        $('#birthdate').datepicker({
+            changeYear: true,
+            changeMonth: true,
+        })
         const inputField = document.getElementById("mobile")
 
         inputField.addEventListener("input", function (event) {

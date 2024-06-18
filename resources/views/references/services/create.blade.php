@@ -11,39 +11,38 @@
                 <form id="new-service-form" method="POST" action="{{ route('services.save') }}">
                     @csrf
                     <div class="form-group row mb-1">
-                        <label for="service_description" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Service Description:</label>
+                        <label for="name" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Service Name:</label>
                         <div class="col-sm-12 input-group input-group-sm">
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-file"></i></span>
                             </div>
-                            <select name="service_description" id="service_description"  required
-                                class="form-control @if($errors->has('store')) @error('service_description') is-invalid @enderror @endif">
-                                <option disabled selected>Select</option>
-                                @foreach ($serviceDescriptions as $description)
-                                    <option @selected($errors->has('store') ? (old('service_description') === $description->id ? true : false) : false) value="{{$description->id}}">{{ $description->description }}</option>
-                                @endforeach
-                            </select>
+                            <input type="text" id="name" name="name" placeholder="Service Name"
+                                value="{{ $errors->has('store') ? old('name') : ''}}" required 
+                                class="form-control @if($errors->has('store')) @error('name') is-invalid @enderror @endif">
                         </div>
                     </div>
+                    
                     <div class="form-group row mb-1">
-                        <label for="amount" class="col-sm-12 col-form-label col-form-label-sm">Amount:</label>
+                        <label for="description" class="col-sm-12 col-form-label col-form-label-sm">Description:</label>
                         <div class="col-sm-12 input-group input-group-sm">
                             <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="fas fa-money-bill-alt"></i></span>
+                                <span class="input-group-text"><i class="fas fa-file"></i></span>
                             </div>
-                            <input type="text" id="amount" name="amount" placeholder="Amount" value="{{ $errors->has('store') ? old('amount') : ''}}"
-                                class="form-control @if($errors->has('store')) @error('amount') is-invalid @enderror @endif">
+                            <input type="text" id="description" name="description" placeholder="Description" 
+                                value="{{ $errors->has('store') ? old('description') : ''}}"
+                                class="form-control @if($errors->has('store')) @error('description') is-invalid @enderror @endif">
                         </div>
                     </div>
 
                     <div class="form-group row mb-1">
-                        <label for="note" class="col-sm-12 col-form-label col-form-label-sm">Notes:</label>
+                        <label for="amount" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Amount:</label>
                         <div class="col-sm-12 input-group input-group-sm">
                             <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="fas fa-file"></i></span>
+                                <span class="input-group-text"><i class="fas fa-money-bill-alt"></i></span>
                             </div>
-                            <textarea type="text" id="note" name="note" placeholder="Notes" value="{{ $errors->has('store') ? old('note') : ''}}"
-                                class="form-control @if($errors->has('store')) @error('note') is-invalid @enderror @endif">{{ $errors->has('store') ? old('note') : '' }}</textarea>
+                            <input type="text" id="amount" name="amount" placeholder="Amount" 
+                                value="{{ $errors->has('store') ? old('amount') : ''}}" required 
+                                class="form-control @if($errors->has('store')) @error('amount') is-invalid @enderror @endif">
                         </div>
                     </div>
                 </form>

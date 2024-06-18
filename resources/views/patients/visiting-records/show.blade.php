@@ -108,9 +108,33 @@
     </div>
 </div>
 
+<a id="billing-link" class="d-none" href="{{ route('billings.view', $patient) }}"></a>
+
 @endsection
 
 @section('scripts')
+
+@if(session()->has('newly-saved'))
+<script type="module">
+    Swal.fire({
+        title: 'Billing',
+        text: 'Shall we bill the patient now ?',
+        icon: 'question',
+        showConfirmButton: true,
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        confirmButtonColor: '#28a745',
+        cancelButtonText: 'No',
+        cancelButtonColor: '#dc3545',
+        allowOutsideClick: false,
+        focusCancel: true,
+    }).then((result) => {
+        if (result.isConfirmed) {
+            document.querySelector('#billing-link').click()
+        }
+    })
+</script>
+@endisset
 
 @if($errors->has('store'))
 <script type="module">
@@ -148,8 +172,14 @@
         })
     })
 
-    $('#visit-date').datepicker()
-    $('#next-visit').datepicker()
+    $('#visit-date').datepicker({
+        changeYear: true,
+        changeMonth: true,
+    })
+    $('#next-visit').datepicker({
+        changeYear: true,
+        changeMonth: true,
+    })
     
     $('#diagnosis-select').select2({
         dropdownParent: $('#new-visiting-record-modal'),
@@ -269,8 +299,14 @@
 
     function editRecordModal(recordId) {
         $(`#edit-visiting-record-modal-${recordId}`).modal('show')
-        $(`#visit-date-${recordId}`).datepicker()
-        $(`#next-visit-${recordId}`).datepicker()
+        $(`#visit-date-${recordId}`).datepicker({
+            changeYear: true,
+            changeMonth: true,
+        })
+        $(`#next-visit-${recordId}`).datepicker({
+            changeYear: true,
+            changeMonth: true,
+        })
 
         $(`#diagnosis-select-${recordId}`).select2({
             dropdownParent: $(`#edit-visiting-record-modal-${recordId}`),

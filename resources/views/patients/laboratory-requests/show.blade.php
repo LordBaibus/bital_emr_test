@@ -144,7 +144,10 @@
         })
     })
 
-    $('#diagnostic-date').datepicker()
+    $('#diagnostic-date').datepicker({
+        changeYear: true,
+        changeMonth: true,
+    })
 
 </script>
 <script>
@@ -191,7 +194,10 @@
 
     function editRequestModal(recordId) {
         $(`#edit-laboratory-request-modal-${recordId}`).modal('show')
-        $(`#diagnostic-date-${recordId}`).datepicker()
+        $(`#diagnostic-date-${recordId}`).datepicker({
+            changeYear: true,
+            changeMonth: true,
+        })
     }
 
     function deleteRequestModal(recordId) {

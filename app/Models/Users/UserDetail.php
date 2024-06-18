@@ -17,7 +17,6 @@ class UserDetail extends Model
         'address',
         'telephone',
         'mobile',
-        'avatar'
     ];
 
     public function user(): BelongsTo
