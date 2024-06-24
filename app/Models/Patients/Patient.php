@@ -4,11 +4,13 @@ namespace App\Models\Patients;
 
 use App\Models\DocumentCount;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Http\Request;
 
 class Patient extends Model
 {
@@ -26,6 +28,7 @@ class Patient extends Model
         'mobile',
         'telephone',
         'type_of_transaction',
+        'card_number',
         'address',
         'notes',
         'occupation',
@@ -166,4 +169,58 @@ class Patient extends Model
     {
         return $this->hasMany(Appointment::class);
     }
+
+    public function checkRelations()
+    {
+        $data = false;
+
+        foreach($this->documentCount->attributes as $key => $item) {
+            if(str_contains($key, 'count')) {
+                if($item > 0) {
+                    $data = true;
+                }
+            }
+        }
+
+        return $data;
+    }
+
+    public static function filterGeneralInformation(Request $request)
+    {
+        $patientRecords = Patient::has('visitingRecords')->has('appointments')
+        ->when($request->patient_first_name, function(Builder $firstname) use ($request) {
+            $firstname->where('first_name', 'LIKE', "%{$request->patient_first_name}%");
+        })
+        ->when($request->patient_last_name, function(Builder $lastname) use ($request) {
+            $lastname->where('last_name', 'LIKE', "%{$request->patient_last_name}%");
+        })
+        ->when($request->gender, function(Builder $gender) use ($request) {
+            if($request->gender !== 'All') {
+                $gender->where('gender', $request->gender);
+            }
+        })
+        ->when($request->town, function(Builder $town) use ($request) {
+            $town->where('address', $request->town);
+        })
+        ->when($request->type_of_transaction, function(Builder $transaction) use ($request) {
+            $transaction->where('type_of_transaction', $request->type_of_transaction);
+        })
+        ->when($request->assessment, function(Builder $assessment) use ($request) {
+            if($request->assessment !== 'All Assessment') {
+                $assessment->has('visitingRecords', function(Builder $visitRecords) use ($request) {
+                    $visitRecords->where('assessment', $request->assessment);
+                });
+            }
+        })
+        ->when($request->clinic, function(Builder $clinic) use ($request) {
+            $clinic->has('appointments', function(Builder $placeOfClinic) use ($request) {
+                $placeOfClinic->where('clinic', $request->clinic);
+            });
+        })
+        ->latest()->get();
+
+        return $patientRecords;
+    }
+
+
 }

@@ -13,7 +13,7 @@ class ClinicalAbstractPolicy
      */
     public function viewAny(User $user): bool
     {
-        //
+        return in_array('view-medical-forms', $user->role->permission);
     }
 
     /**
@@ -21,7 +21,7 @@ class ClinicalAbstractPolicy
      */
     public function view(User $user, ClinicalAbstract $clinicalAbstract): bool
     {
-        return in_array('view-clinical-abstract', $user->role->permission);
+        return in_array('view-medical-forms', $user->role->permission);
     }
 
     /**
@@ -29,7 +29,7 @@ class ClinicalAbstractPolicy
      */
     public function create(User $user): bool
     {
-        return in_array('create-clinical-abstract', $user->role->permission);
+        return in_array('create-medical-forms', $user->role->permission);
     }
 
     /**
@@ -37,7 +37,7 @@ class ClinicalAbstractPolicy
      */
     public function update(User $user, ClinicalAbstract $clinicalAbstract): bool
     {
-        return in_array('edit-clinical-abstract', $user->role->permission);
+        return in_array('edit-medical-forms', $user->role->permission);
     }
 
     /**
@@ -45,22 +45,6 @@ class ClinicalAbstractPolicy
      */
     public function delete(User $user, ClinicalAbstract $clinicalAbstract): bool
     {
-        return in_array('delete-clinical-abstract', $user->role->permission);
-    }
-
-    /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, ClinicalAbstract $clinicalAbstract): bool
-    {
-        //
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, ClinicalAbstract $clinicalAbstract): bool
-    {
-        //
+        return in_array('delete-medical-forms', $user->role->permission);
     }
 }

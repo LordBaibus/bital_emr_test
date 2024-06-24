@@ -19,14 +19,6 @@ class ServiceController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(ServiceRequest $request)
@@ -35,23 +27,7 @@ class ServiceController extends Controller
 
         Service::create($validated);
 
-        return back();
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Service $service)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Service $service)
-    {
-        //
+        return back()->with('status', 'saved');
     }
 
     /**
@@ -63,7 +39,7 @@ class ServiceController extends Controller
         
         $service->update($validated);
 
-        return back();
+        return back()->with('status', 'updated');
     }
 
     /**
@@ -72,6 +48,6 @@ class ServiceController extends Controller
     public function destroy(Service $service)
     {
         $service->delete();
-        return back();
+        return back()->with('status', 'deleted');
     }
 }

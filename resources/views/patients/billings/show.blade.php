@@ -75,7 +75,7 @@
                                             <i class="fas fa-print mx-2"></i>
                                             {{ $record->billing_number }}
                                         </td>
-                                        <td>{{ $record->date_of_transaction }}</td>
+                                        <td>{{ $record->date_of_transaction?->format('m/d/Y') }}</td>
                                         <td>{{ $record->clinic }}</td>
                                         <td>{{ $record->attending_physician }}</td>
                                         <td class="text-center">
@@ -113,6 +113,35 @@
 
 @section('scripts')
 
+@if (session('status') === 'saved')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'New billing record has been saved!'
+        })
+    })
+</script>
+@elseif (session('status') === 'updated')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'Billing record has been updated!'
+        })
+    })
+</script>
+@elseif (session('status') === 'deleted')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'Billing record has been deleted!'
+        })
+    })
+</script>
+@endif
+
 @if($errors->has('store'))
 <script type="module">
     $(function() {
@@ -140,6 +169,9 @@
 
 <script type="module">
     $(function() {
+        document.querySelectorAll('.view-amount').forEach(element => {
+            element.innerText = formatter.format(element.innerText)
+        })
         document.querySelector('#total').innerText = formatter.format(0)
 
         $('#recordList').DataTable({
@@ -837,6 +869,11 @@
                                 currentCell.classList.add('text-right')
                                 currentCell.innerText = formatter.format(element.amount);
                             });
+
+                            Toast.fire({
+                                icon: 'success',
+                                text: 'New services record has been added!'
+                            })
                         }
                     })
 
@@ -903,10 +940,6 @@
                 },
                 url: '/references/goods/save',
                 success: function() {
-                    // const formatter = new Intl.NumberFormat('fil-PH', {
-                    //     style: 'currency',
-                    //     currency: 'PHP',
-                    // });
                     const goodsTable = document.querySelector('#goods-table').getElementsByTagName('tbody')[0]
 
                     while (goodsTable.firstChild) {
@@ -928,6 +961,11 @@
                                 currentCell.classList.add('text-right')
                                 currentCell.innerText = formatter.format(element.amount);
                             });
+
+                            Toast.fire({
+                                icon: 'success',
+                                text: 'New goods record has been added!'
+                            })
                         }
                     })
 

@@ -13,7 +13,7 @@ class LaboratoryRequestPolicy
      */
     public function viewAny(User $user): bool
     {
-        //
+        return in_array('view-laboratory-request', $user->role->permission);
     }
 
     /**
@@ -46,21 +46,5 @@ class LaboratoryRequestPolicy
     public function delete(User $user, LaboratoryRequest $laboratoryRequest): bool
     {
         return in_array('delete-laboratory-request', $user->role->permission);
-    }
-
-    /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, LaboratoryRequest $laboratoryRequest): bool
-    {
-        //
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, LaboratoryRequest $laboratoryRequest): bool
-    {
-        //
     }
 }

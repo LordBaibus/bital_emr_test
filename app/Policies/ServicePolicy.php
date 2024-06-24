@@ -13,7 +13,7 @@ class ServicePolicy
      */
     public function viewAny(User $user): bool
     {
-        //
+        return in_array('view-billing-catalog', $user->role->permission);
     }
 
     /**
@@ -21,7 +21,7 @@ class ServicePolicy
      */
     public function view(User $user, Service $service): bool
     {
-        return in_array('view-services', $user->role->permission);
+        return in_array('view-billing-catalog', $user->role->permission);
     }
 
     /**
@@ -29,7 +29,7 @@ class ServicePolicy
      */
     public function create(User $user): bool
     {
-        return in_array('create-services', $user->role->permission);
+        return in_array('create-billing-catalog', $user->role->permission);
     }
 
     /**
@@ -37,7 +37,7 @@ class ServicePolicy
      */
     public function update(User $user, Service $service): bool
     {
-        return in_array('edit-services', $user->role->permission);
+        return in_array('edit-billing-catalog', $user->role->permission);
     }
 
     /**
@@ -45,22 +45,6 @@ class ServicePolicy
      */
     public function delete(User $user, Service $service): bool
     {
-        return in_array('delete-services', $user->role->permission);
-    }
-
-    /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, Service $service): bool
-    {
-        //
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, Service $service): bool
-    {
-        //
+        return in_array('delete-billing-catalog', $user->role->permission);
     }
 }

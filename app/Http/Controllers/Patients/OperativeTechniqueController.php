@@ -21,14 +21,6 @@ class OperativeTechniqueController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(OperativeTechniqueRequest $request)
@@ -48,7 +40,7 @@ class OperativeTechniqueController extends Controller
             'operative_technique_count' => $count + 1
         ]);
 
-        return back();
+        return back()->with('status', 'saved');
     }
 
     /**
@@ -62,21 +54,13 @@ class OperativeTechniqueController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(OperativeTechnique $operativeTechnique)
-    {
-        //
-    }
-
-    /**
      * Update the specified resource in storage.
      */
     public function update(OperativeTechniqueRequest $request, OperativeTechnique $operativeTechnique)
     {
         $validated  = $request->validated();
         $operativeTechnique->update($validated);
-        return back();
+        return back()->with('status', 'updated');
     }
 
     /**
@@ -86,6 +70,6 @@ class OperativeTechniqueController extends Controller
     {
         $operativeTechnique->delete();
 
-        return back();
+        return back()->with('status', 'deleted');
     }
 }

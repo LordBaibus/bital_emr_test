@@ -30,13 +30,6 @@ class Billing extends Model
         ];
     }
 
-    protected function dateOfTransaction(): Attribute
-    {
-        return Attribute::make(
-            get: fn(string $value) => Carbon::parse($value)->format('m/d/Y')
-        );
-    }
-
     public function patient(): BelongsTo
     {
         return $this->belongsTo(Patient::class);

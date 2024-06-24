@@ -16,6 +16,7 @@ use App\Http\Controllers\Patients\PrescriptionController;
 use App\Http\Controllers\Patients\ProcedureFormController;
 use App\Http\Controllers\Patients\ReferralFormController;
 use App\Http\Controllers\Patients\VisitingRecordController;
+use App\Http\Controllers\RecordsManagerController;
 use App\Http\Controllers\References\GoodController;
 use App\Http\Controllers\References\ServiceController;
 use App\Http\Controllers\SettingController;
@@ -52,8 +53,9 @@ Route::middleware('auth')->group(function(){
     //Dashboard default route
     Route::controller(DashboardController::class)->group(function() {
         Route::get('/', 'index')->name('dashboard');
-        Route::get('get-appointments', 'getAppointments');
-        Route::post('set-session/{id}', 'setPatient');
+        Route::get('/get-out-patient-appointments', 'getOutPatientAppointments');
+        Route::get('/get-in-patient-appointments', 'getInPatientAppointments');
+        Route::post('/set-session/{id}', 'setPatient');
     });
 
     //Patient Information routes
@@ -303,6 +305,20 @@ Route::middleware('auth')->group(function(){
         Route::get('get-goods', 'getGoods');
         Route::get('get-particulars', 'getParticulars');
         Route::get('get-particulars-of-billing-record/{id}', 'getBillingRecordParticulars');
+    });
+
+    //records manager route
+    Route::controller(RecordsManagerController::class)->group(function() {
+        Route::prefix('records-manager')->group(function() {
+            Route::get('patients-report', 'index')->name('records_manager.patients');
+            Route::get('filter-patients', 'filterPatients')->name('records_manager.patient_filter');
+
+            Route::get('medications-report', 'index')->name('records_manager.medications');
+            Route::get('filter-medications', 'filterMedications')->name('records_manager.medication_filter');
+
+            Route::get('billings-report', 'index')->name('records_manager.billings');
+            Route::get('filter-billings', 'filterBillings')->name('records_manager.billing_filter');
+        });
     });
 
     //settings route

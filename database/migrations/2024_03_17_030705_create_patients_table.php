@@ -24,6 +24,7 @@ return new class extends Migration
             $table->string('mobile');
             $table->string('telephone')->nullable();
             $table->string('type_of_transaction');
+            $table->string('card_number')->nullable();
             $table->string('address')->nullable();
             $table->string('notes')->nullable();
             $table->string('occupation')->nullable();

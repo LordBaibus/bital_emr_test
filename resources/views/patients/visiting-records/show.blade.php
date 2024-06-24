@@ -134,7 +134,7 @@
         }
     })
 </script>
-@endisset
+@endif
 
 @if($errors->has('store'))
 <script type="module">
@@ -399,4 +399,25 @@
         assessment.value += icd10.value
     }
 </script>
+
+@if (session('status') === 'updated')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'Visiting record has been updated!'
+        })
+    })
+</script>
+@elseif (session('status') === 'deleted')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'Visiting record has been deleted!'
+        })
+    })
+</script>
+@endif
+
 @endsection

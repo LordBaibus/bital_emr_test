@@ -13,7 +13,7 @@ class RolePolicy
      */
     public function viewAny(User $user): bool
     {
-        //
+        return in_array('view-user-credentials', $user->role->permission);
     }
 
     /**
@@ -21,7 +21,7 @@ class RolePolicy
      */
     public function view(User $user, Role $role): bool
     {
-        return in_array('view-user-groups', $user->role->permission);
+        return in_array('view-user-credentials', $user->role->permission);
     }
 
     /**
@@ -29,7 +29,7 @@ class RolePolicy
      */
     public function create(User $user): bool
     {
-        return in_array('create-user-groups', $user->role->permission);
+        return in_array('create-user-credentials', $user->role->permission);
     }
 
     /**
@@ -37,7 +37,7 @@ class RolePolicy
      */
     public function update(User $user, Role $role): bool
     {
-        return in_array('edit-user-groups', $user->role->permission);
+        return in_array('edit-user-credentials', $user->role->permission);
     }
 
     /**
@@ -45,22 +45,6 @@ class RolePolicy
      */
     public function delete(User $user, Role $role): bool
     {
-        return in_array('delete-user-groups', $user->role->permission);
-    }
-
-    /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, Role $role): bool
-    {
-        //
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, Role $role): bool
-    {
-        //
+        return in_array('delete-user-credentials', $user->role->permission);
     }
 }

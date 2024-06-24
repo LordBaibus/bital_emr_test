@@ -44,6 +44,6 @@ class SettingController extends Controller
 
         $settings->update($data);
 
-        return back();
+        return back()->with('status', 'saved');
     }
 }

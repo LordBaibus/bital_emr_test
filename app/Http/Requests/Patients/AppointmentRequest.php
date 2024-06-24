@@ -24,6 +24,7 @@ class AppointmentRequest extends FormRequest
     {
         if($this->method() === "POST") {
             return [
+                'clinic' => 'required|string',
                 'appointment_for' => 'required|string',
                 'appointment_date' => 'required|string',
                 'appointment_start' => 'required|string',
@@ -31,6 +32,7 @@ class AppointmentRequest extends FormRequest
             ];
         } else if ($this->method() === 'PUT') {
             return [
+                'clinic' => 'required|string',
                 'appointment_for' => 'required|string',
                 'appointment_date' => 'required|string',
                 'appointment_start' => 'required|string',

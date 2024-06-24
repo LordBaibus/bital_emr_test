@@ -21,14 +21,6 @@ class PrescriptionController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(PrescriptionRequest $request)
@@ -46,7 +38,7 @@ class PrescriptionController extends Controller
             'prescription_count' => $count + 1
         ]);
 
-        return back();
+        return back()->with('newly-saved', 'saved');
     }
 
     /**
@@ -58,15 +50,7 @@ class PrescriptionController extends Controller
         $prescriptions = $patient->prescriptions()->latest()->get();
         return view('patients.prescriptions.show', compact('prescriptions', 'patient', 'settings'));
     }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Prescription $prescription)
-    {
-        //
-    }
-
+    
     /**
      * Update the specified resource in storage.
      */
@@ -80,7 +64,7 @@ class PrescriptionController extends Controller
             $prescription->update($validated);
         }
 
-        return back();
+        return back()->with('status', 'updated');
     }
 
     /**
@@ -89,6 +73,6 @@ class PrescriptionController extends Controller
     public function destroy(Prescription $prescription)
     {
         $prescription->delete();
-        return back();
+        return back()->with('status', 'deleted');
     }
 }

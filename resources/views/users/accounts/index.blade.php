@@ -85,6 +85,36 @@
 
 @section('scripts')
 
+@if (session('status') === 'saved')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'New user account has been saved!'
+        })
+    })
+</script>
+@elseif (session('status') === 'updated')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'User account has been updated!'
+        })
+    })
+</script>
+@elseif (session('status') === 'deleted')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'User account has been deleted!'
+        })
+    })
+</script>
+@endif
+
+
 @if($errors->has('store'))
 <script type="module">
     $(function() {
@@ -160,17 +190,6 @@
     // }
 
     function editUserModal(userId, userRole, username) {
-        // const Toast = Swal.mixin({
-        //     toast: true,
-        //     position: "top-end",
-        //     showConfirmButton: false,
-        //     timer: 3000,
-        //     timerProgressBar: true,
-        //     didOpen: (toast) => {
-        //         toast.onmouseenter = Swal.stopTimer;
-        //         toast.onmouseleave = Swal.resumeTimer;
-        //     }
-        // })
 
         if(userRole === 'Admin' && username === 'admin') {
             Toast.fire({
@@ -188,18 +207,6 @@
     }
 
     function deleteUserModal(username, userId, userRole) {
-        // const Toast = Swal.mixin({
-        //     toast: true,
-        //     position: "top-end",
-        //     showConfirmButton: false,
-        //     timer: 3000,
-        //     timerProgressBar: true,
-        //     didOpen: (toast) => {
-        //         toast.onmouseenter = Swal.stopTimer;
-        //         toast.onmouseleave = Swal.resumeTimer;
-        //     }
-        // })
-
         if(userRole === 'Admin' && username === 'admin') {
             Toast.fire({
                 icon: 'error',

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Patients;
 use App\Http\Controllers\Controller;
 use App\Models\Patients\Appointment;
 use App\Http\Requests\Patients\AppointmentRequest;
+use App\Models\OwnerProfile;
 use App\Models\Patients\Patient;
 use App\Models\Setting;
 use Carbon\Carbon;
@@ -18,14 +19,6 @@ class AppointmentController extends Controller
     {
         $patients = Patient::latest()->get();
         return view('patients.appointments.index', compact('patients'));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
     }
 
     /**
@@ -46,7 +39,7 @@ class AppointmentController extends Controller
             'appointment_count' => $count + 1
         ]);
 
-        return back();
+        return back()->with('status', 'saved');
     }
 
     /**
@@ -60,14 +53,6 @@ class AppointmentController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Appointment $appointment)
-    {
-        //
-    }
-
-    /**
      * Update the specified resource in storage.
      */
     public function update(AppointmentRequest $request, Appointment $appointment)
@@ -76,7 +61,7 @@ class AppointmentController extends Controller
 
         $appointment->update($validated);
 
-        return back();
+        return back()->with('status', 'updated');
     }
 
     /**
@@ -86,7 +71,7 @@ class AppointmentController extends Controller
     {
         $appointment->delete();
 
-        return back();
+        return back()->with('status', 'deleted');
     }
 
 }

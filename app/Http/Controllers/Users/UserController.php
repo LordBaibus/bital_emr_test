@@ -21,14 +21,6 @@ class UserController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(UserRequest $request)
@@ -54,23 +46,7 @@ class UserController extends Controller
         $userDetails->user()->associate($userAccount);
         $userDetails->save();
 
-        return redirect(route('user_accounts.index'));
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(User $user)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(User $user)
-    {
-        //
+        return redirect(route('user_accounts.index'))->with('status', 'saved');
     }
 
     /**
@@ -94,7 +70,7 @@ class UserController extends Controller
         $user->update($validated);
         $user->userDetail->update($validated);
 
-        return redirect(route('user_accounts.index'));
+        return redirect(route('user_accounts.index'))->with('status', 'updated');
     }
 
     /**
@@ -104,6 +80,6 @@ class UserController extends Controller
     {
         $user->delete();
 
-        return redirect(route('user_accounts.index'));
+        return redirect(route('user_accounts.index'))->with('status', 'deleted');
     }
 }

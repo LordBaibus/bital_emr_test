@@ -13,7 +13,7 @@ class GoodPolicy
      */
     public function viewAny(User $user): bool
     {
-        //
+        return in_array('view-billing-catalog', $user->role->permission);
     }
 
     /**
@@ -21,7 +21,7 @@ class GoodPolicy
      */
     public function view(User $user, Good $good): bool
     {
-        return in_array('view-goods', $user->role->permission);
+        return in_array('view-billing-catalog', $user->role->permission);
     }
 
     /**
@@ -29,7 +29,7 @@ class GoodPolicy
      */
     public function create(User $user): bool
     {
-        return in_array('create-goods', $user->role->permission);
+        return in_array('create-billing-catalog', $user->role->permission);
     }
 
     /**
@@ -37,7 +37,7 @@ class GoodPolicy
      */
     public function update(User $user, Good $good): bool
     {
-        return in_array('edit-goods', $user->role->permission);
+        return in_array('edit-billing-catalog', $user->role->permission);
     }
 
     /**
@@ -45,22 +45,6 @@ class GoodPolicy
      */
     public function delete(User $user, Good $good): bool
     {
-        return in_array('delete-goods', $user->role->permission);//
-    }
-
-    /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, Good $good): bool
-    {
-        //
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, Good $good): bool
-    {
-        //
+        return in_array('delete-billing-catalog', $user->role->permission);//
     }
 }

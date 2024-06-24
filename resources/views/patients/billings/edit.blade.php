@@ -88,9 +88,19 @@
                                 <div class="col px-0">
                                     <label for="clinic-{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm py-0"><span class="text-danger">*</span> Clinic:</label>
                                     <div class="col-sm-12 input-group input-group-sm">
-                                        <input type="text" id="clinic-{{$record->id}}" name="clinic" required 
+                                        {{-- <input type="text" id="clinic-{{$record->id}}" name="clinic" required 
                                         class="form-control @if($errors->has('store')) @error('clinic') is-invalid @enderror @endif" 
-                                        placeholder="Clinic" value="{{ $errors->has('store') ? old('clinic') : $record->clinic }}">
+                                        placeholder="Clinic" value="{{ $errors->has('store') ? old('clinic') : $record->clinic }}"> --}}
+                                        <select name="clinic" id="clinic-{{$record->id}}" class="form-control @if($errors->has('update')) @error('clinic') is-invalid @enderror @endif" required>
+                                            <option disabled selected>Select clinic for appointment</option>
+                                            @if ($owner)
+                                                @foreach ($owner?->clinic as $item)
+                                                    <option value="{{$item}}" @selected($errors->has('update') ? (old('clinic') === $item) : ($record->clinic === $item))>{{ $item }}</option>
+                                                @endforeach
+                                            @else
+                                                <option disabled>No owner details yet, please add</option>
+                                            @endif
+                                        </select>
                                         <div class="input-group-append">
                                             <span class="input-group-text"><i class="fas fa-clinic-medical"></i></span>
                                         </div>

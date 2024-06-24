@@ -84,6 +84,36 @@
 
 @section('scripts')
 
+@if (session('status') === 'saved')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'New goods record has been saved!'
+        })
+    })
+</script>
+@elseif (session('status') === 'updated')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'Goods record has been updated!'
+        })
+    })
+</script>
+@elseif (session('status') === 'deleted')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'Goods record has been deleted!'
+        })
+    })
+</script>
+@endif
+
+
 @if($errors->has('store'))
 <script type="module">
     $(function() {

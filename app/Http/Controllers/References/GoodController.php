@@ -19,14 +19,6 @@ class GoodController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(GoodRequest $request)
@@ -35,23 +27,7 @@ class GoodController extends Controller
 
         Good::create($validated);
 
-        return back();
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Good $good)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Good $good)
-    {
-        //
+        return back()->with('status', 'saved');
     }
 
     /**
@@ -63,7 +39,7 @@ class GoodController extends Controller
 
         $good->update($validated);
 
-        return back();
+        return back()->with('status', 'updated');
     }
 
     /**
@@ -73,6 +49,6 @@ class GoodController extends Controller
     {
         $good->delete();
 
-        return back();
+        return back()->with('status', 'deleted');
     }
 }

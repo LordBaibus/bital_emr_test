@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Patients;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\BillingRequest;
+use App\Models\OwnerProfile;
 use App\Models\Patients\Billing;
 use App\Models\Patients\Patient;
 use App\Models\References\Good;
@@ -21,14 +22,6 @@ class BillingController extends Controller
     {
         $patients = Patient::latest()->get();
         return view('patients.billings.index', compact('patients'));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
     }
 
     /**
@@ -52,7 +45,7 @@ class BillingController extends Controller
             'billing_count' => $count + 1
         ]);
 
-        return back();
+        return back()->with('status', 'saved');
     }
 
     /**
@@ -66,14 +59,6 @@ class BillingController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Billing $billing)
-    {
-        //
-    }
-
-    /**
      * Update the specified resource in storage.
      */
     public function update(BillingRequest $request, Billing $billing)
@@ -82,7 +67,7 @@ class BillingController extends Controller
 
         $billing->update($validated);
 
-        return back();
+        return back()->with('status', 'updated');
     }
 
     /**
@@ -92,7 +77,7 @@ class BillingController extends Controller
     {
         $billing->delete();
 
-        return back();
+        return back()->with('status', 'deleted');
     }
 
     /**

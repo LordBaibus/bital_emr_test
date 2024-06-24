@@ -21,14 +21,6 @@ class ReferralFormController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(ReferralFormRequest $request)
@@ -52,7 +44,7 @@ class ReferralFormController extends Controller
             'referral_forms_count' => $count + 1
         ]);
 
-        return back();
+        return back()->with('status', 'saved');
     }
 
     /**
@@ -63,14 +55,6 @@ class ReferralFormController extends Controller
         $settings = Setting::first();
         $referralForms = $patient->referralForms()->latest()->get();
         return view('patients.referral-forms.show', compact('referralForms', 'patient', 'settings'));
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(ReferralForm $referralForm)
-    {
-        //
     }
 
     /**
@@ -88,7 +72,7 @@ class ReferralFormController extends Controller
 
         $referralForm->update($validated);
         
-        return back();
+        return back()->with('status', 'updated');
     }
 
     /**
@@ -98,6 +82,6 @@ class ReferralFormController extends Controller
     {
         $referralForm->delete();
 
-        return back();
+        return back()->with('status', 'deleted');
     }
 }

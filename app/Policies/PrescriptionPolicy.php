@@ -13,7 +13,7 @@ class PrescriptionPolicy
      */
     public function viewAny(User $user): bool
     {
-        //
+        return in_array('view-prescription', $user->role->permission);
     }
 
     /**
@@ -46,21 +46,5 @@ class PrescriptionPolicy
     public function delete(User $user, Prescription $prescription): bool
     {
         return in_array('delete-prescription', $user->role->permission);
-    }
-
-    /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, Prescription $prescription): bool
-    {
-        //
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, Prescription $prescription): bool
-    {
-        //
     }
 }

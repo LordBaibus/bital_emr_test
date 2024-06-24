@@ -13,7 +13,7 @@ class AdmittingOrderPolicy
      */
     public function viewAny(User $user): bool
     {
-        //
+        return in_array('view-medical-forms', $user->role->permission);
     }
 
     /**
@@ -21,7 +21,7 @@ class AdmittingOrderPolicy
      */
     public function view(User $user, AdmittingOrder $admittingOrder): bool
     {
-        return in_array('view-admitting-order', $user->role->permission);
+        return in_array('view-medical-forms', $user->role->permission);
     }
 
     /**
@@ -29,7 +29,7 @@ class AdmittingOrderPolicy
      */
     public function create(User $user): bool
     {
-        return in_array('create-admitting-order', $user->role->permission);
+        return in_array('create-medical-forms', $user->role->permission);
     }
 
     /**
@@ -37,7 +37,7 @@ class AdmittingOrderPolicy
      */
     public function update(User $user, AdmittingOrder $admittingOrder): bool
     {
-        return in_array('edit-admitting-order', $user->role->permission);
+        return in_array('edit-medical-forms', $user->role->permission);
     }
 
     /**
@@ -45,22 +45,6 @@ class AdmittingOrderPolicy
      */
     public function delete(User $user, AdmittingOrder $admittingOrder): bool
     {
-        return in_array('delete-admitting-order', $user->role->permission);
-    }
-
-    /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, AdmittingOrder $admittingOrder): bool
-    {
-        //
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, AdmittingOrder $admittingOrder): bool
-    {
-        //
+        return in_array('delete-medical-forms', $user->role->permission);
     }
 }

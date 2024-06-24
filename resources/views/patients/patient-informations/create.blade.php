@@ -152,7 +152,7 @@
                             </div><!-- /.row -->
     
                             <div class="row">
-                                <div class="col-lg-5">
+                                <div class="col-lg-4">
                                     <div class="card">
                                         <div class="card-header py-1 bg-light">
                                             <span class="font-weight-bold"><i class="fas fa-home mr-2"></i> Address Information</span>
@@ -212,7 +212,7 @@
                                     </div>
                                 </div>
     
-                                <div class="col-lg-3">
+                                <div class="col-lg-4">
                                     <div class="card">
                                         <div class="card-header py-1 bg-light">
                                             <span class="font-weight-bold"><i class="fas fa-phone mr-2"></i> Type of Transaction</span>
@@ -238,9 +238,18 @@
                                                 </div>
                                             </div>
                                             <div class="form-group row mb-1">
-                                                <label for="type_of_transaction" class="col-sm-12 col-form-label col-form-label-sm text-muted">HMO </label>
-                                                <div class="col-sm-12 input-group input-group-sm">
-                                                    <input type="text" id="hmo_option" name="type_of_transaction" class="form-control" disabled>
+                                                <div class="col-lg-6 col-sm-12">
+                                                    <label for="type_of_transaction" class="col-sm-12 col-form-label col-form-label-sm text-muted">HMO </label>
+                                                    <div class="col-sm-12 input-group input-group-sm">
+                                                        <input type="text" id="hmo_option" name="type_of_transaction" class="form-control" disabled>
+                                                    </div>
+                                                </div>
+                                                <div class="col-lg-6 col-sm-12">
+                                                    <label for="card_number" class="col-sm-12 col-form-label col-form-label-sm text-muted">Card Number </label>
+                                                    <div class="col-sm-12 input-group input-group-sm">
+                                                        <input type="text" id="card_number" name="card_number" disabled 
+                                                            class="form-control @if($errors->has('store')) @error('card_number') is-invalid @enderror @endif" >
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -414,9 +423,11 @@
     function typeOfTransaction() {
         if($('#type_of_transaction').val() === 'HMO') {
             $('#hmo_option').removeAttr('disabled')
+            $('#card_number').removeAttr('disabled')
             $('#hmo_option').focus()
         } else {
             $('#hmo_option').attr('disabled', 'disabled')
+            $('#card_number').attr('disabled', 'disabled')
             $('#hmo_option').val('')
         }
     }

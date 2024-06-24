@@ -112,6 +112,36 @@
 
 @section('scripts')
 
+
+@if (session('status') === 'saved')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'New referral form has been saved!'
+        })
+    })
+</script>
+@elseif (session('status') === 'updated')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'Referral form has been updated!'
+        })
+    })
+</script>
+@elseif (session('status') === 'deleted')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'Referral form has been deleted!'
+        })
+    })
+</script>
+@endif
+
 @if($errors->has('store'))
 <script type="module">
     $(function() {

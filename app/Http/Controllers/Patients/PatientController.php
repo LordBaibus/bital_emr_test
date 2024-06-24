@@ -36,6 +36,9 @@ class PatientController extends Controller
         $validated = $request->validated();
         $validated['type_of_transaction'] = str_replace('-hmo', '', $request->validated('type_of_transaction'));
         $previousUrl = $request->previousUrl;
+        $validated['first_name'] = ucwords($validated['first_name']);
+        $validated['middle_name'] = ucwords($validated['middle_name']);
+        $validated['last_name'] = ucwords($validated['last_name']);
 
         if (DB::table('type_of_transactions')->where('name', $validated['type_of_transaction'])->doesntExist()) {
             if ($validated['type_of_transaction'] != 'NC' && 
@@ -50,15 +53,7 @@ class PatientController extends Controller
         $patient = Patient::create($validated);
         $patient->documentCount()->create();
 
-        return redirect(str_contains($previousUrl, 'patients') ? route('patients.index') : route('dashboard'));
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Patient $patient)
-    {
-        //
+        return str_contains($previousUrl, 'patients') ? redirect(route('patients.index'))->with('status', 'saved') : redirect(route('dashboard'));
     }
 
     /**
@@ -77,6 +72,9 @@ class PatientController extends Controller
     {
         $validated = $request->validated();
         $validated['type_of_transaction'] = str_replace('-hmo', '', $request->validated('type_of_transaction'));
+        $validated['first_name'] = ucwords($validated['first_name']);
+        $validated['middle_name'] = ucwords($validated['middle_name']);
+        $validated['last_name'] = ucwords($validated['last_name']);
 
         if (DB::table('type_of_transactions')->where('name', $validated['type_of_transaction'])->doesntExist()) {
             if ($validated['type_of_transaction'] != 'NC' && 
@@ -90,7 +88,7 @@ class PatientController extends Controller
 
         $patient->update($validated);
 
-        return redirect(route('patients.index'));
+        return redirect(route('patients.index'))->with('status', 'updated');
     }
 
     /**
@@ -100,7 +98,7 @@ class PatientController extends Controller
     {
         $patient->delete();
 
-        return redirect(route('patients.index'));
+        return redirect(route('patients.index'))->with('status', 'deleted');
     }
 
     public function select(Patient $patient)

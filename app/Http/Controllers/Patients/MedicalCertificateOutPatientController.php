@@ -21,14 +21,6 @@ class MedicalCertificateOutPatientController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(MedicalCertificateOutPatientRequest $request)
@@ -49,7 +41,7 @@ class MedicalCertificateOutPatientController extends Controller
             'medical_certificate_out_patient_count' => $count + 1
         ]);
         
-        return back();
+        return back()->with('status', 'saved');
     }
 
     /**
@@ -63,14 +55,6 @@ class MedicalCertificateOutPatientController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(MedicalCertificateOutPatient $medicalCertificateOutPatient)
-    {
-        //
-    }
-
-    /**
      * Update the specified resource in storage.
      */
     public function update(MedicalCertificateOutPatientRequest $request, MedicalCertificateOutPatient $medicalCertificateOutPatient)
@@ -79,7 +63,7 @@ class MedicalCertificateOutPatientController extends Controller
 
         $medicalCertificateOutPatient->update($validated);
 
-        return back();
+        return back()->with('status', 'updated');
     }
 
     /**
@@ -91,6 +75,6 @@ class MedicalCertificateOutPatientController extends Controller
         //$medicalCertificateOutPatient = MedicalCertificateOutPatient::findOrFail($id);
         $medicalCertificateOutPatient->delete();
 
-        return back();
+        return back()->with('status', 'deleted');
     }
 }

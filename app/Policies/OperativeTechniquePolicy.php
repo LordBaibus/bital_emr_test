@@ -13,7 +13,7 @@ class OperativeTechniquePolicy
      */
     public function viewAny(User $user): bool
     {
-        //
+        return in_array('view-medical-forms', $user->role->permission);
     }
 
     /**
@@ -21,7 +21,7 @@ class OperativeTechniquePolicy
      */
     public function view(User $user, OperativeTechnique $operativeTechnique): bool
     {
-        return in_array('view-operative-technique', $user->role->permission);
+        return in_array('view-medical-forms', $user->role->permission);
     }
 
     /**
@@ -29,7 +29,7 @@ class OperativeTechniquePolicy
      */
     public function create(User $user): bool
     {
-        return in_array('create-operative-technique', $user->role->permission);
+        return in_array('create-medical-forms', $user->role->permission);
     }
 
     /**
@@ -37,7 +37,7 @@ class OperativeTechniquePolicy
      */
     public function update(User $user, OperativeTechnique $operativeTechnique): bool
     {
-        return in_array('edit-operative-technique', $user->role->permission);
+        return in_array('edit-medical-forms', $user->role->permission);
     }
 
     /**
@@ -45,22 +45,6 @@ class OperativeTechniquePolicy
      */
     public function delete(User $user, OperativeTechnique $operativeTechnique): bool
     {
-        return in_array('delete-operative-technique', $user->role->permission);
-    }
-
-    /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, OperativeTechnique $operativeTechnique): bool
-    {
-        //
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, OperativeTechnique $operativeTechnique): bool
-    {
-        //
+        return in_array('delete-medical-forms', $user->role->permission);
     }
 }

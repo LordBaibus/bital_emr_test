@@ -23,7 +23,7 @@
             </li>
 
             <li class="nav-item">
-                <a href="{{ route('patients.index') }}" class="nav-link {{ str_contains(Request::path(), 'patients') ? 'active' : ''}}">
+                <a href="{{ route('patients.index') }}" class="nav-link {{ str_contains(Request::path(), 'patients/') ? 'active' : ''}}">
                     <i class="nav-icon fas fa-wheelchair"></i>
                     <p>
                         Patient Information
@@ -80,6 +80,36 @@
                         <a href="{{ route('user_accounts.index') }}" class="nav-link {{ str_contains(Request::path(), 'users/accounts/') ? 'active' : ''}}">
                             <i class="nav-icon fas fa-user"></i>
                             <p>User Accounts</p>
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+            <li class="nav-item">
+                <a href="#" class="nav-link {{ str_contains(Request::path(), 'records-manager') ? 'active' : ' ' }}">
+                    <i class="nav-icon fas fa-folder"></i>
+                    <p>
+                        Records Manager
+                        <i class="right fas fa-angle-left"></i>
+                    </p>
+                </a>
+                <ul class="nav nav-treeview nav-child-indent">
+                    <li class="nav-item">
+                        <a href="{{ route('records_manager.patients') }}" class="nav-link {{ str_contains(Request::path(), 'patients-report') ? 'active' : ''}}">
+                            <i class="nav-icon fas fa-file"></i>
+                            <p>Patient Information</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('records_manager.medications') }}" class="nav-link {{ str_contains(Request::path(), 'medications-report') ? 'active' : ''}}">
+                            <i class="nav-icon fas fa-file"></i>
+                            <p>Medications</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('records_manager.billings') }}" class="nav-link {{ str_contains(Request::path(), 'billings-report') ? 'active' : ''}}">
+                            <i class="nav-icon fas fa-file"></i>
+                            <p>Billing Information</p>
                         </a>
                     </li>
                 </ul>

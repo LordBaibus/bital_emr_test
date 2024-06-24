@@ -1,6 +1,6 @@
 <div class="card card-outline card-alphamed mb-0">
     <div class="card-header p-0">
-        <button class="btn btn-sm w-100 text-left p-2" type="button" data-toggle="collapse" data-target="#prescription-edit-{{ $role->id }}">
+        <button class="btn btn-sm w-100 text-left py-1" type="button" data-toggle="collapse" data-target="#prescription-edit-{{ $role->id }}">
             <span class="m-0 h6 font-weight-bold">Medical Record : Prescriptions <span class="float-right font-weight-light" style="font-size: 0.8rem;">-- Click to view</span></span>
         </button>
     </div>

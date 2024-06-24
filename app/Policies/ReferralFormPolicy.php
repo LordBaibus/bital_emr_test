@@ -13,7 +13,7 @@ class ReferralFormPolicy
      */
     public function viewAny(User $user): bool
     {
-        //
+        return in_array('view-medical-forms', $user->role->permission);
     }
 
     /**
@@ -21,7 +21,7 @@ class ReferralFormPolicy
      */
     public function view(User $user, ReferralForm $referralForm): bool
     {
-        return in_array('view-referral-form', $user->role->permission);
+        return in_array('view-medical-forms', $user->role->permission);
     }
 
     /**
@@ -29,7 +29,7 @@ class ReferralFormPolicy
      */
     public function create(User $user): bool
     {
-        return in_array('create-referral-form', $user->role->permission);
+        return in_array('create-medical-forms', $user->role->permission);
     }
 
     /**
@@ -37,7 +37,7 @@ class ReferralFormPolicy
      */
     public function update(User $user, ReferralForm $referralForm): bool
     {
-        return in_array('edit-referral-form', $user->role->permission);
+        return in_array('edit-medical-forms', $user->role->permission);
     }
 
     /**
@@ -45,22 +45,6 @@ class ReferralFormPolicy
      */
     public function delete(User $user, ReferralForm $referralForm): bool
     {
-        return in_array('delete-referral-form', $user->role->permission);
-    }
-
-    /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, ReferralForm $referralForm): bool
-    {
-        //
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, ReferralForm $referralForm): bool
-    {
-        //
+        return in_array('delete-medical-forms', $user->role->permission);
     }
 }

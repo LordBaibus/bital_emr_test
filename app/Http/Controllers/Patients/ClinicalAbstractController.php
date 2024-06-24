@@ -21,14 +21,6 @@ class ClinicalAbstractController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(ClinicalAbstractRequest $request)
@@ -49,7 +41,7 @@ class ClinicalAbstractController extends Controller
             'clinical_abstract_count' => $count + 1
         ]);
 
-        return back();
+        return back()->with('status', 'saved');
     }
 
     /**
@@ -63,14 +55,6 @@ class ClinicalAbstractController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(ClinicalAbstract $clinicalAbstract)
-    {
-        //
-    }
-
-    /**
      * Update the specified resource in storage.
      */
     public function update(ClinicalAbstractRequest $request, ClinicalAbstract $clinicalAbstract)
@@ -79,7 +63,7 @@ class ClinicalAbstractController extends Controller
 
         $clinicalAbstract->update($validated);
 
-        return back();
+        return back()->with('status', 'updated');
     }
 
     /**
@@ -89,6 +73,6 @@ class ClinicalAbstractController extends Controller
     {
         $clinicalAbstract->delete();
 
-        return back();
+        return back()->with('status', 'deleted');
     }
 }

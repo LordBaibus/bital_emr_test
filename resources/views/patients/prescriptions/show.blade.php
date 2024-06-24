@@ -106,9 +106,51 @@
     </div>
 </div>
 
+<a id="billing-link" class="d-none" href="{{ route('billings.view', $patient) }}"></a>
+
 @endsection
 
 @section('scripts')
+
+@if(session()->has('newly-saved'))
+<script type="module">
+    Swal.fire({
+        title: 'Billing',
+        text: 'Shall we bill the patient now ?',
+        icon: 'question',
+        showConfirmButton: true,
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        confirmButtonColor: '#28a745',
+        cancelButtonText: 'No',
+        cancelButtonColor: '#dc3545',
+        allowOutsideClick: false,
+        focusCancel: true,
+    }).then((result) => {
+        if (result.isConfirmed) {
+            document.querySelector('#billing-link').click()
+        }
+    })
+</script>
+@elseif (session('status') === 'updated')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'Prescription record has been updated!'
+        })
+    })
+</script>
+@elseif (session('status') === 'deleted')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'Prescription record has been deleted!'
+        })
+    })
+</script>
+@endif
 
 @if($errors->has('store'))
 <script type="module">

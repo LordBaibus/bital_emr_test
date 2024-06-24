@@ -41,12 +41,36 @@
                     <input type="hidden" name="patient" value="{{$patient->id}}">
 
                     <div class="form-group row mb-2">
+                        <label for="clinic" class="col-sm-5 col-form-label col-form-label-sm"><span class="text-danger">*</span> Clinic:</label>
+                        <div class="col-sm-12 input-group input-group-sm">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fas fa-file"></i></span>
+                            </div>
+                            <select name="clinic" id="clinic" class="form-control @if($errors->has('store')) @error('clinic') is-invalid @enderror @endif" required>
+                                <option disabled selected>Select clinic for appointment</option>
+                                @if ($owner)
+                                    @foreach ($owner?->clinic as $item)
+                                        <option value="{{$item}}" @selected($errors->has('store') ? (old('clinic') === $item) : false)>{{ $item }}</option>
+                                    @endforeach
+                                @else
+                                    <option disabled>No owner details yet, please add</option>
+                                @endif
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group row mb-2">
                         <label for="appointment_for" class="col-sm-5 col-form-label col-form-label-sm"><span class="text-danger">*</span> Appointment For:</label>
                         <div class="col-sm-12 input-group input-group-sm">
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-file"></i></span>
                             </div>
-                            <input type="text" id="appointment_for" name="appointment_for" required class="form-control @if($errors->has('store')) @error('appointment_for') is-invalid @enderror @endif" placeholder="Appointment For" value="{{ $errors->has('store') ? old('appointment_for') : '' }}">
+                            {{-- <input type="text" id="appointment_for" name="appointment_for" required class="form-control @if($errors->has('store')) @error('appointment_for') is-invalid @enderror @endif" placeholder="Appointment For" value="{{ $errors->has('store') ? old('appointment_for') : '' }}"> --}}
+                            <select name="appointment_for" id="appointment_for" class="form-control @if($errors->has('store')) @error('appointment_for') is-invalid @enderror @endif ">
+                                <option disabled>Select appointment for</option>
+                                <option @selected($errors->has('store') ? (old('appointment_for') === 'Out-Patient') : false) value="Out-Patient">Out-Patient</option>
+                                <option @selected($errors->has('store') ? (old('appointment_for') === 'In-Patient') : false) value="In-Patient">In-Patient</option>
+                            </select>
                         </div>
                     </div>
 

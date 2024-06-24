@@ -12,7 +12,7 @@ class UserPolicy
      */
     public function viewAny(User $user): bool
     {
-        //
+        return in_array('view-user-accounts', $user->role->permission);
     }
 
     /**
@@ -45,21 +45,5 @@ class UserPolicy
     public function delete(User $user, User $model): bool
     {
         return in_array('delete-user-accounts', $user->role->permission);
-    }
-
-    /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, User $model): bool
-    {
-        //
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, User $model): bool
-    {
-        //
     }
 }

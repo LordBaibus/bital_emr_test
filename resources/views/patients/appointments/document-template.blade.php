@@ -31,6 +31,10 @@
             </div>
             <div style="width: 70%; margin: 50px auto;">
                 <div style="margin-top: 50px;">
+                    <div style="font-weight: bold;">Clinic:</div>
+                    <div style="margin-top: 10px;">{{ $record->clinic }}</div>
+                </div>
+                <div style="margin-top: 50px;">
                     <div style="font-weight: bold;">Appointment For:</div>
                     <div style="margin-top: 10px;">{{ $record->appointment_for }}</div>
                 </div>

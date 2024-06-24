@@ -26,7 +26,6 @@ class RoleRequest extends FormRequest
      */
     public function rules(): array
     {
-        dd($this->permission);
         if($this->method() === 'POST') {
             return [
                 'name' => 'required|string|max:255|unique:roles',

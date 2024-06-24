@@ -13,7 +13,7 @@ class BillingPolicy
      */
     public function viewAny(User $user): bool
     {
-        //
+        return in_array('view-billing-detail', $user->role->permission);
     }
 
     /**
@@ -21,7 +21,7 @@ class BillingPolicy
      */
     public function view(User $user, Billing $billing): bool
     {
-        return in_array('view-billing', $user->role->permission);
+        return in_array('view-billing-detail', $user->role->permission);
     }
 
     /**
@@ -29,7 +29,7 @@ class BillingPolicy
      */
     public function create(User $user): bool
     {
-        return in_array('create-billing', $user->role->permission);
+        return in_array('create-billing-detail', $user->role->permission);
     }
 
     /**
@@ -37,7 +37,7 @@ class BillingPolicy
      */
     public function update(User $user, Billing $billing): bool
     {
-        return in_array('edit-billing', $user->role->permission);
+        return in_array('edit-billing-detail', $user->role->permission);
     }
 
     /**
@@ -45,22 +45,6 @@ class BillingPolicy
      */
     public function delete(User $user, Billing $billing): bool
     {
-        return in_array('delete-billing', $user->role->permission);
-    }
-
-    /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, Billing $billing): bool
-    {
-        //
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, Billing $billing): bool
-    {
-        //
+        return in_array('delete-billing-detail', $user->role->permission);
     }
 }

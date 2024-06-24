@@ -21,14 +21,6 @@ class MedicalCertificateInPatientController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(MedicalCertificateInPatientRequest $request)
@@ -52,8 +44,7 @@ class MedicalCertificateInPatientController extends Controller
             'medical_certificate_in_patient_count' => $count + 1
         ]);
 
-        return back();
-
+        return back()->with('status', 'saved');
     }
 
     /**
@@ -64,14 +55,6 @@ class MedicalCertificateInPatientController extends Controller
         $settings = Setting::first();
         $medicalCertificateInPatients = $patient->medicalCertificateInPatients()->latest()->get();
         return view('patients.medical-certificates.in-patients.show', compact('medicalCertificateInPatients', 'patient', 'settings'));
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(MedicalCertificateInPatient $medicalCertificateInPatient)
-    {
-        //
     }
 
     /**
@@ -89,7 +72,7 @@ class MedicalCertificateInPatientController extends Controller
 
         $medicalCertificateInPatient->update($validated);
 
-        return back();
+        return back()->with('status', 'updated');
     }
 
     /**
@@ -99,6 +82,6 @@ class MedicalCertificateInPatientController extends Controller
     {
         $medicalCertificateInPatient->delete();
 
-        return back();
+        return back()->with('status', 'deleted');
     }
 }

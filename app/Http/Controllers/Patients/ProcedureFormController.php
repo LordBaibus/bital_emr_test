@@ -21,14 +21,6 @@ class ProcedureFormController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(ProcedureFormRequest $request)
@@ -65,7 +57,7 @@ class ProcedureFormController extends Controller
             'procedure_forms_count' => $count + 1
         ]);
 
-        return back();
+        return back()->with('status', 'saved');
     }
 
     /**
@@ -76,14 +68,6 @@ class ProcedureFormController extends Controller
         $settings = Setting::first();
         $procedureForms = $patient->procedureForms()->latest()->get();
         return view('patients.procedure-forms.show', compact('procedureForms', 'patient', 'settings'));
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(ProcedureForm $procedureForm)
-    {
-        //
     }
 
     /**
@@ -115,7 +99,7 @@ class ProcedureFormController extends Controller
 
         $procedureForm->update($validated);
 
-        return back();
+        return back()->with('status', 'updated');
     }
 
     /**
@@ -125,6 +109,6 @@ class ProcedureFormController extends Controller
     {
         $procedureForm->delete();
 
-        return back();
+        return back()->with('status', 'deleted');
     }
 }

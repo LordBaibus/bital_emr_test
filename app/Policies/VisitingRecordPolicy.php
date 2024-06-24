@@ -21,7 +21,7 @@ class VisitingRecordPolicy
      */
     public function view(User $user, VisitingRecord $visitingRecord): bool
     {
-        //
+        return in_array('view-visiting-record', $user->role->permission);
     }
 
     /**
@@ -46,21 +46,5 @@ class VisitingRecordPolicy
     public function delete(User $user, VisitingRecord $visitingRecord): bool
     {
         return in_array('delete-visiting-record', $user->role->permission);
-    }
-
-    /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, VisitingRecord $visitingRecord): bool
-    {
-        //
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, VisitingRecord $visitingRecord): bool
-    {
-        //
     }
 }

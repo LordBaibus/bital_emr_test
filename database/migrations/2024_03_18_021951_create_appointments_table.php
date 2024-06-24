@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('patient_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();
             $table->string('appointment_number');
+            $table->string('clinic');
             $table->string('appointment_for');
             $table->date('appointment_date');
             $table->time('appointment_start');

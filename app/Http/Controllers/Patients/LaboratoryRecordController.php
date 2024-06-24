@@ -20,14 +20,6 @@ class LaboratoryRecordController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(LaboratoryRecordRequest $request)
@@ -53,8 +45,7 @@ class LaboratoryRecordController extends Controller
             'laboratory_record_count' => $count + 1
         ]);
 
-        return back();
-
+        return back()->with('status', 'saved');
     }
 
     /**
@@ -64,14 +55,6 @@ class LaboratoryRecordController extends Controller
     {
         $laboratoryRecords = $patient->laboratoryRecords()->latest()->get();
         return view('patients.laboratory-records.show', compact('laboratoryRecords', 'patient'));
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(LaboratoryRecord $laboratoryRecord)
-    {
-        //
     }
 
     /**
@@ -91,7 +74,7 @@ class LaboratoryRecordController extends Controller
 
         $laboratoryRecord->update($validated);
 
-        return back();
+        return back()->with('status', 'updated');
     }
 
     /**
@@ -101,6 +84,6 @@ class LaboratoryRecordController extends Controller
     {
         $laboratoryRecord->delete();
 
-        return back();
+        return back()->with('status', 'deleted');
     }
 }

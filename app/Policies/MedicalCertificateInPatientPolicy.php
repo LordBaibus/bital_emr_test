@@ -9,19 +9,11 @@ use Illuminate\Auth\Access\Response;
 class MedicalCertificateInPatientPolicy
 {
     /**
-     * Determine whether the user can view any models.
-     */
-    public function viewAny(User $user): bool
-    {
-        //
-    }
-
-    /**
      * Determine whether the user can view the model.
      */
     public function view(User $user, MedicalCertificateInPatient $medicalCertificateInPatient): bool
     {
-        return in_array('view-medical-certificate-in-patient', $user->role->permission);
+        return in_array('view-medical-forms', $user->role->permission);
     }
 
     /**
@@ -29,7 +21,7 @@ class MedicalCertificateInPatientPolicy
      */
     public function create(User $user): bool
     {
-        return in_array('create-medical-certificate-in-patient', $user->role->permission);
+        return in_array('create-medical-forms', $user->role->permission);
     }
 
     /**
@@ -37,7 +29,7 @@ class MedicalCertificateInPatientPolicy
      */
     public function update(User $user, MedicalCertificateInPatient $medicalCertificateInPatient): bool
     {
-        return in_array('edit-medical-certificate-in-patient', $user->role->permission);
+        return in_array('edit-medical-forms', $user->role->permission);
     }
 
     /**
@@ -45,22 +37,6 @@ class MedicalCertificateInPatientPolicy
      */
     public function delete(User $user, MedicalCertificateInPatient $medicalCertificateInPatient): bool
     {
-        return in_array('delete-medical-certificate-in-patient', $user->role->permission);
-    }
-
-    /**
-     * Determine whether the user can restore the model.
-     */
-    public function restore(User $user, MedicalCertificateInPatient $medicalCertificateInPatient): bool
-    {
-        //
-    }
-
-    /**
-     * Determine whether the user can permanently delete the model.
-     */
-    public function forceDelete(User $user, MedicalCertificateInPatient $medicalCertificateInPatient): bool
-    {
-        //
+        return in_array('delete-medical-forms', $user->role->permission);
     }
 }

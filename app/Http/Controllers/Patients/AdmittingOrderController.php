@@ -21,14 +21,6 @@ class AdmittingOrderController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(AdmittingOrderRequest $request)
@@ -47,7 +39,7 @@ class AdmittingOrderController extends Controller
             'admitting_orders_count' => $count + 1
         ]);
 
-        return back();
+        return back()->with('status', 'saved');
     }
 
     /**
@@ -61,14 +53,6 @@ class AdmittingOrderController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(AdmittingOrder $admittingOrder)
-    {
-        //
-    }
-
-    /**
      * Update the specified resource in storage.
      */
     public function update(AdmittingOrderRequest $request, AdmittingOrder $admittingOrder)
@@ -77,7 +61,7 @@ class AdmittingOrderController extends Controller
 
         $admittingOrder->update($validated);
 
-        return back();
+        return back()->with('status', 'updated');
     }
 
     /**
@@ -87,6 +71,6 @@ class AdmittingOrderController extends Controller
     {
         $admittingOrder->delete();
 
-        return back();
+        return back()->with('status', 'deleted');
     }
 }

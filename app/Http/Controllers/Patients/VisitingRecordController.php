@@ -23,14 +23,6 @@ class VisitingRecordController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(VisitingRecordRequest $request)
@@ -67,14 +59,6 @@ class VisitingRecordController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(VisitingRecord $visitingRecord)
-    {
-        //
-    }
-
-    /**
      * Update the specified resource in storage.
      */
     public function update(VisitingRecordRequest $request, VisitingRecord $visitingRecord)
@@ -87,7 +71,7 @@ class VisitingRecordController extends Controller
             $visitingRecord->update($validated);
         }
 
-        return back();
+        return back()->withy('status', 'updated');
     }
 
     /**
@@ -97,7 +81,7 @@ class VisitingRecordController extends Controller
     {
         $visitingRecord->delete();
 
-        return back();
+        return back()->with('status', 'deleted');
     }
 
     public function getIcd10Codes(Request $request)

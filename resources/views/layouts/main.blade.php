@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -190,30 +190,38 @@
 <!-- Printing Script -->
 <script type="module">
     $.fn.extend({
-        print: function() {
+        print: function(data) {
             const style = document.createElement('style')
-            style.innerHTML = `@page { margin-top: 15px; margin-bottom: 20px; }`
+
+            const link = document.createElement('link')
+            link.rel = 'stylesheet'
+            link.href = 'https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css'
 
             var frameName = 'printIframe'
             var doc = window.frames[frameName]
+            
             if (!doc) {
                 $('<iframe>').hide().attr('name', frameName).appendTo(document.body)
                 doc = window.frames[frameName]
             }
+
+            if(data === 'billing' || data === 'reports') {
+                doc.document.head.appendChild(link)
+                style.innerHTML = `@page { size: landscape; }`
+            } else {
+                style.innerHTML = `@page { margin-top: 15px; margin-bottom: 20px; }`
+            }
+
             doc.document.body.innerHTML = this.html()
             doc.document.head.appendChild(style)
+
             setTimeout(() => {
                 doc.window.print()
-            }, 500)
+            }, 700)
+
             return this
         }
     })
-
-    // window.onpageshow = function(event) {
-    //     if (event.persisted) {
-    //         window.location.reload()
-    //     }
-    // }
 </script>
 </body>
 </html>

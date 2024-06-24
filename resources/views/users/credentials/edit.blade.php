@@ -30,7 +30,7 @@
                         </div>
                     </div>
                     <div class="card card-outline card-alphamed mb-0">
-                        <div class="card-header text-center">
+                        <div class="card-header text-center py-2">
                             <h6 class="m-0 font-weight-bold">User Permissions</h6>
                         </div>
 

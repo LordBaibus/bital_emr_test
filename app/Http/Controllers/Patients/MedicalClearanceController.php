@@ -21,14 +21,6 @@ class MedicalClearanceController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
     public function store(MedicalClearanceRequest $request)
@@ -53,7 +45,7 @@ class MedicalClearanceController extends Controller
             'medical_clearance_count' => $count + 1
         ]);
 
-        return back();
+        return back()->with('status', 'saved');
     }
 
     /**
@@ -64,14 +56,6 @@ class MedicalClearanceController extends Controller
         $settings = Setting::first();
         $medicalClearances = $patient->medicalClearances()->latest()->get();
         return view('patients.medical-clearances.show', compact('medicalClearances', 'patient', 'settings'));
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(MedicalClearance $medicalClearance)
-    {
-        //
     }
 
     /**
@@ -89,7 +73,7 @@ class MedicalClearanceController extends Controller
 
         $medicalClearance->update($validated);
 
-        return back();
+        return back()->with('status', 'updated');
     }
 
     /**
@@ -99,6 +83,6 @@ class MedicalClearanceController extends Controller
     {
         $medicalClearance->delete();
 
-        return back();
+        return back()->with('status', 'deleted');
     }
 }

@@ -55,6 +55,15 @@
 
                 <div class="row mb-2">
                     <div class="col-sm-12">
+                        <span class="font-weight-bold">Appointment Clinic:</span>
+                    </div>
+                    <div class="col-sm-12">
+                        <span class="border-bottom border-dark text-wrap px-2">{{ $record->clinic }}</span>
+                    </div>
+                </div>
+
+                <div class="row mb-2">
+                    <div class="col-sm-12">
                         <span class="font-weight-bold">Appointment Time:</span>
                     </div>
                     <div class="col-sm-12">

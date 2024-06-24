@@ -233,6 +233,17 @@
 
 @section('scripts')
 
+@if (session('status') === 'saved')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'Settings has been saved!'
+        })
+    })
+</script>
+@endif
+
 <script type="module">
     $(function() {
         logoOne("{{$settings->logo1_image}}")
@@ -241,9 +252,6 @@
 </script>
 
 <script>
-    
-    
-
     function sendSettings() {
 
         let stampArray = []
