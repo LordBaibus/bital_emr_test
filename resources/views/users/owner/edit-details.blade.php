@@ -26,6 +26,7 @@
                 <input type="hidden" id="schedule-input" name="schedule" value="">
                 <input type="hidden" id="room-number-input" name="room_number" value="">
                 <input type="file" class="d-none" id="logo-input" name="logo[]" multiple value="">
+                <input type="hidden" id="in-patient-clinic-input" name="in_patient_clinic" value="">
                 <input type="hidden" id="hmo-list-input" name="list_of_hmo_accreditation" value="">
 
                 <div class="form-group row g-3 mb-1">
@@ -287,6 +288,45 @@
 
                     <div class="col-lg-1 col-sm-12 mt-2">
                         <button type="button" class="btn btn-dark btn-sm" onclick="addClinicField()">Add</button>
+                    </div>
+                </div>
+
+                <div class="form-group row mb-1">
+                    <div class="col-lg-11 col-sm-12 mt-2" id="in-patient-clinic-col">
+                        <label for="in_patient_clinic1" class="col-form-label">List of In-Patient Clinic<span class="text-danger"> *</span></label>
+                        @if($errors->any())
+                            <div class="row" id="in-patient-input-col">
+                                @foreach(json_decode(old('in_patient_clinic'), true) as $index => $item)
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <input type="text" id="in_patient_clinic{{$index+1}}" class="form-control mb-1" required placeholder="In-Patient Clinic" value="{{$item}}">
+                                    </div>
+                                @endforeach
+                            </div>
+                        @else
+                            @if ($owner)
+                                <div class="row" id="in-patient-input-col">
+                                    @foreach ($owner->in_patient_clinic as $index => $item)
+                                        <div class="col-lg-3 col-md-6 col-sm-12">
+                                            <input type="text" id="in_patient_clinic{{$index+1}}" class="form-control mb-1" required placeholder="In-Patient Clinic" value="{{$item}}">
+                                        </div>
+                                    @endforeach
+                                </div>
+                            @else
+                                <div class="row" id="in-patient-input-col">
+                                    <div class="col-lg-3 col-md-6 col-sm-12">
+                                        <input type="text" id="in_patient_clinic1" class="form-control mb-1" required placeholder="In-Patient Clinic">
+                                    </div>
+                                </div>
+                            @endif
+                        @endif
+                    </div>
+                    @error('in_patient_clinic1')
+                    <span class="error invalid-feedback font-weight-bold">
+                        {{ $message }}
+                    </span>
+                    @enderror
+                    <div class="col-lg-1 col-sm-12 mt-2">
+                        <button type="button" class="btn btn-dark btn-sm" onclick="addInPatientClinic()">Add</button>
                     </div>
                 </div>
 

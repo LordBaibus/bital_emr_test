@@ -32,6 +32,7 @@ return new class extends Migration
             $table->json('schedule');
             $table->json('room_number');
             $table->json('logo');
+            $table->json('in_patient_clinic');
             $table->string('medical_school')->nullable();
             $table->string('board_certification')->nullable();
             $table->string('others')->nullable();

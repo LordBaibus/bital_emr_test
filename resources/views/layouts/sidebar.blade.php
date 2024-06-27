@@ -86,14 +86,14 @@
             </li>
 
             <li class="nav-item">
-                <a href="#" class="nav-link {{ str_contains(Request::path(), 'records-manager') ? 'active' : ' ' }}">
+                <a href="{{ route('records_manager.billings') }}" class="nav-link {{ str_contains(Request::path(), 'records-manager') ? 'active' : ' ' }}">
                     <i class="nav-icon fas fa-folder"></i>
                     <p>
                         Records Manager
-                        <i class="right fas fa-angle-left"></i>
+                        {{-- <i class="right fas fa-angle-left"></i> --}}
                     </p>
                 </a>
-                <ul class="nav nav-treeview nav-child-indent">
+                {{-- <ul class="nav nav-treeview nav-child-indent">
                     <li class="nav-item">
                         <a href="{{ route('records_manager.patients') }}" class="nav-link {{ str_contains(Request::path(), 'patients-report') ? 'active' : ''}}">
                             <i class="nav-icon fas fa-file"></i>
@@ -112,17 +112,17 @@
                             <p>Billing Information</p>
                         </a>
                     </li>
-                </ul>
+                </ul> --}}
             </li>
 
-            <li class="nav-item">
+            {{-- <li class="nav-item">
                 <a href="{{ route('settings') }}" class="nav-link {{ Request::path() === 'settings' ? 'active' : ' ' }}">
                     <i class="nav-icon fas fa-cog"></i>
                     <p>
                         Settings
                     </p>
                 </a>
-            </li>
+            </li> --}}
 
         </ul>
     </nav>

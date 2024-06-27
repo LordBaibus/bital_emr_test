@@ -150,6 +150,8 @@
             columnDefs: [{ orderable: false, targets: 2,}]
         })
 
+        $('#groupList_filter input').addClass('border border-dark')
+
         const FORMATTER = new Intl.NumberFormat('fil-PH', {
             style: 'currency',
             currency: 'PHP',

@@ -45,6 +45,7 @@ class OwnerProfileRequest extends FormRequest
                 'room_number' => ['required'],
                 'logo' => ['required'],
                 'logo.*' => ['file'],
+                'in_patient_clinic' => ['required'],
                 'medical_school' => ['sometimes', 'nullable', 'string', 'max:255'],
                 'board_certification' => ['sometimes', 'nullable'],
                 'others' => ['sometimes', 'nullable'],
@@ -84,6 +85,7 @@ class OwnerProfileRequest extends FormRequest
                 'clinic' => json_decode($this->clinic, true),
                 'schedule' => json_decode($this->schedule, true),
                 'room_number' => json_decode($this->room_number, true),
+                'in_patient_clinic' => json_decode($this->in_patient_clinic),
                 'list_of_hmo_accreditation' => json_decode($this->list_of_hmo_accreditation, true)
             ]);
         }

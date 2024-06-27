@@ -38,7 +38,7 @@
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fas fa-calendar"></i></span>
                                     </div>
-                                    <input type="text" id="date_of_admission" name="date_of_admission" required class="form-control @if($errors->has('store')) @error('date_of_admission') is-invalid @enderror @endif" placeholder="mm/dd/yyyy" value="{{ $errors->has('store') ? old('date_of_admission') : '' }}" autocomplete="off">
+                                    <input type="text" id="date_of_admission" name="date_of_admission" required class="form-control @if($errors->has('store')) @error('date_of_admission') is-invalid @enderror @endif" placeholder="mm/dd/yyyy" value="{{ $errors->has('store') ? old('date_of_admission') : \Carbon\Carbon::now()->format('m/d/Y') }}" autocomplete="off">
                                 </div>
                             </div>
                         </div>
@@ -64,7 +64,7 @@
                                         <option></option>
                                         @if($patient->visitingRecords()->exists())
                                             @foreach ($patient->visitingRecords()->latest()->get() as $value)
-                                                <option value="{{$value->assessment}}">{{ $value->visit_number }}</option>
+                                                <option value="{{$value->assessment}}">{{ $value->assessment }}</option>
                                             @endforeach
                                         @endif
                                     </select>
@@ -90,7 +90,7 @@
                                         <option></option>
                                         @if($patient->visitingRecords()->exists())
                                             @foreach ($patient->visitingRecords()->latest()->get() as $value)
-                                                <option value="{{ $value->remarks }}">{{ $value->visit_number }}</option>
+                                                <option value="{{ $value->remarks }}">{{ $value->remarks }}</option>
                                             @endforeach
                                         @endif
                                     </select>

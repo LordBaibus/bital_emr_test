@@ -68,13 +68,13 @@
                             <tbody style="font-size: 0.9rem;">
                                 @foreach ($record->medication as $index => $data)
                                     <tr>
-                                        <td>{{ $data }}</td>
-                                        <td>{{ $record->quantity[$index] }}</td>
-                                        <td>{{ $record->am[$index] }}</td>
-                                        <td>{{ $record->nn[$index] }}</td>
-                                        <td>{{ $record->pm[$index] }}</td>
-                                        <td>{{ $record->bedtime[$index] }}</td>
-                                        <td>{{ $record->remarks[$index] }}</td>
+                                        <td>{{ $data ? $data : '' }}</td>
+                                        <td>{{ $record->quantity ? $record->quantity[$index] : 0 }}</td>
+                                        <td>{{ $record->am ? $record->am[$index] : 0 }}</td>
+                                        <td>{{ $record->nn ? $record->nn[$index] : 0 }}</td>
+                                        <td>{{ $record->pm ? $record->pm[$index] : 0 }}</td>
+                                        <td>{{ $record->bedtime ? $record->bedtime[$index] : 0 }}</td>
+                                        <td>{{ $record->remarks ? $record->remarks[$index] : '' }}</td>
                                     </tr>
                                 @endforeach
                             </tbody>

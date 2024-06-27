@@ -52,8 +52,13 @@
                                     @foreach ($owner?->clinic as $item)
                                         <option value="{{$item}}" @selected($errors->has('store') ? (old('clinic') === $item) : false)>{{ $item }}</option>
                                     @endforeach
+                                    @foreach ($owner?->in_patient_clinic as $item)
+                                        <option value="{{$item}}" @selected($errors->has('store') ? (old('clinic') === $item) : false)>{{ $item }}</option>
+                                    @endforeach
                                 @else
-                                    <option disabled>No owner details yet, please add</option>
+                                    @if (!$owner?->clinic or !$owner?->in_patient_clinic)
+                                        <option disabled>No clinic details yet, please add</option>
+                                    @endif
                                 @endif
                             </select>
                         </div>

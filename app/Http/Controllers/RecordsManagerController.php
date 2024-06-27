@@ -2,14 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\OwnerProfile;
 use App\Models\Patients\Appointment;
 use App\Models\Patients\Billing;
 use App\Models\Patients\Patient;
 use App\Models\Patients\Prescription;
 use App\Models\Patients\VisitingRecord;
-use Carbon\Carbon;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -51,10 +48,9 @@ class RecordsManagerController extends Controller
 
             return view('records-manager.medications-report', compact('patientData'));
 
-        } elseif (str_contains($path, 'billings-report')) {
+        } else {
 
             return view('records-manager.billings-report', compact('patientData'));
-
         }
     }
 
@@ -103,35 +99,8 @@ class RecordsManagerController extends Controller
 
     public function filterBillings(Request $request)
     {
-        $billingRecords = Billing::when($request->patient_first_name, function(Builder $firstname) use ($request) {
-            $firstname->whereHas('patient', function(Builder $query) use ($request) {
-                $query->where('first_name', 'LIKE', "%{$request->patient_first_name}%");
-            });
-        })
-        ->when($request->patient_last_name, function(Builder $lastname) use ($request) {
-            $lastname->whereHas('patient', function(Builder $query) use ($request) {
-                $query->where('last_name', 'LIKE', "%{$request->patient_last_name}%");
-            });
-        })
-        ->when($request->clinic, function(Builder $clinic) use ($request) {
-            $clinic->where('clinic', $request->clinic);
-        })
-        ->when($request->name_of_physician, function(Builder $physician) use ($request) {
-            $physician->where('attending_physician', $request->name_of_physician);
-        })
-        ->when($request->type_of_transaction, function(Builder $transaction) use ($request) {
-            $transaction->whereHas('patient', function(Builder $query) use ($request) {
-                $query->where('type_of_transaction', $request->type_of_transaction);
-            });
-        })
-        ->when($request->date_from, function(Builder $from) use ($request) {
-            $from->whereDate('date_of_transaction', '>=', Carbon::parse($request->date_from)->format('Y-m-d'));
-        })
-        ->when($request->date_to, function(Builder $to) use ($request) {
-            $to->whereDate('date_of_transaction', '<=', Carbon::parse($request->date_to)->format('Y-m-d'));
-        })
-        ->latest()->get();
+        $patientRecords = Billing::filterBillings($request);
 
-        return redirect()->back()->with('billingRecords', $billingRecords)->withInput();
+        return redirect()->back()->with(['status' => 'billing-information', 'patientRecords' => $patientRecords])->withInput();
     }
 }

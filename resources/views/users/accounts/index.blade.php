@@ -150,6 +150,8 @@
             ordering: false,
             columnDefs: [{ orderable: false, targets: 2,}]
         })
+
+        $('#usersList_filter input').addClass('border border-dark')
     })
 </script>
 

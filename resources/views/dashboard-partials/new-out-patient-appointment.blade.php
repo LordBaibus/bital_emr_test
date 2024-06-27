@@ -39,7 +39,7 @@
                                         <option value="{{$item}}" @selected($errors->has('store') ? (old('clinic') === $item) : false)>{{ $item }}</option>
                                     @endforeach
                                 @else
-                                    <option disabled>No owner details yet, please add</option>
+                                    <option disabled>No clinic details yet, please add</option>
                                 @endif
                             </select>
                         </div>

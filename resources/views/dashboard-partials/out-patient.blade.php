@@ -13,9 +13,11 @@
                             </li>
                         @endforeach
                     @else
-                        <li class="list-group-item py-2">
-                            <i class="fas fa-clinic-medical mr-1"></i><b>No Owner Details Yet</b> <a class="float-right">0</a>
-                        </li>
+                        @if (!$owner?->clinic)
+                            <li class="list-group-item py-2">
+                                <i class="fas fa-clinic-medical mr-1"></i><b>No Clinic Details Yet</b> <a class="float-right">0</a>
+                            </li>
+                        @endif
                     @endif
                 </ul>
             </div>
@@ -44,18 +46,18 @@
                         </button>
                     </div>
                     <div class="col-lg-7 col-sm-12 justify-content-end">
-                        <button type="button" class="mb-1 btn btn-sm btn-danger" data-toggle="modal" data-target="#new-out-patient-appointment-modal">
+                        <button type="button" class="mb-1 btn btn-sm btn-danger" @can('create', \App\Models\Patients\Appointment::class) data-toggle="modal" data-target="#new-out-patient-appointment-modal" @else onclick="noAccess()" @endcan>
                             Set Appointments
                         </button>
-                        <button type="button" class="mb-1 btn btn-sm btn-danger" data-toggle="modal" data-target="#confirm-out-patient-appointments">
+                        <button type="button" class="mb-1 btn btn-sm btn-danger">
                             Confirm Appointments
                         </button>
-                        {{-- <button type="button" class="mb-1 btn btn-sm btn-danger">
+                        <button type="button" class="mb-1 btn btn-sm btn-danger">
                             Consultation Request
                         </button>
                         <button type="button" class="mb-1 btn btn-sm btn-danger">
                             Set OPD Scheduler
-                        </button> --}}
+                        </button>
                     </div>
                 </div>
                 <div class="row g-2">
@@ -70,9 +72,11 @@
                                             </li>
                                         @endforeach
                                     @else
-                                        <li class="list-group-item py-2">
-                                            <i class="fas fa-clinic-medical mr-1"></i><b>No Owner Details Yet</b> <a class="float-right">0</a>
-                                        </li>
+                                        @if (!$owner?->clinic)
+                                            <li class="list-group-item py-2">
+                                                <i class="fas fa-clinic-medical mr-1"></i><b>No Clinic Details Yet</b> <a class="float-right">0</a>
+                                            </li>
+                                        @endif
                                     @endif
                                 </ul>
                             </div>

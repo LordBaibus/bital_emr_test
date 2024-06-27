@@ -316,7 +316,7 @@ Route::middleware('auth')->group(function(){
             Route::get('medications-report', 'index')->name('records_manager.medications');
             Route::get('filter-medications', 'filterMedications')->name('records_manager.medication_filter');
 
-            Route::get('billings-report', 'index')->name('records_manager.billings');
+            Route::get('/', 'index')->name('records_manager.billings');
             Route::get('filter-billings', 'filterBillings')->name('records_manager.billing_filter');
         });
     });

@@ -5,42 +5,23 @@
     <div class="card bg-transparent shadow-none border-0 text-white">
         <div class="card-body pt-0">
             <div class="text-center">
-                <h2 class="diffFont font-weight-bold">ALVIN G. PENAFIEL MD, FPCP, FPCCP</h2>
-                <h3 class="diffFont font-weight-bold">Pulmonary Care / Critical Care</h3>
+                <h1 class="diffFont font-weight-bold">{{ $owner ? "{$owner->full_name}, {$owner->title}" : '' }}</h1>
+                <h4 class="diffFont font-weight-bold">{{ $owner ? "{$owner->specialty}" : '' }}</h4>
             </div>
             <div class="col-md-12 col-sm-12">
-                <div class="card bg-transparent mb-0 border-0 shadow-none w-sm-100" style="width: 75%; margin-left: auto;">
-                    <div class="card-body py-1">
-                        <span class="font-weight-bold">GREENCITY MEDICAL CENTER</span><br>
-                        <div class="ml-4">
-                            <span>Room 29, City of San Fernando, Pampanga</span><br>
-                            <span>Mon, Wed, Fri (except first friday)</span><br>
-                            <span>4 - 6 pm</span><br>
-                            <span>Tel : 09429744142</span>
+                @if ($owner)
+                    @foreach ($owner?->clinic as $index => $item)
+                        <div class="card bg-transparent mb-0 border-0 shadow-none w-75 w-sm-100 ml-auto">
+                            <div class="card-body py-1">
+                                <span class="font-weight-bold">{{ $item }}</span><br>
+                                <div class="ml-4">
+                                    <span>{{ $owner?->room_number[$index] }}</span><br>
+                                    <span>{{ $owner?->schedule[$index] }}</span><br>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-                <div class="card bg-transparent mb-0 border-0 shadow-none w-sm-100" style="width: 75%; margin-left: auto;">
-                    <div class="card-body py-1">
-                        <span class="font-weight-bold">ST. JOHN PAU II MEDICAL CENTER</span><br>
-                        <div class="ml-4">
-                            <span>Magalang, Pampanga</span><br>
-                            <span>Every Thursday</span><br>
-                            <span>4 - 6 pm</span><br>
-                            <span>Tel : 09058678902</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="ml-auto card bg-transparent mb-0 border-0 shadow-none w-sm-100" style="width: 75%; margin-left: auto;">
-                    <div class="card-body py-1">
-                        <span class="font-weight-bold">ALPHAMED LABORATORY</span><br>
-                        <div class="ml-4">
-                            <span>First floor, Brgy San Isidro, City of San Fernando, Pampanga</span><br>
-                            <span>(beside San Miguel brewery)</span><br>
-                            <span>Tel : 09429744142</span>
-                        </div>
-                    </div>
-                </div>
+                    @endforeach
+                @endif
             </div>
         </div>
     </div>

@@ -7,15 +7,17 @@
             <div class="card-body">
                 <ul class="list-group list-group-unbordered mb-3">
                     @if ($owner)
-                        @foreach ($owner?->clinic as $item)
+                        @foreach ($owner?->in_patient_clinic as $item)
                             <li class="list-group-item py-2">
                                 <i class="fas fa-clinic-medical mr-1"></i><b>{{$item}}</b> <a class="float-right">{{ $inPatientAppointments->has($item) ? $inPatientAppointments[$item] : '0' }}</a>
                             </li>
                         @endforeach
                     @else
-                        <li class="list-group-item py-2">
-                            <i class="fas fa-clinic-medical mr-1"></i><b>No Owner Details Yet</b> <a class="float-right">0</a>
-                        </li>
+                        @if (!$owner?->in_patient_clinic)
+                            <li class="list-group-item py-2">
+                                <i class="fas fa-clinic-medical mr-1"></i><b>No Clinic Details Yet</b> <a class="float-right">0</a>
+                            </li>
+                        @endif
                     @endif
                 </ul>
             </div>
@@ -44,18 +46,18 @@
                         </button>
                     </div>
                     <div class="col-lg-7 col-sm-12 justify-content-end">
-                        <button type="button" class="mb-1 btn btn-sm btn-success" data-toggle="modal" data-target="#new-in-patient-appointment-modal">
+                        <button type="button" class="mb-1 btn btn-sm btn-success" @can('create', \App\Models\Patients\Appointment::class) data-toggle="modal" data-target="#new-in-patient-appointment-modal" @else onclick="noAccess()" @endcan>
                             Set Appointments
                         </button>
-                        <button type="button" class="mb-1 btn btn-sm btn-success" data-toggle="modal" data-target="#confirm-in-patient-appointments">
+                        <button type="button" class="mb-1 btn btn-sm btn-success">
                             Confirm Appointments
                         </button>
-                        {{-- <button type="button" class="mb-1 btn btn-sm btn-success">
+                        <button type="button" class="mb-1 btn btn-sm btn-success">
                             Consultation Request
                         </button>
                         <button type="button" class="mb-1 btn btn-sm btn-success">
                             Set OPD Scheduler
-                        </button> --}}
+                        </button>
                     </div>
                 </div>
                 <div class="row g-2">
@@ -64,15 +66,17 @@
                             <div class="card-body py-2">
                                 <ul class="list-group list-group-unbordered mb-3">
                                     @if ($owner)
-                                        @foreach ($owner?->clinic as $item)
+                                        @foreach ($owner?->in_patient_clinic as $item)
                                             <li class="list-group-item py-2">
                                                 <i class="fas fa-clinic-medical mr-1"></i><b>{{$item}}</b> <a class="float-right">{{ $inPatientAppointments->has($item) ? $inPatientAppointments[$item] : '0' }}</a>
                                             </li>
                                         @endforeach
                                     @else
-                                        <li class="list-group-item py-2">
-                                            <i class="fas fa-clinic-medical mr-1"></i><b>No Owner Details Yet</b> <a class="float-right">0</a>
-                                        </li>
+                                        @if (!$owner?->in_patient_clinic)
+                                            <li class="list-group-item py-2">
+                                                <i class="fas fa-clinic-medical mr-1"></i><b>No Clinic Details Yet</b> <a class="float-right">0</a>
+                                            </li>
+                                        @endif
                                     @endif
                                 </ul>
                             </div>

@@ -1,8 +1,27 @@
 @if(session('status') === 'billing-information')
-
+    <table id="records-table" class="table table-sm table-responsive-md table-responsive-sm table-striped table-bordered text-nowrap">
+        <thead class="table-dark">
+            <tr>
+                <th>Patient Information</th>
+                <th>Transaction</th>
+                <th>Date of Transaction</th>
+                <th>Total Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (session('patientRecords') as $index => $item)
+                <tr>
+                    <td class="align-middle">{{ $item->patient?->full_name }}</td>
+                    <td class="align-middle">{{ $item->patient?->type_of_transaction }}</td>
+                    <td class="align-middle">{{ $item->date_of_transaction?->format('m/d/Y') }}</td>
+                    <td class="align-middle amounts">{{ array_sum($item->particulars['amount']) }}</td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
 @else
     <table id="records-table" class="table table-sm table-responsive-md table-responsive-sm table-striped table-bordered text-nowrap">
-        <thead>
+        <thead class="table-dark">
             <tr>
                 <th>Patient Information</th>
             </tr>

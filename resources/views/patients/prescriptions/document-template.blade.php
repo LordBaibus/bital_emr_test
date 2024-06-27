@@ -58,13 +58,13 @@
             <tbody>
                 @foreach ($record->medication as $index => $data)
                     <tr>
-                        <td style="padding: 5px; border: 1px solid lightgray">{{ $data }}</td>
-                        <td style="padding: 5px; border: 1px solid lightgray">{{ $record->quantity[$index] }}</td>
-                        <td style="padding: 5px; border: 1px solid lightgray">{{ $record->am[$index] }}</td>
-                        <td style="padding: 5px; border: 1px solid lightgray">{{ $record->nn[$index] }}</td>
-                        <td style="padding: 5px; border: 1px solid lightgray">{{ $record->pm[$index] }}</td>
-                        <td style="padding: 5px; border: 1px solid lightgray">{{ $record->bedtime[$index] }}</td>
-                        <td style="padding: 5px; border: 1px solid lightgray">{{ $record->remarks[$index] }}</td>
+                        <td style="padding: 5px; border: 1px solid lightgray">{{ $data ? $data : '' }}</td>
+                        <td style="padding: 5px; border: 1px solid lightgray">{{ $record->quantity ? $record->quantity[$index] : 0 }}</td>
+                        <td style="padding: 5px; border: 1px solid lightgray">{{ $record->am ? $record->am[$index] : 0 }}</td>
+                        <td style="padding: 5px; border: 1px solid lightgray">{{ $record->nn ? $record->nn[$index] : 0 }}</td>
+                        <td style="padding: 5px; border: 1px solid lightgray">{{ $record->pm ? $record->pm[$index] : 0 }}</td>
+                        <td style="padding: 5px; border: 1px solid lightgray">{{ $record->bedtime ? $record->bedtime[$index] : 0 }}</td>
+                        <td style="padding: 5px; border: 1px solid lightgray">{{ $record->remarks ? $record->remarks[$index] : '' }}</td>
                     </tr>
                 @endforeach
             </tbody>

@@ -172,6 +172,8 @@
             columnDefs: [{ orderable: false, targets: 2,}]
         })
 
+        $('#groupList_filter input').addClass('border border-dark')
+
         const allInputs = document.querySelectorAll('#new-user-group-form input, textarea, select')
 
         allInputs.forEach(element => {

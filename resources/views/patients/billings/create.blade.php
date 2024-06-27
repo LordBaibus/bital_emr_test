@@ -87,7 +87,7 @@
                                         class="form-control @if($errors->has('store')) @error('clinic') is-invalid @enderror @endif" 
                                         placeholder="Clinic" value="{{ $errors->has('store') ? old('clinic') : '' }}"> --}}
                                         <select name="clinic" id="clinic" class="form-control @if($errors->has('store')) @error('clinic') is-invalid @enderror @endif" required>
-                                            <option disabled selected>Select clinic for appointment</option>
+                                            <option disabled selected>Select clinic</option>
                                             @if ($owner)
                                                 @foreach ($owner?->clinic as $item)
                                                     <option value="{{$item}}" @selected($errors->has('store') ? (old('clinic') === $item) : false)>{{ $item }}</option>

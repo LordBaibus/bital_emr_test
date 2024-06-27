@@ -142,6 +142,19 @@
         scheduleInput.value = JSON.stringify(scheduleData)
         roomNumberInput.value = JSON.stringify(roomNumberData)
 
+        let inPatientClinicData = []
+
+        const inPatientClinicFields = document.querySelectorAll('#in-patient-clinic-col input')
+        const inPatientClinicInput = document.querySelector('#in-patient-clinic-input')
+
+        inPatientClinicFields.forEach(element => {
+            if(element.value !== '') {
+                inPatientClinicData.push(element.value)
+            }
+        })
+
+        inPatientClinicInput.value = JSON.stringify(inPatientClinicData)
+
         let hmoListData = []
 
         const hmoListFields = document.querySelectorAll('#hmo-list-row input')
@@ -206,10 +219,29 @@
         // logoDiv.appendChild(logoElement)
         // logoDiv.appendChild(logoLabel)
 
-        insertAfter(clinicLastChild, clinicElement)
-        insertAfter(scheduleLastChild, scheduleElement)
-        insertAfter(roomNumberLastChild, roomNumberElement)
-        insertAfter(logoLastChild, logoElement)
+        if(parseInt(clinicId) < 5) {
+            insertAfter(clinicLastChild, clinicElement)
+            insertAfter(scheduleLastChild, scheduleElement)
+            insertAfter(roomNumberLastChild, roomNumberElement)
+            insertAfter(logoLastChild, logoElement)
+        }
+    }
+
+    function addInPatientClinic() {
+        const clinicLastChild = document.querySelector('#in-patient-input-col').lastElementChild
+        const clinicId = clinicLastChild.lastElementChild.id.match(/\d+/g)
+        const clinicElement = document.createElement('input')
+        clinicElement.setAttribute('type', 'text')
+        clinicElement.id = 'in_patient_clinic' + (parseInt(clinicId) + 1)
+        clinicElement.setAttribute('class', 'form-control mb-1')
+        clinicElement.setAttribute('required', '')
+        clinicElement.setAttribute('placeholder', 'In-Patient Clinic')
+        
+        const clinicDiv = document.createElement('div')
+        clinicDiv.setAttribute('class', 'col-lg-3 col-md-6 col-sm-12')
+        clinicDiv.appendChild(clinicElement)
+
+        insertAfter(clinicLastChild, clinicDiv)
     }
 
     function addListOfHmo() {
