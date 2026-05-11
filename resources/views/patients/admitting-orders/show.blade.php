@@ -41,7 +41,7 @@
                             {{ __('Add New Record') }}
                         </button>
                         @can('create', \App\Models\Patients\AdmittingOrder::class)
-                            @include('patients.admitting-orders.create')
+                            @include('patients.admitting-orders.new-create')
                         @endcan
                         <a href="{{ session()->has('patient') ? route('patients.index') : route('admitting_orders.index') }}" class="btn btn-light rounded-circle py-1 float-right">
                             <i class="fas fa-times"></i>
@@ -79,19 +79,19 @@
                                             onclick="@can('view', $record) viewAdmittingOrderModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-eye"></i>
                                             </button>
-                                            @can('view') @include('patients.admitting-orders.view') @endcan
+                                            @can('view', $record) @include('patients.admitting-orders.new-view') @endcan
 
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 
                                             onclick="@can('update', $record) editAdmittingOrderModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-edit"></i>
                                             </button>
-                                            @can('update') @include('patients.admitting-orders.edit') @endcan
+                                            @can('update', $record) @include('patients.admitting-orders.new-edit') @endcan
 
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="Delete Record" type="button" class="btn btn-danger btn-sm" 
                                             onclick="@can('delete', $record) deleteAdmittingOrderModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-trash"></i>
                                             </button>
-                                            @can('delete') @include('patients.admitting-orders.delete') @endcan
+                                            @can('delete', $record) @include('patients.admitting-orders.delete') @endcan
                                         </td>
                                     </tr>
                                 @endforeach
@@ -104,18 +104,62 @@
     </div>
 </div>
 
+<a id="billing-link" class="d-none" href="{{ route('billings.view', $patient) }}"></a>
+<a id="prescription-link" class="d-none" href="{{ route('prescriptions.view', $patient) }}"></a>
+
+
 @endsection
 
 @section('scripts')
 
 @if (session('status') === 'saved')
 <script type="module">
-    $(function() {
-        Toast.fire({
-            icon: 'success',
-            text: 'New admitting order has been saved!'
-        })
-    })
+    Swal.fire({
+        title: 'Billing, Laboratory or Prescription',
+        text: 'Shall we bill the patient now or go to Laboratory or Prescriptions?',
+        icon: 'question',
+        showConfirmButton: false, // Hide default confirm button
+        allowOutsideClick: false,
+        footer: `
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+                <a href="{{ session()->has('patient') ? route('billings.view', session('patient')) : route('billings.index') }}"
+                   id="billing-button"
+                   class="custom-button"
+                   style="background-color: #28a745; color: white; margin: 1px; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                   Billing
+                </a>
+                <a href="{{ session()->has('patient') ? route('prescriptions.view', session('patient')) : route('prescriptions.index') }}"
+                   id="prescription-button"
+                   class="custom-button"
+                   style="background-color: #007bff; color: white; margin: 1px; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                   Prescription
+                </a>
+                <button onclick="$('#admitting-order-document-{{$admitting->id}}').print()" 
+                        style="background-color: #295F98; color: white; margin: 1px; padding: 10px 8px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                    <i class="fas fa-print px-1"></i>
+                    Print
+                </button>
+               <a href=""
+                   id="close-button"
+                   class="custom-button"
+                   style="background-color: #EE4E4E; color: white; margin: 5px; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                   Close
+                </a>
+          
+            </div>
+        `,
+    }).then(() => {
+        // Handle button clicks within the footer
+        document.querySelector('#swal2-footer').addEventListener('click', (event) => {
+            const target = event.target;
+            if (target.id === 'close-button') {
+                // Redirect to the previous page or a specific route
+                window.history.back(); // This will take the user back to the previous page
+                // Alternatively, you can use:
+                // window.location.href = 'YOUR_DESIRED_ROUTE'; // Replace with the route you want to redirect to
+            }
+        });
+    });
 </script>
 @elseif (session('status') === 'updated')
 <script type="module">
@@ -171,6 +215,7 @@
             order: [],
             columnDefs: [{ orderable: false, targets: 2,}]
         })
+        $('#date_created').datepicker()
     })
 </script>
 <script>
@@ -216,6 +261,7 @@
 
     function editAdmittingOrderModal(recordId) {
         $(`#edit-admitting-order-modal-${recordId}`).modal('show')
+        $(`#date_created_${recordId}`).datepicker()
     }
 
     function deleteAdmittingOrderModal(recordId) {
@@ -236,931 +282,459 @@
         })
     }
 
-    function setNewValue() {
-        let hematologyArray = []
-        let chemistryArray = {}
-        let imagingArray = {}
-        let renalFunctionArray = []
-        let urineExamArray = []
-        let therapeuticArray = {}
-        let ivFluidArray = {}
-        let oralMedicationArray = {}
-        let doctorReferralArray = []
-        let emergencyDialysisArray = {}
-        let anticoagulantArray = {}
-        let lowFluxArray = {}
-        let hiFluxArray = {}
-        let otherDataArray = {}
-
-        const hematologyCheckbox =  document.querySelectorAll('#hematology input')
-        const chemistryCheckbox = document.querySelectorAll('#chemistry input')
-        const imagingCheckbox = document.querySelectorAll('#imaging-studies input')
-        const renalFunctionCheckbox = document.querySelectorAll('#renal-function-test input')
-        const urineExamCheckbox = document.querySelectorAll('#urine-exam input')
-        const therapeuticCheckbox = document.querySelectorAll('#therapeutic input')
-        const ivFluidCheckbox = document.querySelectorAll('#iv-fluid input')
-        const oralMedicationCheckbox = document.querySelectorAll('#oral-medication fieldset:not([id*="for-"])')
-        const doctorReferralCheckbox = document.querySelectorAll('#doctor-referral input')
-        const emergencyDialysisCheckbox = document.querySelectorAll('#emergency-dialysis-prescription input')
-        const anticoagulantCheckbox = document.querySelectorAll('#anticoagulant-fieldset input')
-        const lowFluxDialyzerCheckbox = document.querySelectorAll('#lowflux-dialyzer-fieldset input')
-        const hiFluxCheckbox = document.querySelectorAll('#hiflux-dialyzer-fieldset input')
-        const otherDataCheckbox = document.querySelectorAll('#other-data-fieldset input')
-
-        hematologyCheckbox.forEach(element => {
-            if(element.checked) {
-                hematologyArray.push(element.value)
-            }
-        })
-
-        chemistryCheckbox.forEach((element, index) => {
-            if (element.id.includes('others')) {  
-                if(element.checked) {
-                    chemistryArray['others'] = element.value
-                }
-            } else {   
-                if(element.checked) {
-                    chemistryArray[index] = element.value
-                }
-            }
-        })
-
-        imagingCheckbox.forEach((element, index) => {
-            if (element.id.includes('others')) {  
-                if(element.checked) {
-                    imagingArray['others'] = element.value
-                }
-            } else {   
-                if(element.checked) {
-                    imagingArray[index] = element.value
-                }
-            }
-        })
-
-        renalFunctionCheckbox.forEach(element => {
-            if(element.checked) {
-                renalFunctionArray.push(element.value)
-            }
-        })
-
-        urineExamCheckbox.forEach(element => {
-            if(element.checked) {
-                urineExamArray.push(element.value)
-            }
-        })
-
-        therapeuticCheckbox.forEach((element, index) => {
-            if(element.checked) {
-                if(element.id !== 'lpm' && element.id !== 'others') {
-                    therapeuticArray[index] = element.value
-                }
-            } else {
-                if(element.id === 'inhalation-via' && element.value !== '') {
-                    therapeuticArray['inhalation'] = element.value
-                } else if(element.id === 'for-lpm' && element.value !== '') {
-                    therapeuticArray['lpm'] = element.value
-                } else if(element.id === 'for-others' && element.value !== '') {
-                    therapeuticArray['others'] = element.value
-                }
-            }
-        })
-
-        ivFluidCheckbox.forEach(element => {
-            if(element.checked) {
-                if(element.id.includes('iv-fluid')) {
-                    ivFluidArray['iv-fluid'] = element.value
-                } else if(element.id === 'insert-heplock') {
-                    ivFluidArray['insert-heplock'] = element.value
-                } else if(element.id.includes('cc-hr')) {
-                    ivFluidArray[element.id] = element.value
-                } else {
-                    ivFluidArray[element.id.replace('-x', '')] = element.value
-                    if(document.querySelector(`#for-${element.id}`)) {
-                        ivFluidArray[document.querySelector(`#for-${element.id}`).id.replace('-x', '')] = document.querySelector(`#for-${element.id}`).value
-                    }
-                }
-            }
-        })
-
-        oralMedicationCheckbox.forEach((element, index) => {
-            if (document.querySelector(`#${element.id} input`).checked) {
-                oralMedicationArray[element.id.replace('-fieldset', '')] = document.querySelector(`#${element.id} input`).value
-                if(document.querySelector(`#for-${element.id.replace('-fieldset', '')}`)) {
-                    oralMedicationArray[element.id.replace('-fieldset', '')] += ' ' + document.querySelector(`#for-${element.id.replace('-fieldset', '')}`).value
-                }
-                document.querySelectorAll(`#for-${element.id} input`).forEach(subelement => {
-                    if(subelement.checked) {
-                        oralMedicationArray[element.id.replace('-fieldset', '')] += ' ' + subelement.value
-                    }
-                })
-            }
-        })
-
-        doctorReferralCheckbox.forEach(element => {
-            if(element.checked) {
-                doctorReferralArray.push(element.value)
-            }
-        })
-
-        emergencyDialysisCheckbox.forEach((element, index) => {
-            if(element.checked) {
-                emergencyDialysisArray[index] = element.value
-            } else if(element.id === 'duration' && element.value !== '') {
-                emergencyDialysisArray[element.id] = element.value
-            }
-        })
-
-        anticoagulantCheckbox.forEach(element => {
-            if(element.checked) {
-                anticoagulantArray[element.id] = element.value
-                if(document.querySelector(`#for-${element.id}`)) {
-                    anticoagulantArray[element.id] += ' ' + document.querySelector(`#for-${element.id}`).value
-                }
-            }
-        })
-
-        lowFluxDialyzerCheckbox.forEach((element, index) => {
-            if(element.checked) {
-                if(element.id !== 'others-low-flux') {
-                    lowFluxArray[index] = element.value
-                } else {
-                    if(document.querySelector(`#for-${element.id}`)) {
-                        lowFluxArray['others'] = document.querySelector(`#for-${element.id}`).value
-                    }
-                }
-            }
-        })
-
-        hiFluxCheckbox.forEach((element, index) => {
-            if(element.checked) {
-                if(element.id !== 'others-hi-flux') {
-                    hiFluxArray[index] = element.value
-                } else {
-                    if(document.querySelector(`#for-${element.id}`)) {
-                        hiFluxArray['others'] = document.querySelector(`#for-${element.id}`).value
-                    }
-                }
-            }
-        })
-
-        otherDataCheckbox.forEach((element, index) => {
-            if(element.checked) {
-                if(element.id === 'refer-to') {
-                    if(document.querySelector(`#for-${element.id}`)) {
-                        otherDataArray[element.id] = document.querySelector(`#for-${element.id}`).value
-                    }
-                } else {
-                    otherDataArray[index] = element.value
-                }
-            }
-        })
-
-        document.querySelector('#hematology-input-field').value = JSON.stringify(hematologyArray)
-        document.querySelector('#chemistry-input-field').value = JSON.stringify(chemistryArray)
-        document.querySelector('#imaging-studies-input-field').value = JSON.stringify(imagingArray)
-        document.querySelector('#renal-function-test-input-field').value = JSON.stringify(renalFunctionArray)
-        document.querySelector('#urine-exam-input-field').value = JSON.stringify(urineExamArray)
-        document.querySelector('#therapeutic-input-field').value = JSON.stringify(therapeuticArray)
-        document.querySelector('#iv-fluid-input-field').value = JSON.stringify(ivFluidArray)
-        document.querySelector('#oral-medication-input-field').value = JSON.stringify(oralMedicationArray)
-        document.querySelector('#doctor-referral-input-field').value = JSON.stringify(doctorReferralArray)
-        document.querySelector('#emergency-dialysis-input-field').value = JSON.stringify(emergencyDialysisArray)
-        document.querySelector('#anticoagulant-input-field').value = JSON.stringify(anticoagulantArray)
-        document.querySelector('#lowflux-dialyzer-input-field').value = JSON.stringify(lowFluxArray)
-        document.querySelector('#hiflux-dialyzer-input-field').value = JSON.stringify(hiFluxArray)
-        document.querySelector('#comanagement-input-field').value = JSON.stringify(otherDataArray)
+    function toggleOthersInput(elementId) {
+        document.querySelector(`#${elementId}-input`).toggleAttribute('disabled')
+        document.querySelector(`#${elementId}-input`).focus()
+        document.querySelector(`#${elementId}-input`).value = ''
+        document.querySelector(`#${elementId}`).value = ''
     }
+
+    function toggleUpdateOthersInput(elementId, recordId) {
+        document.querySelector(`#${elementId}-input-${recordId}`).toggleAttribute('disabled')
+        document.querySelector(`#${elementId}-input-${recordId}`).focus()
+        document.querySelector(`#${elementId}-input-${recordId}`).value = ''
+        document.querySelector(`#${elementId}-${recordId}`).value = ''
+    }
+
+    function setOthersCheckboxValue(element) {
+        const checkboxInput = document.querySelector(`#${element.id.replace('-input', '')}`)
+        checkboxInput.value = element.value
+    }
+
+    function setUpdateOthersCheckboxValue(element) {
+        const checkboxInput = document.querySelector(`#${element.id.replace('-input', '')}`)
+        checkboxInput.value = element.value
+    }
+
+    function openAddMedicationModal() {
+        $('#add-medications-modal').modal('show')
+        $('#new-admitting-order-modal').css('z-index', '1040')
+
+        $('#add-medications-modal').on('shown.bs.modal', () => {  
+            $('#add-medication').focus()
+        })
+
+        $('#add-medications-modal').on('hidden.bs.modal', () => {  
+            $('#new-admitting-order-modal').css('z-index', '1050')
+        })
+
+    }
+
+    function openUpdateAddMedicationModal(recordId) {
+        $(`#add-medications-modal-${recordId}`).modal('show')
+        $(`#edit-admitting-order-modal-${recordId}`).css('z-index', '1040')
+
+        $(`#add-medications-modal-${recordId}`).on('shown.bs.modal', () => {  
+            $(`#add-medication-${recordId}`).focus()
+        })
+
+        $(`#add-medications-modal-${recordId}`).on('hidden.bs.modal', () => {  
+            $(`#edit-admitting-order-modal-${recordId}`).css('z-index', '1050')
+        })
+    }
+
+   
+
+    function setNewValue() {
+    let dietData = {};
+    const dietCheckbox = document.querySelectorAll('#diet-fieldset input[type="checkbox"]');
+    const dietInput = document.querySelector('#diet-input-field');
+    dietCheckbox.forEach((element) => {
+        if (element.checked && element.value != '') {
+            dietData[element.id] = element.value;
+        }
+    });
+    dietInput.value = JSON.stringify(dietData);
+
+    let monitorData = {};
+    const monitorCheckbox = document.querySelectorAll('#monitor-fieldset input[type="checkbox"]');
+    const monitorInput = document.querySelector('#monitor-input-field');
+    monitorCheckbox.forEach((element) => {
+        if (element.checked && element.value != '') {
+            monitorData[element.id] = element.value;
+        }
+    });
+    monitorInput.value = JSON.stringify(monitorData);
+
+    let ivFluidData = { start: {}, at: {} };
+    const ivFluidStartCheckbox = document.querySelectorAll('#iv-fluid-start input[type="checkbox"]');
+    const ivFluidInfuseAtCheckbox = document.querySelectorAll('#iv-fluid-infuse-at input[type="checkbox"]');
+    const ivFluidInput = document.querySelector('#iv-fluid-input-field');
+    ivFluidStartCheckbox.forEach((element) => {
+        if (element.checked && element.value != '') {
+            ivFluidData['start'][element.id] = element.value;
+        }
+    });
+    ivFluidInfuseAtCheckbox.forEach((element) => {
+        if (element.checked && element.value != '') {
+            ivFluidData['at'][element.id] = element.value;
+        }
+    });
+    ivFluidInput.value = JSON.stringify(ivFluidData);
+
+    let hematologyData = {};
+    const hematologyCheckbox = document.querySelectorAll('#hematology-fieldset input[type="checkbox"]');
+    const hematologyInput = document.querySelector('#hematology-input-field');
+    hematologyCheckbox.forEach((element) => {
+        if (element.checked && element.value != '') {
+            hematologyData[element.id] = element.value;
+        }
+    });
+    hematologyInput.value = JSON.stringify(hematologyData);
+
+    let chemistryData = {};
+    const chemistryCheckbox = document.querySelectorAll('#chemistry-fieldset input[type="checkbox"]');
+    const chemistryInput = document.querySelector('#chemistry-input-field');
+    chemistryCheckbox.forEach((element) => {
+        if (element.checked && element.value != '') {
+            chemistryData[element.id] = element.value;
+        }
+    });
+    chemistryInput.value = JSON.stringify(chemistryData);
+
+    let imagingStudiesData = {};
+    const imagingStudiesCheckbox = document.querySelectorAll('#imaging-studies-fieldset input[type="checkbox"]');
+    const imagingStudiesInput = document.querySelector('#imaging-studies-input-field');
+    imagingStudiesCheckbox.forEach((element) => {
+        if (element.checked && element.value != '') {
+            imagingStudiesData[element.id] = element.value;
+        }
+    });
+    imagingStudiesInput.value = JSON.stringify(imagingStudiesData);
+
+    let microscopyData = {};
+    const microscopyCheckbox = document.querySelectorAll('#microscopy-fieldset input[type="checkbox"]');
+    const microscopyInput = document.querySelector('#microscopy-input-field');
+    microscopyCheckbox.forEach((element) => {
+        if (element.checked && element.value != '') {
+            microscopyData[element.id] = element.value;
+        }
+    });
+    microscopyInput.value = JSON.stringify(microscopyData);
+
+    let othersData = {};
+    const othersCheckbox = document.querySelectorAll('#others-fieldset input[type="checkbox"]');
+    const othersInput = document.querySelector('#others-input-field');
+    othersCheckbox.forEach((element) => {
+        if (element.checked && element.value != '') {
+            othersData[element.id] = element.value;
+        }
+    });
+    othersInput.value = JSON.stringify(othersData);
+
+
+
+    let oxygenationData = { start: {}, at: {}, 'flow-rate': {} };
+    const oxygenationStartCheckbox = document.querySelectorAll('#oxygenation-start-fieldset input[type="checkbox"]');
+    const oxygenationAtCheckbox = document.querySelectorAll('#oxygenation-at-fieldset input[type="checkbox"]');
+    const oxygenationFlowRateCheckbox = document.querySelectorAll('#oxygenation-flow-rate-fieldset input[type="checkbox"]');
+    const oxygenationInput = document.querySelector('#oxygenation-input-field');
+    oxygenationStartCheckbox.forEach((element) => {
+        if (element.checked && element.value != '') {
+            oxygenationData['start'][element.id] = element.value;
+        }
+    });
+    oxygenationAtCheckbox.forEach((element) => {
+        if (element.checked && element.value != '') {
+            oxygenationData['at'][element.id] = element.value;
+        }
+    });
+    oxygenationFlowRateCheckbox.forEach((element) => {
+        if (element.checked && element.value != '') {
+            oxygenationData['flow-rate'][element.id] = element.value;
+        }
+    });
+    oxygenationInput.value = JSON.stringify(oxygenationData);
+
+    let proceduresData = [];
+    const proceduresInputField = document.querySelectorAll('#procedures-fieldset input');
+    const proceduresInput = document.querySelector('#procedures-input-field');
+    proceduresInputField.forEach((element) => {
+        if (element.value != '') {
+            proceduresData.push(element.value);
+        }
+    });
+    proceduresInput.value = JSON.stringify(proceduresData);
+
+    let forConsultData = [];
+    const forConsultInputField = document.querySelectorAll('#referral-for-consult-fieldset input');
+    const forConsultInput = document.querySelector('#referral-for-consult-input-field');
+    forConsultInputField.forEach((element) => {
+        if (element.value != '') {
+            forConsultData.push(element.value);
+        }
+    });
+    forConsultInput.value = JSON.stringify(forConsultData);
+
+    let forComanagementData = [];
+    const forComanagementInputField = document.querySelectorAll('#referral-for-comanagement-fieldset input');
+    const forComanagementInput = document.querySelector('#referral-for-comanagement-input-field');
+    forComanagementInputField.forEach((element) => {
+        if (element.value != '') {
+            forComanagementData.push(element.value);
+        }
+    });
+    forComanagementInput.value = JSON.stringify(forComanagementData);
+
+    let meds = [];
+
+const medication = document.querySelectorAll('input[id*="medications"]');
+medication.forEach((element) => {
+    if (element.value !== '') {
+        meds.push(element.value); // Push non-empty values
+    } else {
+        meds.push(''); // Push empty string if value is empty
+    }
+});
+
+console.log(meds); // Logs the array of medications
+
+const medicationInputField = document.querySelector('#input-meds');
+medicationInputField.value = JSON.stringify(meds);
+
+
+let remarkArray = [];
+const medicationremark = document.querySelectorAll('input[id*="medicationremark"]');
+medicationremark.forEach((element, index) => {
+    if (element.value !== '') {
+        remarkArray.push(element.value);
+    } else {
+        remarkArray.push('');
+    }
+
+    // Ensure remarks are not null or empty
+
+});
+const medicationremarksInputField = document.querySelector('#input-medremark');
+medicationremarksInputField.value = JSON.stringify(remarkArray);
+
+let secondOthersArray = [];
+const secondOthers = document.querySelectorAll('input[id*="second_others"]');
+secondOthers.forEach((element, index) => {
+    if (element.value !== '') {
+        secondOthersArray.push(element.value);
+    } else {
+        secondOthersArray.push('');
+    }
+
+    // Ensure remarks are not null or empty
+
+});
+
+const secondOthersInputField = document.querySelector('#second-others-input-field');
+secondOthersInputField.value = JSON.stringify(secondOthersArray);
+
+
+
+}
+       
 
     function setUpdateValue(recordId) {
-        let hematologyArray = []
-        let chemistryArray = {}
-        let imagingArray = {}
-        let renalFunctionArray = []
-        let urineExamArray = []
-        let therapeuticArray = {}
-        let ivFluidArray = {}
-        let oralMedicationArray = {}
-        let doctorReferralArray = []
-        let emergencyDialysisArray = {}
-        let anticoagulantArray = {}
-        let lowFluxArray = {}
-        let hiFluxArray = {}
-        let otherDataArray = {}
-
-        const hematologyCheckbox =  document.querySelectorAll(`#hematology-${recordId} input`)
-        const chemistryCheckbox = document.querySelectorAll(`#chemistry-${recordId} input`)
-        const imagingCheckbox = document.querySelectorAll(`#imaging-studies-${recordId} input`)
-        const renalFunctionCheckbox = document.querySelectorAll(`#renal-function-test-${recordId} input`)
-        const urineExamCheckbox = document.querySelectorAll(`#urine-exam-${recordId} input`)
-        const therapeuticCheckbox = document.querySelectorAll(`#therapeutic-${recordId} input`)
-        const ivFluidCheckbox = document.querySelectorAll(`#iv-fluid-${recordId} input`)
-        const oralMedicationCheckbox = document.querySelectorAll(`#oral-medication-${recordId} fieldset:not([id*="for-"])`)
-        const doctorReferralCheckbox = document.querySelectorAll(`#doctor-referral-${recordId} input`)
-        const emergencyDialysisCheckbox = document.querySelectorAll(`#emergency-dialysis-prescription-${recordId} input`)
-        const anticoagulantCheckbox = document.querySelectorAll(`#anticoagulant-fieldset-${recordId} input`)
-        const lowFluxDialyzerCheckbox = document.querySelectorAll(`#lowflux-dialyzer-fieldset-${recordId} input`)
-        const hiFluxCheckbox = document.querySelectorAll(`#hiflux-dialyzer-fieldset-${recordId} input`)
-        const otherDataCheckbox = document.querySelectorAll(`#other-data-fieldset-${recordId} input`)
-
-        hematologyCheckbox.forEach(element => {
-            if(element.checked) {
-                hematologyArray.push(element.value)
+        let dietData = {}
+        const dietCheckbox = document.querySelectorAll(`#diet-fieldset-${recordId} input[type="checkbox"]`)
+        const dietInput = document.querySelector(`#diet-input-field-${recordId}`)
+        dietCheckbox.forEach((element) => {
+            if(element.checked && element.value != '') {
+                dietData[element.id.replace(`-${recordId}`, '')] = element.value
             }
         })
+        dietInput.value = JSON.stringify(dietData)
 
-        chemistryCheckbox.forEach((element, index) => {
-            if (element.id.includes('others')) {  
-                if(element.checked) {
-                    chemistryArray['others'] = element.value
-                }
-            } else {   
-                if(element.checked) {
-                    chemistryArray[index] = element.value
-                }
+        let monitorData = {}
+        const monitorCheckbox = document.querySelectorAll(`#monitor-fieldset-${recordId} input[type="checkbox"]`)
+        const monitorInput = document.querySelector(`#monitor-input-field-${recordId}`)
+        monitorCheckbox.forEach((element) => {
+            if(element.checked && element.value != '') {
+                monitorData[element.id.replace(`-${recordId}`, '')] = element.value
             }
         })
+        monitorInput.value = JSON.stringify(monitorData)
 
-        imagingCheckbox.forEach((element, index) => {
-            if (element.id.includes('others')) {  
-                if(element.checked) {
-                    imagingArray['others'] = element.value
-                }
-            } else {   
-                if(element.checked) {
-                    imagingArray[index] = element.value
-                }
+        let ivFluidData = {
+            start: {},
+            at: {}
+        }
+        const ivFluidStartCheckbox = document.querySelectorAll(`#iv-fluid-start-${recordId} input[type="checkbox"]`)
+        const ivFluidInfuseAtCheckbox = document.querySelectorAll(`#iv-fluid-infuse-at-${recordId} input[type="checkbox"]`)
+        const ivFluidInput = document.querySelector(`#iv-fluid-input-field-${recordId}`)
+        ivFluidStartCheckbox.forEach((element) => {
+            if(element.checked && element.value != '') {
+                ivFluidData['start'][element.id.replace(`-${recordId}`, '')] = element.value 
             }
         })
-
-        renalFunctionCheckbox.forEach(element => {
-            if(element.checked) {
-                renalFunctionArray.push(element.value)
+        ivFluidInfuseAtCheckbox.forEach((element) => {
+            if(element.checked && element.value != '') {
+                ivFluidData['at'][element.id.replace(`-${recordId}`, '')] = element.value
             }
         })
+        ivFluidInput.value = JSON.stringify(ivFluidData)
 
-        urineExamCheckbox.forEach(element => {
-            if(element.checked) {
-                urineExamArray.push(element.value)
+
+        let hematologyData = {}
+        const hematologyCheckbox = document.querySelectorAll(`#hematology-fieldset-${recordId} input[type="checkbox"]`)
+        const hematologyInput = document.querySelector(`#hematology-input-field-${recordId}`)
+        hematologyCheckbox.forEach((element) => {
+            if(element.checked && element.value != '') {
+                hematologyData[element.id.replace(`-${recordId}`, '')] = element.value
             }
         })
+        hematologyInput.value = JSON.stringify(hematologyData)
 
-        therapeuticCheckbox.forEach((element, index) => {
-            if(element.checked) {
-                if(element.id !== `lpm-${recordId}` && element.id !== `others-${recordId}`) {
-                    therapeuticArray[index] = element.value
-                }
+        let chemistryData = {}
+        const chemistryCheckbox = document.querySelectorAll(`#chemistry-fieldset-${recordId} input[type="checkbox"]`)
+        const chemistryInput = document.querySelector(`#chemistry-input-field-${recordId}`)
+        chemistryCheckbox.forEach((element) => {
+            if(element.checked && element.value != '') {
+                chemistryData[element.id.replace(`-${recordId}`, '')] = element.value
+            }
+        })
+        chemistryInput.value = JSON.stringify(chemistryData)
+
+        let imagingStudiesData = {}
+        const imagingStudiesCheckbox = document.querySelectorAll(`#imaging-studies-fieldset-${recordId} input[type="checkbox"]`)
+        const imagingStudiesInput = document.querySelector(`#imaging-studies-input-field-${recordId}`)
+        imagingStudiesCheckbox.forEach((element) => {
+            if(element.checked && element.value != '') {
+                imagingStudiesData[element.id.replace(`-${recordId}`, '')] = element.value
+            }
+        })
+        imagingStudiesInput.value = JSON.stringify(imagingStudiesData)
+
+        let microscopyData = {}
+        const microscopyCheckbox = document.querySelectorAll(`#microscopy-fieldset-${recordId} input[type="checkbox"]`)
+        const microscopyInput = document.querySelector(`#microscopy-input-field-${recordId}`)
+        microscopyCheckbox.forEach((element) => {
+            if(element.checked && element.value != '') {
+                microscopyData[element.id.replace(`-${recordId}`, '')] = element.value
+            }
+        })
+        microscopyInput.value = JSON.stringify(microscopyData)
+
+        let othersData = {}
+        const othersCheckbox = document.querySelectorAll(`#others-fieldset-${recordId} input[type=checkbox]`)
+        const othersInput = document.querySelector(`#others-input-field-${recordId}`)
+        othersCheckbox.forEach((element) => {
+            if(element.checked && element.value != '') {
+                othersData[element.id.replace(`-${recordId}`, '')] = element.value
+            }
+        })
+        othersInput.value = JSON.stringify(othersData)
+
+      
+
+        let oxygenationData = {
+            start: {},
+            at: {},
+            'flow-rate': {}
+        }
+        const oxygenationStartCheckbox = document.querySelectorAll(`#oxygenation-start-fieldset-${recordId} input[type="checkbox"]`)
+        const oxygenationAtCheckbox = document.querySelectorAll(`#oxygenation-at-fieldset-${recordId} input[type="checkbox"]`)
+        const oxygenationFlowRateCheckbox = document.querySelectorAll(`#oxygenation-flow-rate-fieldset-${recordId} input[type="checkbox"]`)
+        const oxygenationInput = document.querySelector(`#oxygenation-input-field-${recordId}`)
+        oxygenationStartCheckbox.forEach((element) => {
+            if(element.checked && element.value != '') {
+                oxygenationData['start'][element.id.replace(`-${recordId}`, '')] = element.value
+            }
+        })
+        oxygenationAtCheckbox.forEach((element) => {
+            if(element.checked && element.value != '') {
+                oxygenationData['at'][element.id.replace(`-${recordId}`, '')] = element.value
+            }
+        })
+        oxygenationFlowRateCheckbox.forEach((element) => {
+            if(element.checked && element.value != '') {
+                oxygenationData['flow-rate'][element.id.replace(`-${recordId}`, '')] = element.value
+            }
+        })
+        oxygenationInput.value = JSON.stringify(oxygenationData)
+
+        let proceduresData = []
+        const proceduresInputField = document.querySelectorAll(`#procedures-fieldset-${recordId} input`)
+        const proceduresInput = document.querySelector(`#procedures-input-field-${recordId}`)
+        proceduresInputField.forEach((element) => {
+            if(element.value != '') {
+                proceduresData.push(element.value)
+            }
+        })
+        proceduresInput.value = JSON.stringify(proceduresData)
+
+        let forConsultData = []
+        const forConsultInputField = document.querySelectorAll(`#referral-for-consult-fieldset-${recordId} input`)
+        const forConstulInput = document.querySelector(`#referral-for-consult-input-field-${recordId}`)
+        forConsultInputField.forEach((element) => {
+            if(element.value != '') {
+                forConsultData.push(element.value)
+            }
+        })
+        forConstulInput.value = JSON.stringify(forConsultData)
+
+        let forComanagementData = []
+        const forComanagementInputField = document.querySelectorAll(`#referral-for-comanagement-fieldset-${recordId} input`)
+        const forComanagementInput = document.querySelector(`#referral-for-comanagement-input-field-${recordId}`)
+        forComanagementInputField.forEach((element) => {
+            if(element.value != '') {
+                forComanagementData.push(element.value)
+            }
+        })
+        forComanagementInput.value = JSON.stringify(forComanagementData)
+
+        
+    let meds = [];
+  
+const medication =  document.querySelector('#admitting-table-' + recordId).querySelectorAll('input[id*="medications"]');
+medication.forEach((element) => {
+            if(element.value != '') {
+                meds.push(element.value)
             } else {
-                if(element.id === `inhalation-via-${recordId}` && element.value !== '') {
-                    therapeuticArray['inhalation'] = element.value
-                } else if(element.id === `for-lpm-${recordId}` && element.value !== '') {
-                    therapeuticArray['lpm'] = element.value
-                } else if(element.id === `for-others-${recordId}` && element.value !== '') {
-                    therapeuticArray['others'] = element.value
-                }
+                meds.push('')
             }
         })
+      
+        document.querySelector(`#input-meds-${recordId}`).value = JSON.stringify(meds)
 
-        ivFluidCheckbox.forEach(element => {
-            if(element.checked) {
-                if(element.id.includes('iv-fluid')) {
-                    ivFluidArray['iv-fluid'] = element.value
-                } else if(element.id === `insert-heplock-${recordId}`) {
-                    ivFluidArray['insert-heplock'] = element.value
-                } else if(element.id.includes(`cc-hr-${recordId}`)) {
-                    ivFluidArray[element.id.replace(`-${recordId}`, '')] = element.value
-                } else {
-                    ivFluidArray[element.id.replace(`-x-${recordId}`, '')] = element.value
-                    if(document.querySelector(`#for-${element.id}-${recordId}`)) {
-                        ivFluidArray[document.querySelector(`#for-${element.id}-${recordId}`).id.replace(`-x-${recordId}`, '')] = document.querySelector(`#for-${element.id}-${recordId}`).value
-                    }
-                }
-            }
-        })
 
-        oralMedicationCheckbox.forEach((element, index) => {
-            if (document.querySelector(`#${element.id} input`).checked) {
-                oralMedicationArray[element.id.replace(`-fieldset-${recordId}`, '')] = document.querySelector(`#${element.id} input`).value
-                if(document.querySelector(`#for-${element.id.replace(`-fieldset-${recordId}`, '')}-${recordId}`)) {
-                    oralMedicationArray[element.id.replace(`-fieldset-${recordId}`, '')] += ' ' + document.querySelector(`#for-${element.id.replace(`-fieldset-${recordId}`, '')}-${recordId}`).value
-                }
-                document.querySelectorAll(`#for-${element.id}-${recordId} input`).forEach(subelement => {
-                    if(subelement.checked) {
-                        oralMedicationArray[element.id.replace(`-fieldset-${recordId}`, '')] += ' ' + subelement.value
-                    }
-                })
-            }
-        })
 
-        doctorReferralCheckbox.forEach(element => {
-            if(element.checked) {
-                doctorReferralArray.push(element.value)
-            }
-        })
 
-        emergencyDialysisCheckbox.forEach((element, index) => {
-            if(element.checked) {
-                emergencyDialysisArray[index] = element.value
-            } else if(element.id === `duration-${recordId}` && element.value !== '') {
-                emergencyDialysisArray[element.id.replace(`-${recordId}`, '')] = element.value
-            }
-        })
 
-        anticoagulantCheckbox.forEach(element => {
-            if(element.checked) {
-                anticoagulantArray[element.id.replace(`-${recordId}`, '')] = element.value
-                if(document.querySelector(`#for-${element.id}`)) {
-                    anticoagulantArray[element.id.replace(`-${recordId}`, '')] += ' ' + document.querySelector(`#for-${element.id}`).value
-                }
-            }
-        })
+let remarkArray = [];
 
-        lowFluxDialyzerCheckbox.forEach((element, index) => {
-            if(element.checked) {
-                if(element.id !== `others-low-flux-${recordId}`) {
-                    lowFluxArray[index] = element.value
-                } else {
-                    if(document.querySelector(`#for-${element.id}`)) {
-                        lowFluxArray['others'] = document.querySelector(`#for-${element.id}`).value
-                    }
-                }
-            }
-        })
 
-        hiFluxCheckbox.forEach((element, index) => {
-            if(element.checked) {
-                if(element.id !== `others-hi-flux-${recordId}`) {
-                    hiFluxArray[index] = element.value
-                } else {
-                    if(document.querySelector(`#for-${element.id}`)) {
-                        hiFluxArray['others'] = document.querySelector(`#for-${element.id}`).value
-                    }
-                }
-            }
-        })
-
-        otherDataCheckbox.forEach((element, index) => {
-            if(element.checked) {
-                if(element.id === `refer-to-${recordId}`) {
-                    if(document.querySelector(`#for-${element.id}`)) {
-                        otherDataArray[element.id.replace(`-${recordId}`, '')] = document.querySelector(`#for-${element.id}`).value
-                    }
-                } else {
-                    otherDataArray[index] = element.value
-                }
-            }
-        })
-
-        document.querySelector(`#hematology-input-field-${recordId}`).value = JSON.stringify(hematologyArray)
-        document.querySelector(`#chemistry-input-field-${recordId}`).value = JSON.stringify(chemistryArray)
-        document.querySelector(`#imaging-studies-input-field-${recordId}`).value = JSON.stringify(imagingArray)
-        document.querySelector(`#renal-function-test-input-field-${recordId}`).value = JSON.stringify(renalFunctionArray)
-        document.querySelector(`#urine-exam-input-field-${recordId}`).value = JSON.stringify(urineExamArray)
-        document.querySelector(`#therapeutic-input-field-${recordId}`).value = JSON.stringify(therapeuticArray)
-        document.querySelector(`#iv-fluid-input-field-${recordId}`).value = JSON.stringify(ivFluidArray)
-        document.querySelector(`#oral-medication-input-field-${recordId}`).value = JSON.stringify(oralMedicationArray)
-        document.querySelector(`#doctor-referral-input-field-${recordId}`).value = JSON.stringify(doctorReferralArray)
-        document.querySelector(`#emergency-dialysis-input-field-${recordId}`).value = JSON.stringify(emergencyDialysisArray)
-        document.querySelector(`#anticoagulant-input-field-${recordId}`).value = JSON.stringify(anticoagulantArray)
-        document.querySelector(`#lowflux-dialyzer-input-field-${recordId}`).value = JSON.stringify(lowFluxArray)
-        document.querySelector(`#hiflux-dialyzer-input-field-${recordId}`).value = JSON.stringify(hiFluxArray)
-        document.querySelector(`#comanagement-input-field-${recordId}`).value = JSON.stringify(otherDataArray)
-
-        console.log(hematologyArray)
-        console.log(chemistryArray)
-        console.log(imagingArray)
-        console.log(renalFunctionArray)
-        console.log(urineExamArray)
-        console.log(therapeuticArray)
-        console.log(ivFluidArray)
-        console.log(oralMedicationArray)
-        console.log(doctorReferralArray)
-        console.log(emergencyDialysisArray)
-        console.log(anticoagulantArray)
-        console.log(lowFluxArray)
-        console.log(hiFluxArray)
-        console.log(otherDataArray)
+const medicationremark =document.querySelector('#admitting-table-' + recordId).querySelectorAll('input[id*="medicationremark"]');
+medicationremark.forEach((element) => {
+    if (element.value !== '') {
+        remarkArray.push(element.value);
     }
-
-</script>
-<script>
-    function newChemistryOther() {
-        document.querySelector('#chemistry-others-textarea').toggleAttribute('disabled')
-        document.querySelector('#chemistry-others-textarea').focus()
-        document.querySelector('#chemistry-others-textarea').value = ''
+    else {
+        remarkArray.push('')
     }
+});
 
-    function updateChemistryOther(recordId) {
-        document.querySelector(`#chemistry-others-textarea-${recordId}`).toggleAttribute('disabled')
-        document.querySelector(`#chemistry-others-textarea-${recordId}`).focus()
-        document.querySelector(`#chemistry-others-textarea-${recordId}`).value = ''
-    }
+document.querySelector(`#input-medremark-${recordId}`).value = JSON.stringify(remarkArray)
 
-    function newImagingOther() {
-        document.querySelector('#imaging-studies-others-input').toggleAttribute('disabled')
-        document.querySelector('#imaging-studies-others-input').focus()
-        document.querySelector('#imaging-studies-others-input').value = ''
-    }
 
-    function updateImagingOther(recordId) {
-        document.querySelector(`#imaging-studies-others-input-${recordId}`).toggleAttribute('disabled')
-        document.querySelector(`#imaging-studies-others-input-${recordId}`).focus()
-        document.querySelector(`#imaging-studies-others-input-${recordId}`).value = ''
-    }
 
-    function setNewChemistryOtherValue(textarea) {
-        document.querySelector('#chemistry-others').value = textarea.value 
-    }
 
-    function setUpdateChemistryOtherValue(textarea, recordId) {
-        document.querySelector(`#chemistry-others-${recordId}`).value = textarea.value 
-    }
+let secondOthersData = [];
+const secondOthersInput = document.querySelector(`#second-others-input-field-${recordId}`);
+const secondOthers = document.querySelectorAll('input[id*="second_others"]');
 
-    function setNewImagingStudyOtherValue(input) {
-        document.querySelector('#imaging-studies-others').value = input.value
-    }
-
-    function setUpdateImagingStudyOtherValue(input, recordId) {
-        document.querySelector(`#imaging-studies-others-${recordId}`).value = input.value
-    }
-
-    function selectDoctorReferral(checkbox) {
-        document.querySelectorAll('#doctor-referral input').forEach((element) => {
-            if(element !== checkbox) {
-                element.checked = false
-            }
-        })
-    }
-
-    function selectUpdateDoctorReferral(checkbox, recordId) {
-        document.querySelectorAll(`#doctor-referral-${recordId} input`).forEach((element) => {
-            if(element !== checkbox) {
-                element.checked = false
-            }
-        })
-    }
-
-    function selectOdBidTid(checkbox) {
-        if(checkbox.id.includes('calcium-carbonate')) {
-            document.querySelectorAll('#for-calcium-carbonate-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('sevelamer-carbonate')) {
-            document.querySelectorAll('#for-sevelamer-carbonate-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('calcitrol')) {
-            document.querySelectorAll('#for-calcitrol-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('clopidogrel')) {
-            document.querySelectorAll('#for-clopidogrel-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('ferrous-sulfate')) {
-            document.querySelectorAll('#for-ferrous-sulfate-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('folic-acid')) {
-            document.querySelectorAll('#for-folic-acid-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('vitamin-c')) {
-            document.querySelectorAll('#for-vitamin-c-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('vitamin-b-complex')) {
-            document.querySelectorAll('#for-vitamin-b-complex-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('amlodipine')) {
-            document.querySelectorAll('#for-amlodipine-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('felodipine')) {
-            document.querySelectorAll('#for-felodipine-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('nifedipine')) {
-            document.querySelectorAll('#for-nifedipine-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('diltiazem')) {
-            document.querySelectorAll('#for-diltiazem-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('irbesartan')) {
-            document.querySelectorAll('#for-irbesartan-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('losartan')) {
-            document.querySelectorAll('#for-losartan-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('telmisartan')) {
-            document.querySelectorAll('#for-telmisartan-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('valsartan')) {
-            document.querySelectorAll('#for-valsartan-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('ketosteril')) {
-            document.querySelectorAll('#for-ketosteril-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('kremezine')) {
-            document.querySelectorAll('#for-kremezine-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('perindopril')) {
-            document.querySelectorAll('#for-perindopril-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('atenolol')) {
-            document.querySelectorAll('#for-atenolol-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('carvedilol')) {
-            document.querySelectorAll('#for-carvedilol-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('metoprolol')) {
-            document.querySelectorAll('#for-metoprolol-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('clonidine')) {
-            document.querySelectorAll('#for-clonidine-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('atorvastatin')) {
-            document.querySelectorAll('#for-atorvastatin-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('fluvastatin')) {
-            document.querySelectorAll('#for-fluvastatin-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('simvastatin')) {
-            document.querySelectorAll('#for-simvastatin-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('lanoxin')) {
-            document.querySelectorAll('#for-lanoxin-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('allopurinol')) {
-            document.querySelectorAll('#for-allopurinol-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('gliclazide')) {
-            document.querySelectorAll('#for-gliclazide-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('metformin')) {
-            document.querySelectorAll('#for-metformin-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('renvela')) {
-            document.querySelectorAll('#for-renvela-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('exforge')) {
-            document.querySelectorAll('#for-exforge-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('twynsta')) {
-            document.querySelectorAll('#for-twynsta-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('lacipil')) {
-            document.querySelectorAll('#for-lacipil-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('insulin-glargine')) {
-            document.querySelectorAll('#for-insulin-glargine-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('linagliptin')) {
-            document.querySelectorAll('#for-linagliptin-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('vildagliptin')) {
-            document.querySelectorAll('#for-vildagliptin-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('glipizide')) {
-            document.querySelectorAll('#for-glipizide-fieldset input').forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
+// Ensure secondOthersInput exists
+if (secondOthersInput) {
+    secondOthers.forEach((element) => {
+        // Trim the value to avoid leading/trailing spaces in the value
+        const value = element.value.trim();
+        if (value !== '') {
+            secondOthersData.push(value);
         }
+    });
+
+    // Set the value of secondOthersInput to the stringified data
+    secondOthersInput.value = JSON.stringify(secondOthersData);
+} else {
+    console.error('second-others-input-field not found');
+}
+
     }
 
-    function selectUpdateOdBidTid(checkbox, recordId) {
-        if(checkbox.id.includes('calcium-carbonate')) {
-            document.querySelectorAll(`#for-calcium-carbonate-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('sevelamer-carbonate')) {
-            document.querySelectorAll(`#for-sevelamer-carbonate-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('calcitrol')) {
-            document.querySelectorAll(`#for-calcitrol-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('clopidogrel')) {
-            document.querySelectorAll(`#for-clopidogrel-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('ferrous-sulfate')) {
-            document.querySelectorAll(`#for-ferrous-sulfate-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('folic-acid')) {
-            document.querySelectorAll(`#for-folic-acid-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('vitamin-c')) {
-            document.querySelectorAll(`#for-vitamin-c-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('vitamin-b-complex')) {
-            document.querySelectorAll(`#for-vitamin-b-complex-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('amlodipine')) {
-            document.querySelectorAll(`#for-amlodipine-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('felodipine')) {
-            document.querySelectorAll(`#for-felodipine-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('nifedipine')) {
-            document.querySelectorAll(`#for-nifedipine-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('diltiazem')) {
-            document.querySelectorAll(`#for-diltiazem-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('irbesartan')) {
-            document.querySelectorAll(`#for-irbesartan-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('losartan')) {
-            document.querySelectorAll(`#for-losartan-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('telmisartan')) {
-            document.querySelectorAll(`#for-telmisartan-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('valsartan')) {
-            document.querySelectorAll(`#for-valsartan-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('ketosteril')) {
-            document.querySelectorAll(`#for-ketosteril-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('kremezine')) {
-            document.querySelectorAll(`#for-kremezine-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('perindopril')) {
-            document.querySelectorAll(`#for-perindopril-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('atenolol')) {
-            document.querySelectorAll(`#for-atenolol-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('carvedilol')) {
-            document.querySelectorAll(`#for-carvedilol-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('metoprolol')) {
-            document.querySelectorAll(`#for-metoprolol-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('clonidine')) {
-            document.querySelectorAll(`#for-clonidine-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('atorvastatin')) {
-            document.querySelectorAll(`#for-atorvastatin-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('fluvastatin')) {
-            document.querySelectorAll(`#for-fluvastatin-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('simvastatin')) {
-            document.querySelectorAll(`#for-simvastatin-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('lanoxin')) {
-            document.querySelectorAll(`#for-lanoxin-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('allopurinol')) {
-            document.querySelectorAll(`#for-allopurinol-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('gliclazide')) {
-            document.querySelectorAll(`#for-gliclazide-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('metformin')) {
-            document.querySelectorAll(`#for-metformin-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('renvela')) {
-            document.querySelectorAll(`#for-renvela-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('exforge')) {
-            document.querySelectorAll(`#for-exforge-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('twynsta')) {
-            document.querySelectorAll(`#for-twynsta-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('lacipil')) {
-            document.querySelectorAll(`#for-lacipil-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('insulin-glargine')) {
-            document.querySelectorAll(`#for-insulin-glargine-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('linagliptin')) {
-            document.querySelectorAll(`#for-linagliptin-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('vildagliptin')) {
-            document.querySelectorAll(`#for-vildagliptin-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        } else if(checkbox.id.includes('glipizide')) {
-            document.querySelectorAll(`#for-glipizide-fieldset-${recordId} input`).forEach((element) => {
-                if (element !== checkbox) {
-                    element.checked = false
-                }
-            })
-        }
-    }
 </script>
 @endsection

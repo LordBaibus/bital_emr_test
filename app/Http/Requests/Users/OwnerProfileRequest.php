@@ -43,8 +43,8 @@ class OwnerProfileRequest extends FormRequest
                 'clinic' => ['required'],
                 'schedule' => ['required'],
                 'room_number' => ['required'],
-                'logo' => ['required'],
-                'logo.*' => ['file'],
+                // 'logo' => ['required'],
+                // 'logo.*' => ['file'],
                 'in_patient_clinic' => ['required'],
                 'medical_school' => ['sometimes', 'nullable', 'string', 'max:255'],
                 'board_certification' => ['sometimes', 'nullable'],
@@ -56,11 +56,20 @@ class OwnerProfileRequest extends FormRequest
                 'philhealth_accreditation_number' => ['required', 'string', 'max:255'],
                 'philhealth_date_of_issuance' => ['required', 'date'],
                 'philhealth_date_of_validity' => ['required', 'date'],
+                'ptr_license' => ['required', 'string', 'max:255'],
+                'ptr_date_of_issuance' => ['required', 'date'],
+                'ptr_date_of_validity' => ['required', 'date'],
                 's2_license' => ['sometimes', 'nullable', 'string', 'max:255'],
                 's2_date_of_issuance' => ['sometimes', 'nullable', 'date'],
                 's2_date_of_validity' => ['sometimes', 'nullable', 'date'],
                 'hmo_accreditation' => ['sometimes', 'nullable', 'string', 'max:255'],
-                'list_of_hmo_accreditation' => ['sometimes', 'nullable']
+                'list_of_hmo_accreditation' => ['sometimes', 'nullable'],
+                'left_logo' => ['sometimes', 'nullable'],
+                'left_logo.*' => ['file'],
+                'right_logo' => ['sometimes', 'nullable'],
+                'right_logo.*' => ['file'],
+                'tag-name' => ['sometimes', 'nullable', 'string', 'max:255'],
+                'background' => ['sometimes', 'nullable', 'string', 'max:255'],
             ];
         } else if($this->tab == 'bir-form') {
             return [
@@ -69,7 +78,7 @@ class OwnerProfileRequest extends FormRequest
                 'tin' => ['required', 'numeric'],
                 'registered_address' => ['required', 'string', 'max:255'],
                 'classification' => ['required', 'string', 'max:255'],
-                'certificate_of_registration' => ['required', 'file']
+                'certificate_of_registration' => ['nullable', 'file', 'mimes:pdf,jpg,jpeg,png', 'max:2048']
             ];
         }
     }

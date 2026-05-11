@@ -6,8 +6,11 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
     
-    <title>{{ config('app.name') }}</title>
-    <link rel="icon" type="image/x-icon" href="{{ asset('images/AlphamedLogo.png') }}">
+<title>{{ data_get($owner, 'tag-name') }}</title>
+    
+<link rel="icon" type="image/x-icon" href="{{ asset('storage/' . $owner->left_logo) }}">
+       <!--<link rel="icon" type="image/x-icon" href="{{ asset('images/AlphamedLogo.png') }}">-->
+ 
 
     <!-- AdminLTE CSS -->
     {{-- <link rel="stylesheet" href="{{ asset('adminlte/plugins/fontawesome-free/css/all.css') }}">
@@ -38,29 +41,13 @@
 <body class="hold-transition layout-fixed layout-navbar-fixed sidebar-mini">
 <div class="wrapper">
     <!-- Navbar -->
-    <nav class="main-header navbar navbar-expand" style="background-color: #ad3029;">
+    <nav class="main-header navbar navbar-expand" style="background-color:{{ $owner->background}};">
         <!-- Left navbar links -->
         <ul class="navbar-nav">
             <li class="nav-item">
                 <a class="nav-link text-white" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
             </li>
-            @if(str_contains(Request::path(), 'patients'))
-                @if(session()->has('patient'))
-                    <li class="nav-item">
-                        <span class="nav-link selected-patient">
-                            Selected Patient:
-                            <span class="patient-name font-weight-bold">
-                                {{ strtoupper(session('patient')->full_name) }}
-                            <span>
-                        </span>
-                    </li>
-                    <li class="nav-item">
-                        <a id="remove-btn" href="{{ route('patients.remove') }}" role="button" class="nav-link text-white px-2" data-toggle="tooltip" data-placement="bottom" data-title="Remove Selected Patient">
-                            <i class="fas fa-times fa-1x"></i>
-                        </a>
-                    </li>
-                @endif
-            @endif
+          
             
         </ul>
 
@@ -70,11 +57,14 @@
             @if(str_contains(Request::path(), 'patients'))
                 @include('layouts.top-navigation')
             @endif
+            
 
             <li class="nav-item dropdown user-menu">
-                <a href="#" class="nav-link dropdown-toggle" data-toggle="dropdown">
-                    <img src="{{ asset('images/user-placeholder.png') }}" class="user-image rounded-circle shadow" alt="User Image">
-                    <span class="d-none d-md-inline">{{ Auth::user()->username }}</span>
+                <a href="#" class=" dropdown-toggle" style="color: white;"style=font-size:20px data-toggle="dropdown">
+                    <img src="{{ asset('images/user-placeholder.png') }}" class="user-image rounded-circle shadow-none" alt="User Image">
+                    <span class="d-none d-md-inline" style="font-size: 17px ">{{ Auth::user()->username }}</span>
+
+                   
                 </a>
                 <ul class="dropdown-menu dropdown-menu-lg">
                     <li class="user-header text-bg-light">
@@ -85,7 +75,7 @@
                         </p>
                     </li>
                     <li class="user-footer">
-                        <a href="{{ route('logout') }}" class="btn :hover text-white px-0 py-1 w-100" style="border-radius: 0; background: #ad3029;"
+                        <a href="{{ route('logout') }}" class="btn :hover text-white px-0 py-1 w-100" style="border-radius: 0; background-color: {{ $owner->background}};"
                             onclick="event.preventDefault(); document.querySelector('#logout-form').submit();">
                             Logout
                         </a>
@@ -97,16 +87,42 @@
             </li>
         </ul>
     </nav>
+    <nav class="main-header navbar navbar-expand" style="background-color: none; {{ $owner->background}}; margin-top: 40px; height: 20px;">
+        @if(str_contains(Request::path(), 'patients'))
+            @if(session()->has('patient'))
+                <div class="d-flex justify-content-between align-items-center w-100">
+                    <!-- Patient Name Section (Right-aligned) -->
+                    <span class="nav-link selected-patient text-white" style="margin-left: auto; display: flex; margin-right: 20px;">
+                        <span class="patient-name font-weight-bold">
+                            {{ strtoupper(session('patient')->full_name) }}
+                        </span>
+                    </span>
+    
+                    <!-- Remove Button Section (Right-aligned) -->
+                    <a id="remove-btn" href="{{ route('patients.remove') }}" role="button" class="nav-link text-white px-2" data-toggle="tooltip" data-placement="bottom" data-title="Remove Selected Patient" style="position: absolute; right: 10px;">
+                        <i class="fas fa-times fa-1x"></i>
+                    </a>
+                </div>
+            @endif
+        @endif
+    </nav>
+    
+
+    
+    
+    
     <!-- /.navbar -->
 
     <!-- Main Sidebar Container -->
     <aside class="main-sidebar sidebar-dark-primary elevation-4">
         <!-- Brand Logo -->
-        <a href="/" class="brand-link" style="background-color: #ad3029;">
-            <img src="{{ asset('images/AlphamedLogo.png') }}" alt="Alphamed Logo"
+        <a href="/" class="brand-link" style="background-color: {{ $owner->background}};">
+            <img src="{{ asset('storage/' . $owner->left_logo) }}" alt="Alphamed Logo"
                  class="brand-image img-circle elevation-4"
                  style="opacity: .8">
-            <span class="brand-text font-weight-bold">{{ config('app.name') }}</span>
+                
+          <span class="brand-text font-weight-bold">{{ data_get($owner, 'tag-name') }}</span>
+
         </a>
 
         @include('layouts.sidebar')

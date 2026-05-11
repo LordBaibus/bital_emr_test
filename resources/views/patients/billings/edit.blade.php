@@ -391,14 +391,20 @@
             <div class="modal-body">
                 <div class="row px-2">
                     <label for="diagnosis-select-container-{{$record->id}}" class="col-form-label">Select Diagnosis to Add</label>
-                    <select id="diagnosis-select-container-{{$record->id}}" class="form-control form-control-sm" style="width: 100%;">
-                        <option></option>
-                        @if($patient->visitingRecords()->exists())
-                            @foreach ($patient->visitingRecords()->latest()->get() as $value)
-                                <option value="{{$value->assessment}}">{{ $value->assessment }}</option>
-                            @endforeach
-                        @endif
-                    </select>
+
+                    <input class="form-control form-control-sm" style="width: 100%;" type="text" name="diagnosisInput" id="diagnosis-{{$record->id}}" oninput="this.value = this.value.toUpperCase()" autocomplete="off">
+<div class="suggestions" id="diagnosis-suggestions"></div>
+<div id="diagnosis-error" style="display: none; color: red;"></div>
+
+                   <!--<select id="diagnosis-select-container-{{$record->id}}" class="form-control form-control-sm" style="width: 100%;">-->
+                   <!--     <option></option>-->
+                   <!--     @if($patient->visitingRecords()->exists())-->
+                   <!--         @foreach ($patient->visitingRecords()->latest()->get() as $value)-->
+                   <!--             <option value="{{$value->assessment}}">{{ $value->assessment }}</option>-->
+                   <!--         @endforeach-->
+                   <!--     @endif-->
+                   <!-- </select> -->
+                    
                     <span class="error invalid-feedback text-center" id="diagnosis-error-select-{{$record->id}}"></span>
                 </div>
             </div>
@@ -428,14 +434,20 @@
             <div class="modal-body">
                 <div class="row px-2">
                     <label for="remarks-select-container-{{$record->id}}" class="col-form-label">Select Remarks to Add</label>
-                    <select id="remarks-select-container-{{$record->id}}" class="form-control form-control-sm" style="width: 100%;">
-                        <option></option>
-                        @if($patient->visitingRecords()->exists())
-                            @foreach ($patient->visitingRecords()->latest()->get() as $value)
-                                <option value="{{$value->remarks}}">{{ $value->remarks }}</option>
-                            @endforeach
-                        @endif
-                    </select>
+                    <input class="form-control form-control-sm" style="width: 100%;" type="text" name="remarksInput" id="remarks-{{$record->id}}" oninput="this.value = this.value.toUpperCase()" autocomplete="off">
+                    <div class="remarks_data" id="remarks-suggestions"></div>
+                    <div id="remarks-error" style="display: none; color: red;"></div>
+                    
+    
+ 
+                    <!--<select id="remarks-select-container-{{$record->id}}" class="form-control form-control-sm" style="width: 100%;">-->
+                    <!--    <option></option>-->
+                    <!--    @if($patient->visitingRecords()->exists())-->
+                    <!--        @foreach ($patient->visitingRecords()->latest()->get() as $value)-->
+                    <!--            <option value="{{$value->remarks}}">{{ $value->remarks }}</option>-->
+                    <!--        @endforeach-->
+                    <!--    @endif-->
+                    <!--</select> -->
                     <span class="error invalid-feedback text-center" id="remarks-error-select-{{$record->id}}"></span>
                 </div>
             </div>
@@ -452,3 +464,94 @@
         </div>
     </div>
 </div>
+<script>
+    // Convert the entire collection of diagnosis and remarks to JavaScript variables
+    const diagnosisItems = @json($items->pluck('name'));
+    const remarksItems = @json($items1->pluck('name'));
+
+    // Function to process rows and display data in the table
+    function populateRows(dataType, cellClass, previousItems) {
+        document.querySelectorAll('tr').forEach((row, index) => {
+            if (index === 0) return; // Skip the header
+
+            const jsonData = previousItems[index - 1]; // Adjust index for header row
+            if (jsonData) {
+                try {
+                    const dataArray = JSON.parse(jsonData);
+                    const cell = row.querySelector(cellClass);
+                    if (cell) {
+                        cell.innerHTML = Array.isArray(dataArray) ? dataArray.join('<br>') : jsonData;
+                    } else {
+                        console.warn(`No element with class '${cellClass}' found in row ${index}`);
+                    }
+                } catch (e) {
+                    console.error('Error parsing JSON:', e);
+                }
+            } else {
+                console.warn(`No data found for row ${index}`);
+            }
+        });
+    }
+
+    // Process diagnosis and remarks rows
+    populateRows('diagnosis', '.diagnosis-cell', diagnosisItems);
+    populateRows('remarks', '.remarks-cell', remarksItems);
+
+    // Get unique inputs for autocomplete suggestions
+    const uniqueDiagnosisItems = [...new Set(diagnosisItems.flatMap(diagnosis => {
+        try {
+            return JSON.parse(diagnosis);
+        } catch {
+            return [];
+        }
+    }))];
+
+    const uniqueRemarksItems = [...new Set(remarksItems.flatMap(remark => {
+        try {
+            return JSON.parse(remark);
+        } catch {
+            return [];
+        }
+    }))];
+
+    // Function to show suggestions
+    function displaySuggestions(inputField, suggestionsDiv, uniqueInputs) {
+    suggestionsDiv.innerHTML = ''; // Clear previous suggestions
+    const value = inputField.value.trim();
+    if (!value) return;
+
+    const filteredInputs = uniqueInputs.filter(input => input.toLowerCase().includes(value.toLowerCase()));
+
+    if (filteredInputs.length > 0) {
+        // If there are filtered inputs, display them
+        filteredInputs.forEach(input => {
+            const suggestionItem = document.createElement('div');
+            suggestionItem.className = 'suggestion-item';
+            suggestionItem.textContent = input;
+
+            suggestionItem.addEventListener('click', () => {
+                inputField.value = input;
+                suggestionsDiv.innerHTML = ''; // Clear suggestions
+            });
+
+            suggestionsDiv.appendChild(suggestionItem);
+        });
+    } else {
+        // If no results found, show the "No results" message
+        const noResultsMessage = document.createElement('div');
+        noResultsMessage.className = 'suggestion-item no-results';
+        noResultsMessage.textContent = 'No results found. Could you please input in the references?';
+        suggestionsDiv.appendChild(noResultsMessage);
+    }
+}
+
+
+    // Add event listeners for input fields
+    document.getElementById('diagnosis-{{$record->id}}').addEventListener('input', function() {
+        displaySuggestions(this, document.getElementById('diagnosis-suggestions'), uniqueDiagnosisItems);
+    });
+
+    document.getElementById('remarks-{{$record->id}}').addEventListener('input', function() {
+        displaySuggestions(this, document.getElementById('remarks-suggestions'), uniqueRemarksItems);
+    });
+</script>

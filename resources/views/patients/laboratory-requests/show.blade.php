@@ -73,7 +73,7 @@
                                             <i class="fas fa-print mx-2"></i>
                                             {{ $record->request_number }}
                                         </td>
-                                        <td>{{ $record->diagnostic_date->format('m/d/Y') }}</td>
+                                        <td>{{ $record->diagnostic_date }}</td>
                                         <td class="text-center">
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="View Record" type="button" class="btn btn-primary btn-sm" 
                                             onclick="@can('view', $record) viewRequestModal({{$record->id}}) @else noAccess() @endcan">
@@ -104,18 +104,128 @@
     </div>
 </div>
 
+<a id="billing-link" class="d-none" href="{{ route('billings.view', $patient) }}"></a>
+<a id="prescription-link" class="d-none" href="{{ route('prescriptions.view', $patient) }}"></a>
+
+
 @endsection
 
-@section('scripts')
-
+<style>
+    .line-container {
+         /* Center the text and line container */
+        margin: 10px 0;    /* Vertical spacing around the line */
+        position: relative; /* Position context for the line */
+    }
+    
+    .custom-line {
+        display: inline-block; /* Treat the line as an inline-block to allow text centering */
+        position: relative;    /* Position context for the text overlay */
+        background-color: #212529; /* Line color */
+        color: white;     
+        width: 100%;
+        padding: 10px 10px 10px 0;
+        font-weight: bold;      /* Text color */
+        padding: 10px;        /* Padding to increase the area of the line */
+        margin: 0;            /* Remove default margin */
+    }
+    
+    .custom-line::before {
+        content: '';           /* Create an empty pseudo-element */
+        display: block;        /* Make the pseudo-element a block-level element */
+        height: 2px;           /* Line thickness */
+        background-color: #212529; /* Line color */
+        width: 100%;           /* Full width of the container */
+        position: absolute;    /* Position relative to the .custom-line */
+        top: 50%;              /* Center the line vertically */
+        left: 0;               /* Align with the left edge */
+        z-index: -1;           /* Place the line behind the text */
+    }
+    .button-grid {
+        display: grid;               /* Use grid layout */
+        grid-template-columns: repeat(2, 1fr); /* Create a 2-column layout */
+        gap: 10px;                   /* Spacing between buttons */
+        justify-content: center;     /* Center the grid within its container */
+        margin: 20px;                /* Margin around the grid container */
+    }
+    
+    .custom-button {
+        background-color: #295F98; /* Background color */
+        color: white;              /* Text color */
+        padding: 10px 20px;        /* Padding inside the button */
+        text-decoration: none;     /* Remove underline from links */
+        border-radius: 5px;        /* Rounded corners */
+        font-size: 14px;           /* Font size */
+        text-align: center;        /* Center text horizontally */
+        display: block;            /* Make button a block-level element */
+        border: 1px solid #295F98; /* Border matching the background color */
+        transition: background-color 0.3s; /* Smooth transition for hover effect */
+    }
+    
+    .custom-button:hover {
+        background-color: #ffffff; /* Darker background color on hover */
+    }
+    </style>
 @if (session('status') === 'saved')
 <script type="module">
-    $(function() {
-        Toast.fire({
-            icon: 'success',
-            text: 'New laboratory request has been saved!'
-        })
-    })
+    Swal.fire({
+       title: 'Billing ,Laboratory or Prescription',
+       text: 'Shall we bill the patient now or Go to Laboratory or Prescriptions ?',
+        icon: 'question',
+        showConfirmButton: false, // Hide default confirm button
+        allowOutsideClick: false,
+        focusCancel: false,
+        footer: `
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; text-align: center;">
+
+  <a href="{{ session()->has('patient') ? route('billings.view', session('patient')) : route('billings.index') }}"
+                   id="billing-button"
+                   class="custom-button"
+                   style="background-color: #28a745; color: white; margin: 5px;padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                   Billing
+                </a>
+                  <a href="{{ session()->has('patient') ? route('prescriptions.view', session('patient')) : route('prescriptions.index') }}"
+                   id="billing-button"
+                   class="custom-button"
+                   style="background-color: #007bff; color: white; margin: 5px;padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                  Prescription
+                </a>
+                    <a href="{{ session()->has('patient') ? route('laboratory_records.view', session('patient')) : route('laboratory_records.index') }}"
+                   id="billing-button"
+                   class="custom-button"
+                   style="background-color: 295F98; color: white; margin: 5px;padding: 10px 8px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                Lab Record
+                </a>
+
+                <button onclick="$('#laboratory-request-document-{{$laboratoryRequest->id}}').print()" 
+                       class="btn btn-secondary">
+                    <i class="fas fa-print px-1"></i>
+                    Print
+                </button>
+                 
+                  <a href=""
+                   id="close-button"
+                   class="custom-button"
+                   style="background-color: #EE4E4E; color: white; margin: 5px; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                   Close
+                </a>
+            </div>
+        `,
+    }).then(() => {
+        // Optionally handle any additional logic after the Swal dialog
+        setTimeout(() => {
+            const footer = document.querySelector('#swal2-footer');
+            if (footer) {
+                footer.addEventListener('click', (event) => {
+                    const target = event.target;
+                    if (target.id === 'close-button') {
+                        // Redirect to the specified route
+                    
+                    }
+                    // Optionally handle other button clicks if needed
+                });
+            }
+        }, 100); // Ensure SweetAlert2 is fully rendered
+    });
 </script>
 @elseif (session('status') === 'updated')
 <script type="module">
@@ -170,6 +280,10 @@
             responsive: true,
             order: [],
             columnDefs: [{ orderable: false, targets: 2,}]
+        })
+
+        $('#edit-packages-modal').on('hidden.bs.modal', () => {
+            $('#new-laboratory-request-modal').css('z-index', '1050')
         })
     })
 
@@ -227,6 +341,10 @@
             changeYear: true,
             changeMonth: true,
         })
+        
+        $(`#edit-packages-modal-${recordId}`).on('hidden.bs.modal', () => {
+            $(`#edit-laboratory-request-modal-${recordId}`).css('z-index', '1050')
+        })
     }
 
     function deleteRequestModal(recordId) {
@@ -247,6 +365,230 @@
         })
     }
 
+    function editPackages() {
+        $('#edit-packages-modal').modal('show')
+        $('#new-laboratory-request-modal').css('z-index', '1040')
+    }
+
+    function editUpdatePackages(recordId) {
+        $(`#edit-packages-modal-${recordId}`).modal('show')
+        $(`#edit-laboratory-request-modal-${recordId}`).css('z-index', '1040')
+    }
+
+    function showAddButton(select) {
+        const btn = $('#add-package-item-btn')
+        let input = document.querySelector(`#${select.value}`)
+        let items = []
+        if(select.value !== '') {
+            btn.css('display', 'inline-block')
+            $('#item-count').text('0')
+            $('#input-container .form-inline').remove()
+            if(input.value !== '') {
+                items = JSON.parse(input.value)
+            }
+            if(items) {
+                items.forEach(item => {
+                    addInputItem('existing', item)
+                })
+            }
+        } else {
+            btn.css('display', 'none')
+        }
+    }
+
+    function showUpdateAddButton(select, recordId) {
+        const btn = $(`#add-package-item-btn-${recordId}`)
+        let input = document.querySelector(`#${select.value}-${recordId}`)
+        let items = []
+        if(select.value !== '') {
+            btn.css('display', 'inline-block')
+            $(`#item-count-${recordId}`).text('0')
+            $(`#input-container-${recordId} .form-inline`).remove()
+            if(input.value !== '') {
+                items = JSON.parse(input.value)
+            }
+            if(items) {
+                items.forEach(item => {
+                    addUpdateInputItem(recordId, 'existing', item)
+                })
+            }
+        } else {
+            btn.css('display', 'none')
+        }
+    }
+
+    function applyPackage() {
+    const selectElem = document.querySelector('#package-selection');
+    const selectedPackage = selectElem.value;  // e.g., 'package-a', 'package-b', etc.
+
+    @foreach($status as $record)
+        if (selectedPackage === 'package-{{$record->status}}') {
+            // Convert the names to JSON and set the value for the selected package
+            const packageInput = document.querySelector(`#package-{{$record->status}}`);
+            if (packageInput) {
+                // Assuming $record->name is a string or array, make sure you handle it correctly
+                packageInput.value = JSON.stringify([@json($record->name)]);
+            }
+
+            // Prepare the text for display
+            let names = @json($record->name); // Get the names as an array or string
+            let itemsText = Array.isArray(names) ? names.join(', ') : names;
+
+            // Set the inner text with the formatted names for the corresponding package
+            const packageLabel = document.querySelector(`#for-package-{{$record->status}}`);
+            if (packageLabel) {
+                packageLabel.innerText = `(${itemsText})`;
+            }
+        }
+    @endforeach
+
+    // Hide the modal after applying the package
+    $('#edit-packages-modal').modal('hide');
+}
+
+function applyUpdatePackage(recordId) {
+    let items = [];
+    const selectElem = document.querySelector(`#package-selection-${recordId}`);
+    const itemsInput = document.querySelectorAll(`#input-container-${recordId} input`);
+    let finalText = '';
+
+    // Collect all item values into the `items` array
+    itemsInput.forEach(item => {
+        items.push(item.value);
+    });
+
+    // Loop through each status record
+    @foreach($status as $record)
+        if(selectElem.value === 'package-{{$record->status}}') {
+            // Update the value of the selected package input
+            document.querySelector(`#package-{{$record->status}}-${recordId}`).value = JSON.stringify(items);
+
+            // Update the label for the selected package
+            const packageLabel = document.querySelector(`#for-package-{{$record->status}}-${recordId}`);
+
+            if (packageLabel) {
+                // Begin the text with a parenthesis
+                packageLabel.innerText = '(';
+
+                // Append each item to the label
+                items.forEach(item => {
+                    packageLabel.innerText += ` ${item},`;
+                });
+
+                // Remove the trailing comma and close the parenthesis
+                finalText = packageLabel.innerText.slice(0, -1);
+                packageLabel.innerText = `${finalText} )`;
+            }
+        }
+    @endforeach
+
+    // Close the modal after applying the update
+    $(`#edit-packages-modal-${recordId}`).modal('hide');
+}
+
+    function addInputItem(condition, itemValue) {
+        const container = document.querySelector('#input-container')
+        //const spanCount = document.querySelector('#item-count')
+        const count = container.childElementCount
+
+        const row = document.createElement('div')
+        row.setAttribute('class', 'form-inline align-items-center px-3')
+
+        const label = document.createElement('label')
+        label.setAttribute('class', 'col-form-label mr-2')
+
+        const inputElem = document.createElement('input')
+        inputElem.setAttribute('type', 'text')
+        inputElem.setAttribute('class', 'form-control form-control-sm mr-2')
+        if(condition) {
+            inputElem.setAttribute('value', itemValue)
+        }
+
+        const deleteBtn = document.createElement('button')
+        deleteBtn.setAttribute('type', 'button')
+        deleteBtn.setAttribute('class', 'btn btn-sm btn-danger')
+        deleteBtn.setAttribute('onclick', 'deleteItem(this)')
+
+        const icon = document.createElement('i')
+        icon.setAttribute('class', 'fas fa-trash')
+
+        deleteBtn.appendChild(icon)
+        row.appendChild(label)
+        row.appendChild(inputElem)
+        row.appendChild(deleteBtn)
+        container.appendChild(row)
+
+        const labels = document.querySelectorAll('#input-container label')
+        const inputs = document.querySelectorAll('#input-container input')
+        labels.forEach((element, index) => {
+            element.innerText = `Item ${index+1}`
+            element.setAttribute('for', `item${index + 1}`)
+            inputs[index].id = `item${index + 1}`
+        })
+    }
+
+    function addUpdateInputItem(recordId, condition, itemValue) {
+        const container = document.querySelector(`#input-container-${recordId}`)
+        const count = container.childElementCount
+
+        const row = document.createElement('div')
+        row.setAttribute('class', 'form-inline align-items-center px-3')
+
+        const label = document.createElement('label')
+        label.setAttribute('class', 'col-form-label mr-2')
+
+        const inputElem = document.createElement('input')
+        inputElem.setAttribute('type', 'text')
+        inputElem.setAttribute('class', 'form-control form-control-sm mr-2')
+        if(condition) {
+            inputElem.setAttribute('value', itemValue)
+        }
+
+        const deleteBtn = document.createElement('button')
+        deleteBtn.setAttribute('type', 'button')
+        deleteBtn.setAttribute('class', 'btn btn-sm btn-danger')
+        deleteBtn.setAttribute('onclick', `deleteUpdateItem(this, ${recordId})`)
+
+        const icon = document.createElement('i')
+        icon.setAttribute('class', 'fas fa-trash')
+
+        deleteBtn.appendChild(icon)
+        row.appendChild(label)
+        row.appendChild(inputElem)
+        row.appendChild(deleteBtn)
+        container.appendChild(row)
+
+        const labels = document.querySelectorAll(`#input-container-${recordId} label`)
+        const inputs = document.querySelectorAll(`#input-container-${recordId} input`)
+        labels.forEach((element, index) => {
+            element.innerText = `Item ${index+1}`
+            element.setAttribute('for', `item${index + 1}-${recordId}`)
+            inputs[index].id = `item${index + 1}-${recordId}`
+        })
+    }
+
+    function deleteItem(item) {
+        item.parentElement.remove()
+        const labels = document.querySelectorAll('#input-container label')
+        const inputs = document.querySelectorAll('#input-container input')
+        labels.forEach((element, index) => {
+            element.innerText = `Item ${index+1}`
+            element.setAttribute('for', `item${index + 1}`)
+            inputs[index].id = `item${index + 1}`
+        })
+    }
+
+    function deleteUpdateItem(item, recordId) {
+        item.parentElement.remove()
+        const labels = document.querySelectorAll(`#input-container-${recordId} label`)
+        const inputs = document.querySelectorAll(`#input-container-${recordId} input`)
+        labels.forEach((element, index) => {
+            element.innerText = `Item ${index+1}`
+            element.setAttribute('for', `item${index + 1}-${recordId}`)
+            inputs[index].id = `item${index + 1}-${recordId}`
+        })
+    }
+
     function setInputValue() {
         let hematologyArray = []
         let chemistryArray = {}
@@ -254,6 +596,7 @@
         let renalFunctionArray = []
         let urineExamArray = []
         let instructionString = ''
+        let packages = {}
         
         const hematologyCheckbox =  document.querySelectorAll('#hematology input')
         const hematologyInput = document.querySelector('#hematology-input')
@@ -267,6 +610,14 @@
         const urineExamInput = document.querySelector('#urine-exam-input')
         const instructionCheckbox = document.querySelectorAll('#instruction input')
         const instructionInput = document.querySelector('#instruction-input')
+        const packagesCheckbox = document.querySelectorAll('#packages-fieldset input')
+        const packagesInput = document.querySelector('#packages-input')
+
+        packagesCheckbox.forEach(element => {
+            if(element.checked) {
+                packages[element.id] = JSON.parse(element.value)
+            }
+        })
 
         hematologyCheckbox.forEach(element => {
             if(element.checked) {
@@ -320,6 +671,7 @@
             }
         })
 
+        packagesInput.value = JSON.stringify(packages)
         hematologyInput.value = JSON.stringify(hematologyArray)
         chemistryInput.value = JSON.stringify(chemistryArray)
         imagingInput.value = JSON.stringify(imagingArray)
@@ -335,6 +687,7 @@
         let renalFunctionArray = []
         let urineExamArray = []
         let instructionString = ''
+        let packages = {}
         
         const hematologyCheckbox =  document.querySelectorAll(`#hematology-${recordId} input`)
         const hematologyInput = document.querySelector(`#hematology-input-${recordId}`)
@@ -348,6 +701,14 @@
         const urineExamInput = document.querySelector(`#urine-exam-input-${recordId}`)
         const instructionCheckbox = document.querySelectorAll(`#instruction-${recordId} input`)
         const instructionInput = document.querySelector(`#instruction-input-${recordId}`)
+        const packagesCheckbox = document.querySelectorAll(`#packages-fieldset-${recordId} input`)
+        const packagesInput = document.querySelector(`#packages-input-${recordId}`)
+
+        packagesCheckbox.forEach(element => {
+            if(element.checked) {
+                packages[element.id.replace(`-${recordId}`, '')] = JSON.parse(element.value)
+            }
+        })
 
         hematologyCheckbox.forEach(element => {
             if(element.checked) {
@@ -401,6 +762,7 @@
             }
         })
 
+        packagesInput.value = JSON.stringify(packages)
         hematologyInput.value = JSON.stringify(hematologyArray)
         chemistryInput.value = JSON.stringify(chemistryArray)
         imagingInput.value = JSON.stringify(imagingArray)
@@ -538,4 +900,4 @@
 
     
 </script>
-@endsection
+

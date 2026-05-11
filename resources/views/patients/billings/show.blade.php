@@ -79,19 +79,19 @@
                                         <td>{{ $record->clinic }}</td>
                                         <td>{{ $record->attending_physician }}</td>
                                         <td class="text-center">
-                                            <button data-toggle="tooltip" data-placement="bottom" data-title="View Record" type="button" class="btn btn-primary btn-sm" 
+                                            <button data-toggle="tooltip" data-placement="bottom" data-title="View Record" type="button"  class="btn btn-primary btn-sm" 
                                             onclick="@can('view', $record) viewRecordModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-eye"></i>
                                             </button>
                                             @can('view', $record) @include('patients.billings.view') @endcan
 
-                                            <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button" class="btn btn-success btn-sm" 
+                                            <button data-toggle="tooltip" data-placement="bottom" data-title="Edit Record" type="button"  class="btn btn-success btn-sm" 
                                             onclick="@can('update', $record) editRecordModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-edit"></i>
                                             </button>
                                             @can('update', $record) @include('patients.billings.edit') @endcan
 
-                                            <button data-toggle="tooltip" data-placement="bottom" data-title="Delete Record" type="button" class="btn btn-danger btn-sm" 
+                                            <button data-toggle="tooltip" data-placement="bottom" data-title="Delete Record" type="button"  class="btn btn-danger btn-sm" 
                                             onclick="@can('delete', $record) deleteRecordModal({{$record->id}}) @else noAccess() @endcan">
                                                 <i class="fas fa-trash"></i>
                                             </button>
@@ -624,6 +624,7 @@
                         currentCell = newRow.insertCell(-1)
                         currentCell.id = `description_${rowNumber}`
                         currentCell.innerText = element.description
+                           currentCell.style.width = '30%';
 
                         let qtyInput = document.createElement('input')
                         qtyInput.type = 'text'
@@ -632,23 +633,26 @@
                         qtyInput.setAttribute('class', 'form-control form-control-sm')
                         qtyInput.setAttribute('oninput', `quantityInput(${rowNumber})`)
                         qtyInput.value = 1
+                     
 
                         currentCell = newRow.insertCell(-1)
                         currentCell.classList.add('col-1')
                         currentCell.appendChild(qtyInput)
+                        
 
                         let amountInput = document.createElement('input')
                         amountInput.type = 'text'
                         amountInput.id = `amount_${rowNumber}`
                         amountInput.setAttribute('style', 'text-align: right;')
-                        amountInput.setAttribute('class', 'form-control form-control-sm col-12')
+                        amountInput.setAttribute('class', 'form-control form-control-sm col-11')
                         amountInput.setAttribute('readonly', '')
                         amountInput.placeholder = element.amount
                         amountInput.value = formatter.format(element.amount)
 
                         currentCell = newRow.insertCell(-1)
-                        currentCell.classList.add('col-3')
+                        currentCell.classList.add('col-1')
                         currentCell.appendChild(amountInput)
+                    
                         
                         let minusIcon = document.createElement('i')
                         minusIcon.setAttribute('class', 'fas fa-minus')
@@ -669,6 +673,7 @@
                         plusBtn.setAttribute('class', 'btn btn-sm btn-secondary mr-1')
                         plusBtn.setAttribute('title', 'Increase Quantity')
                         plusBtn.appendChild(plusIcon)
+                     
 
                         let deleteIcon = document.createElement('i')
                         deleteIcon.setAttribute('class', 'fas fa-trash')
@@ -992,7 +997,7 @@
 
     //adding diagnosis for new billing record
     function addDiagnosis() {
-        const selectedInput = document.querySelector('#diagnosis-select-container')
+        const selectedInput = document.querySelector('#diagnosis')
 
         if(selectedInput.value == '') {
             document.querySelector('#diagnosis-error-select').innerText = 'Please select a diagnosis to add'
@@ -1022,7 +1027,7 @@
 
     //adding remarks for new billing record
     function addRemarks() {
-        const selectedInput = document.querySelector('#remarks-select-container')
+        const selectedInput = document.querySelector('#remarks')
 
         if(selectedInput.value == '') {
             document.querySelector('#remarks-error-select').innerText = 'Please select a remarks to add'
@@ -1592,7 +1597,7 @@
 
     //adding diagnosis for editing billing record
     function editAddDiagnosis(recordId) {
-        const selectedInput = document.querySelector(`#diagnosis-select-container-${recordId}`)
+        const selectedInput = document.querySelector(`#diagnosis-${recordId}`)
 
         if(selectedInput.value == '') {
             document.querySelector(`#diagnosis-error-select-${recordId}`).innerText = 'Please select a diagnosis to add'
@@ -1605,13 +1610,13 @@
 
             $(`#add-diagnosis-${recordId}`).modal('hide')
 
-            $(`#diagnosis-select-container-${recordId}`).val(null).trigger('change');
+            // $(`diagnosis-${$record->id}`).val(null).trigger('change');
         }
     }
 
     //adding remarks for editing billing record
     function editAddRemarks(recordId) {
-        const selectedInput = document.querySelector(`#remarks-select-container-${recordId}`)
+        const selectedInput = document.querySelector(`#remarks-${recordId}`)
 
         if(selectedInput.value == '') {
             document.querySelector(`#remarks-error-select-${recordId}`).innerText = 'Please select a remarks to add'
@@ -1624,7 +1629,7 @@
 
             $(`#add-remarks-${recordId}`).modal('hide')
 
-            $(`#remarks-select-container-${recordId}`).val(null).trigger('change');
+            $(`#remarks-${recordId}`).val(null).trigger('change');
         }
     }
 

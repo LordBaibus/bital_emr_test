@@ -30,8 +30,35 @@
                 <form id="new-laboratory-request-form" method="POST" action="{{ route('laboratory_requests.save') }}">
                     @csrf
 
+                    <div class="row px-3 mb-3" id="packages-fieldset">
+                        <div class="col-12 d-flex">
+                            <span class="font-weight-bold text-uppercase">PACKAGES</span>
+                        </div>
+                        @foreach($status as $record)
+                        <div class="col-12">
+                            <fieldset id="package-{{$record->status}}-fieldset">
+                                <div class="form-check ml-4">
+                                    <input class="form-check-input" type="checkbox" 
+                                           value="{{ json_encode([$record->name]) }}" 
+                                           id="package-{{$record->status}}">
+                                    
+                                    <label class="form-check-label" for="package-{{$record->status}}">
+                                        Package {{ strtoupper($record->status) }} 
+                                        <span id="for-package-{{$record->status}}">
+                                            ({{$record->name}})
+                                        </span>
+                                    </label>
+                                </div>
+                            </fieldset>
+                        </div>
+                    @endforeach
+
+                    
+                    </div>
+
                     <div class="row g-2 justify-content-center px-3">
                         <div class="col-4">
+                            
                             <fieldset id="hematology">
                                 <div class="col">
                                     <span class="font-weight-bold text-uppercase">Hematology</span>
@@ -100,7 +127,7 @@
                                     <div class="form-check ml-4">
                                         <input class="form-check-input" type="checkbox" value="" id="chemistry-others" onchange="newChemistryOther()">
                                         <label class="form-check-label" for="chemistry-others">Others, please specify</label>
-                                        <textarea id="chemistry-others-textarea" rows="3" class="d-block" disabled oninput="setNewChemistryOtherValue(this)"></textarea>
+                                        <textarea id="chemistry-others-textarea" rows="3" class="d-block border border-dark" disabled oninput="setNewChemistryOtherValue(this)"></textarea>
                                     </div>
                                 </div>
                             </fieldset>
@@ -161,7 +188,7 @@
                                         <div class="form-check ml-4">
                                             <input class="form-check-input" type="checkbox" value="" id="imaging-studies-others" onchange="newImagingOther()">
                                             <label class="form-check-label" for="imaging-studies-others">Others</label>
-                                            <input id="imaging-studies-others-input" disabled oninput="setNewImagingStudyOtherValue(this)">
+                                            <input id="imaging-studies-others-input" class="border border-dark" disabled oninput="setNewImagingStudyOtherValue(this)">
                                         </div>
                                     </div>
                                 </div>
@@ -226,9 +253,9 @@
                     <div class="row px-4">
                         <span>
                             Please have this test done on/or before 
-                            <input type="text" id="diagnostic-date" name="diagnostic_date">
+                            <input type="text" id="diagnostic-date" name="diagnostic_date" class="border border-dark">
                             at 
-                            <input type="text" id="diagnostic-at" name="diagnostic_at">
+                            <input type="text" id="diagnostic-at" name="diagnostic_at" class="border border-dark">
                         </span>
 
                         <fieldset id="instruction">
@@ -257,9 +284,9 @@
                                     </div>
                                 </fieldset>
                                 <div class="form-check ml-4">
-                                    <input class="form-check-input" type="checkbox" value="" id="instructions-others" onclick="newForInstruction(this)" onchange="newInstructionChecks(this)">
+                                    <input class="form-check-input" type="checkbox" value="" id="instructions-others" onchange="newInstructionChecks(this)">
                                     <label class="form-check-label" for="instructions-others">Others</label>
-                                    <input id="instructions-others-input" disabled class="d-block" oninput="setNewInstructionOtherValue(this)">
+                                    <input id="instructions-others-input" disabled class="d-block border border-dark" oninput="setNewInstructionOtherValue(this)">
                                 </div>
                             </div>
                         </fieldset>
@@ -272,7 +299,7 @@
                     <input type="hidden" name="renal_function_test" id="renal-function-test-input" value="">
                     <input type="hidden" name="urine_exam" id="urine-exam-input" value="">
                     <input type="hidden" name="instruction" id="instruction-input" value="">
-                    
+                    <input type="hidden" name="packages" id="packages-input" value="">
 
                 </form>
             </div>
@@ -280,6 +307,49 @@
                 <button onclick="sendNewLaboratoryRequest()" class="btn btn-success btn-sm">
                     <i class="fas fa-check px-1"></i>
                     Save
+                </button>
+                <button class="btn btn-danger btn-sm" data-dismiss="modal">
+                    <i class="fas fa-times px-1"></i>
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="edit-packages-modal" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-left">
+            <div class="modal-header bg-alphamed px-2 py-1 text-white align-items-center">
+                <h5 class="modal-title">Edit Packages</h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true" class="mr-1">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group row">
+                    <label for="package-selection" class="col-form-label">Which package do you want to edit ?</label>
+                    <select id="package-selection" class="form-control form-control-sm col-lg-6 col-sm-12" onchange="showAddButton(this)">
+                        <option disabled selected>Select package</option>
+                        <option value="package-a">Package A</option>
+                        <option value="package-b">Package B</option>
+                        <option value="package-c">Package C</option>
+                        <option value="package-d">Package D</option>
+                        <option value="package-e">Package E</option>
+                    </select>
+                    <button type="button" onclick="addInputItem()" class="btn btn-sm btn-primary ml-auto" style="display: none;" id="add-package-item-btn">
+                        Add Item
+                    </button>
+                </div>
+                <span id="item-count" class="d-none">0</span>
+                <div class="row" id="input-container">
+
+                </div>
+            </div>
+            <div class="modal-footer py-1">
+                <button onclick="applyPackage()" class="btn btn-success btn-sm">
+                    <i class="fas fa-check px-1"></i>
+                    Apply Changes
                 </button>
                 <button class="btn btn-danger btn-sm" data-dismiss="modal">
                     <i class="fas fa-times px-1"></i>

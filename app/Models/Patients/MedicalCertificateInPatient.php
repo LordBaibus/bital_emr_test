@@ -15,6 +15,7 @@ class MedicalCertificateInPatient extends Model
         'date_of_admission',
         'date_of_discharge',
         'diagnosis',
+        'confine',
         'operation',
         'remarks',
         'disclaimer',

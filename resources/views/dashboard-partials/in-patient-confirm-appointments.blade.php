@@ -1,7 +1,7 @@
 <div class="modal fade" id="confirm-in-patient-appointments" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content text-left">
-            <div class="modal-header bg-success p-2 text-white align-items-center">
+            <div class="modal-header  p-2 text-white align-items-center" style=" background-color:{{ $owner->background}};">
                 <h5 class="modal-title">Today's In-Patient Appointments</h5>
                 <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true" class="mr-1">&times;</span>

@@ -86,9 +86,9 @@
                 </div>
         
                 <div class="form-group row px-2 col-lg-6 col-sm-12">
-                    <label for="certificate_of_registration" class="col-form-label">Certificate of Registration<span class="text-danger"> *</span></label>
+                    <label for="certificate_of_registration" class="col-form-label">Certificate of Registration</label>
                     <div class="custom-file">
-                        <input type="file" id="certificate_of_registration" name="certificate_of_registration" required class="custom-file-input">
+                        <input type="file" id="certificate_of_registration" name="certificate_of_registration"  class="custom-file-input">
                         <label for="certificate_of_registration" class="custom-file-label">{{$owner?->birForm?->certificate_of_registration ? 'Re-upload your certificate when updating' : 'Upload your BIR form 2303'}}</label>
                     </div>
                     @if ($errors->any())

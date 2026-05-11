@@ -45,7 +45,7 @@
                                     </a>
                                     <a class="nav-link text-dark {{ (session('status') === 'bir saved' or session('status') === 'no details') ? 'active' : '' }}" id="vert-tabs-bir-form-tab" data-toggle="pill" 
                                     href="#vert-tabs-bir-form" role="tab" aria-controls="vert-tabs-bir-form" aria-selected="false">
-                                        <b>BIR Form 2303</b>
+                                        <b>BIR Form 2025</b>
                                     </a>
                                     <a class="nav-link text-dark" id="vert-tabs-social-media-tab" data-toggle="pill" 
                                     href="#vert-tabs-social-media" role="tab" aria-controls="vert-tabs-social-media" aria-selected="true">
@@ -97,6 +97,8 @@
             '#date_of_validity',
             '#philhealth_date_of_issuance',
             '#philhealth_date_of_validity',
+            '#ptr_date_of_issuance',
+            '#ptr_date_of_validity',
             '#s2_date_of_issuance',
             '#s2_date_of_validity'
         ].toString() ).datepicker({
@@ -107,6 +109,45 @@
     })
 </script>
 
+<style>
+    .fc .fc-daygrid-day.fc-day-today {
+    background-color: #e7d2cc;
+}
+
+.form-control:focus:not(#login-form .form-control) {
+    outline: 3px solid #80bdff;
+}
+
+.billing-catalog.active {
+    background-color: #343a40 !important;
+}
+
+.billing-catalog:hover {
+    color: white !important;
+    background-color: #343a40 !important;
+}
+
+.nav-tabs .nav-item.show .nav-link, .nav-tabs .nav-link.active {
+    color: white !important;
+    background-color: #848482 !important;
+}
+
+.nav-tabs.flex-column {
+    box-shadow: 4px 0 0 #848482;;
+}
+
+.fc-header-toolbar {
+    display: none !important;
+}
+
+.card-out-patient, .card-collection {
+    border: 2px solid #848482;;
+}
+
+.card-in-patient {
+    border: 2px solid rgba(0, 0, 0, 0.52);
+}
+    </style>
 <script>
 
     function saveDetailsForm() {
@@ -117,12 +158,12 @@
         const clinicFields = document.querySelectorAll('#clinic-col input')
         const scheduleFields = document.querySelectorAll('#schedule-col input')
         const roomNumberFields = document.querySelectorAll('#room-number-col input')
-        const logoFields = document.querySelectorAll('#logo-col input')
+        // const logoFields = document.querySelectorAll('#logo-col input')
 
         const clinicInput = document.querySelector('#clinic-input')
         const scheduleInput = document.querySelector('#schedule-input')
         const roomNumberInput = document.querySelector('#room-number-input')
-        const logoInput = document.querySelector('#logo-input')
+        // const logoInput = document.querySelector('#logo-input')
 
         const dt = new DataTransfer()
 
@@ -130,13 +171,13 @@
             clinicData.push(element.value)
             scheduleData.push(scheduleFields[index].value)
             roomNumberData.push(roomNumberFields[index].value)
-            const [file] = logoFields[index].files 
-            if (file) {
-                dt.items.add(file)
-            }
+            // const [file] = logoFields[index].files 
+            // if (file) {
+            //     dt.items.add(file)
+            // }
         })
 
-        logoInput.files = dt.files
+        // logoInput.files = dt.files
 
         clinicInput.value = JSON.stringify(clinicData)
         scheduleInput.value = JSON.stringify(scheduleData)
@@ -201,12 +242,12 @@
         roomNumberElement.setAttribute('required', '')
         roomNumberElement.setAttribute('placeholder', 'Room Number')
 
-        const logoLastChild = document.querySelector('#logo-col').lastElementChild
-        const logoElement = document.createElement('input')
-        logoElement.setAttribute('type', 'file')
-        logoElement.id = 'logo' + (parseInt(clinicId) + 1)
-        logoElement.setAttribute('class', 'form-control mb-1')
-        logoElement.setAttribute('required', '')
+        // const logoLastChild = document.querySelector('#logo-col').lastElementChild
+        // const logoElement = document.createElement('input')
+        // logoElement.setAttribute('type', 'file')
+        // logoElement.id = 'logo' + (parseInt(clinicId) + 1)
+        // logoElement.setAttribute('class', 'form-control mb-1')
+        // logoElement.setAttribute('required', '')
 
         // const logoLabel = document.createElement('label')
         // logoLabel.setAttribute('class', 'custom-file-label')
@@ -223,7 +264,7 @@
             insertAfter(clinicLastChild, clinicElement)
             insertAfter(scheduleLastChild, scheduleElement)
             insertAfter(roomNumberLastChild, roomNumberElement)
-            insertAfter(logoLastChild, logoElement)
+            // insertAfter(logoLastChild, logoElement)
         }
     }
 

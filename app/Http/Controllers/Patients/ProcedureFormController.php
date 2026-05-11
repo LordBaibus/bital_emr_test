@@ -6,8 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\ProcedureFormRequest;
 use App\Models\Patients\Patient;
 use App\Models\Patients\ProcedureForm;
+use App\Models\References\Diagnosis;
+use App\Models\References\Medications;
 use App\Models\Setting;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class ProcedureFormController extends Controller
 {
@@ -16,7 +19,7 @@ class ProcedureFormController extends Controller
      */
     public function index()
     {
-        $patients = Patient::latest()->get();
+        $patients = Patient::all()->unique('full_name');
         return view('patients.procedure-forms.index', compact('patients'));
     }
 
@@ -64,10 +67,17 @@ class ProcedureFormController extends Controller
      * Display the specified resource.
      */
     public function show(Patient $patient)
+    
     {
+        $procedure = DB::table('procedure_forms')
+        ->orderBy('id', 'desc') // Sort by 'id' in descending order
+        ->first(); // Retrieve the first record from the sorted results
+        $items = Diagnosis::all();
+        $items1 = Medications::all();
         $settings = Setting::first();
         $procedureForms = $patient->procedureForms()->latest()->get();
-        return view('patients.procedure-forms.show', compact('procedureForms', 'patient', 'settings'));
+        return view('patients.procedure-forms.show', compact('procedureForms','procedure', 'items','items1', 'patient', 'settings'));
+       
     }
 
     /**

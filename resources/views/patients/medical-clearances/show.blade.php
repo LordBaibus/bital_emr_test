@@ -77,7 +77,9 @@
                                         </td>
                                         <td>{{ $record->date_of_clearance->format('m/d/Y') }}</td>
                                         <td>{{ $record->symptoms }}</td>
-                                        <td>{{ $record->diagnosis }}</td>
+                                        <td style="width: 50%; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+                                            {{ $record->diagnosis }}
+                                        </td>
                                         <td class="text-center">
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="View Record" type="button" class="btn btn-primary btn-sm" 
                                             onclick="@can('view', $record) viewMedicalClearanceModal({{$record->id}}) @else noAccess() @endcan">
@@ -108,6 +110,9 @@
     </div>
 </div>
 
+<a id="billing-link" class="d-none" href="{{ route('billings.view', $patient) }}"></a>
+<a id="prescription-link" class="d-none" href="{{ route('prescriptions.view', $patient) }}"></a>
+
 @endsection
 
 @section('scripts')
@@ -115,12 +120,52 @@
 
 @if (session('status') === 'saved')
 <script type="module">
-    $(function() {
-        Toast.fire({
-            icon: 'success',
-            text: 'New medical clearance has been saved!'
-        })
-    })
+    Swal.fire({
+        title: 'Billing, Laboratory or Prescription',
+        text: 'Shall we bill the patient now or go to Laboratory or Prescriptions?',
+        icon: 'question',
+        showConfirmButton: false, // Hide default confirm button
+        allowOutsideClick: false,
+        footer: `
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+                <a href="{{ session()->has('patient') ? route('billings.view', session('patient')) : route('billings.index') }}"
+                   id="billing-button"
+                   class="custom-button"
+                   style="background-color: #28a745; color: white; margin: 1px; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                   Billing
+                </a>
+                <a href="{{ session()->has('patient') ? route('prescriptions.view', session('patient')) : route('prescriptions.index') }}"
+                   id="prescription-button"
+                   class="custom-button"
+                   style="background-color: #007bff; color: white; margin: 1px; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                   Prescription
+                </a>
+                <button onclick="$('#medical-clearance-document-{{$clearance->id}}').print()" 
+                        style="background-color: #295F98; color: white; margin: 1px; padding: 10px 8px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                    <i class="fas fa-print px-1"></i>
+                    Print
+                </button>
+               <a href=""
+                   id="close-button"
+                   class="custom-button"
+                   style="background-color: #EE4E4E; color: white; margin: 5px; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                   Close
+                </a>
+          
+            </div>
+        `,
+    }).then(() => {
+        // Handle button clicks within the footer
+        document.querySelector('#swal2-footer').addEventListener('click', (event) => {
+            const target = event.target;
+            if (target.id === 'close-button') {
+                // Redirect to the previous page or a specific route
+                window.history.back(); // This will take the user back to the previous page
+                // Alternatively, you can use:
+                // window.location.href = 'YOUR_DESIRED_ROUTE'; // Replace with the route you want to redirect to
+            }
+        });
+    });
 </script>
 @elseif (session('status') === 'updated')
 <script type="module">
@@ -266,129 +311,79 @@
     }
 
     function addAssessment() {
-        const assessmentSelect = document.querySelector('#visit-record-diagnosis-container')
+        const assessmentSelect = document.querySelector('#diagnosis1')
         let assessmentInput = document.querySelector('#diagnosis')
 
-        assessmentInput.value += assessmentSelect.value
+        assessmentInput.value += `${assessmentSelect.value}; `
+
     }
 
     function addUpdateAssessment(recordId) {
-        const assessmentSelect = document.querySelector(`#visit-record-diagnosis-container-${recordId}`)
+        const assessmentSelect = document.querySelector(`#diagnosis1-${recordId}`)
         let assessmentInput = document.querySelector(`#diagnosis_${recordId}`)
 
-        assessmentInput.value += assessmentSelect.value
+        assessmentInput.value += `${assessmentSelect.value}; `
     }
 
-    function setValue() {
-        let recommendationString = ''
+    function setValue(index) {
+    let selectedValues = [];
 
-        const firstInputCheckbox = document.querySelector('#first')
-        const secondInputCheckbox = document.querySelector('#second')
+    // Select all checkboxes with ID starting with 'first_'
+    const checkboxes = document.querySelectorAll('input[id^="first_"]'); 
 
-        const firstInputCheckboxFieldset = document.querySelectorAll('#first-fieldset input')
-        const secondInputCheckboxFieldset = document.querySelectorAll('#second-fieldset input')
-
-        if(firstInputCheckbox.checked) {
-            recommendationString += firstInputCheckbox.value
-            firstInputCheckboxFieldset.forEach(element => {
-                if (element.checked) {
-                    recommendationString += ', ' + element.value
-                }
-            });
+    checkboxes.forEach((checkbox) => {
+        if (checkbox.checked) {
+            selectedValues.push(checkbox.value);  // Add the value to the array if checked
         }
+    });
 
-        if(secondInputCheckbox.checked) {
-            recommendationString += ', ' + secondInputCheckbox.value
-            secondInputCheckboxFieldset.forEach(element => {
-                if (element.checked) {
-                    recommendationString += ', ' + element.value
-                }
-            });
-        }
-
-        document.querySelector('#recommendation-input').value = recommendationString
+    // If no checkboxes are selected, set the input to null or empty string
+    if (selectedValues.length === 0) {
+        document.querySelector('#recommendation-input').value = 'null,';  // Empty the input field
+    } else {
+        // Otherwise, set the input field to the selected values as a comma-separated string
+        document.querySelector('#recommendation-input').value = selectedValues.join(', ');
     }
 
-    function setUpdateValue(recordId) {
-        let recommendationString = ''
+    // Debugging: log the selected values
+    console.log("Selected Values: ", selectedValues);
+}
 
-        const firstUpdateInputCheckbox = document.querySelector(`#first_${recordId}`)
-        const secondUpdateInputCheckbox = document.querySelector(`#second_${recordId}`)
+function setUpdateValue(recordId) {
+    let recommendationString = [];  // Initialize an empty array to store selected values
 
-        const firstUpdateInputCheckboxFieldset = document.querySelectorAll(`#first-fieldset-${recordId} input`)
-        const secondUpdateInputCheckboxFieldset = document.querySelectorAll(`#second-fieldset-${recordId} input`)
+    // Select all checkboxes with ID starting with 'first_' and matching the recordId
+    const firstUpdateInputCheckboxes = document.querySelectorAll(`input[id^="first_${recordId}"]`);
 
-        if(firstUpdateInputCheckbox.checked) {
-            recommendationString += firstUpdateInputCheckbox.value
-            firstUpdateInputCheckboxFieldset.forEach(element => {
-                if (element.checked) {
-                    recommendationString += ', ' + element.value
-                }
-            });
+    // Loop through all the checkboxes and check if they are checked
+    firstUpdateInputCheckboxes.forEach(checkbox => {
+        const checkboxValue = checkbox.value;  // Get the value of the checkbox (e.g., "Option A")
+        const isChecked = checkbox.checked;    // Check if the checkbox is checked
+
+        // If the checkbox is checked, add its value to the recommendationString array
+        if (isChecked) {
+            recommendationString.push(checkboxValue);  // Add the value to the array
         }
 
-        if(secondUpdateInputCheckbox.checked) {
-            recommendationString += ', ' + secondUpdateInputCheckbox.value
-            secondUpdateInputCheckboxFieldset.forEach(element => {
-                if (element.checked) {
-                    recommendationString += ', ' + element.value
-                }
-            });
-        }
+        // For debugging, log the checkbox value and whether it is checked
+        console.log(`Checkbox Value: ${checkboxValue}`);
+        console.log(`Is Checked: ${isChecked}`);
+    });
 
-        document.querySelector(`#recommendation-input-${recordId}`).value = recommendationString
+    // If no checkboxes are selected, set the value to an empty string or null
+    if (recommendationString.length === 0) {
+        document.querySelector(`#recommendation-input-${recordId}`).value = 'null,';  // Empty string or null
+    } else {
+        // Join the selected values as a comma-separated string
+        const recommendationStringJoined = recommendationString.join(', ');
+
+        // Update the recommendation input field with the recommendationString
+        document.querySelector(`#recommendation-input-${recordId}`).value = recommendationStringJoined;
     }
 
-    function firstCheckbox() {
-        if(document.querySelector('#first').checked) {
-            document.querySelector('#first-fieldset').toggleAttribute('disabled')
-        } else {
-            document.querySelector('#first-fieldset').toggleAttribute('disabled')
-            document.querySelectorAll('#first-fieldset input').forEach(element => {
-                if(element.checked) {
-                    element.checked  = false
-                }
-            })
-        }
-    }
+    // For debugging: log the final recommendation string
+    console.log("Recommendation String: ", recommendationString.join(', '));
+}
 
-    function secondCheckbox() {
-        if(document.querySelector('#second').checked) {
-            document.querySelector('#second-fieldset').toggleAttribute('disabled')
-        } else {
-            document.querySelector('#second-fieldset').toggleAttribute('disabled')
-            document.querySelectorAll('#second-fieldset input').forEach(element => {
-                if(element.checked) {
-                    element.checked  = false
-                }
-            })
-        }
-    }
-
-    function firstUpdateCheckbox(recordId) {
-        if(document.querySelector(`#first_${recordId}`).checked) {
-            document.querySelector(`#first-fieldset-${recordId}`).toggleAttribute('disabled')
-        } else {
-            document.querySelector(`#first-fieldset-${recordId}`).toggleAttribute('disabled')
-            document.querySelectorAll(`#first-fieldset-${recordId} input`).forEach(element => {
-                if(element.checked) {
-                    element.checked = false
-                }
-            })
-        }
-    }
-
-    function secondUpdateCheckbox(recordId) {
-        if(document.querySelector(`#second_${recordId}`).checked) {
-            document.querySelector(`#second-fieldset-${recordId}`).toggleAttribute('disabled')
-        } else {
-            document.querySelector(`#second-fieldset-${recordId}`).toggleAttribute('disabled')
-            document.querySelectorAll(`#second-fieldset-${recordId} input`).forEach(element => {
-                if(element.checked) {
-                    element.checked = false
-                }
-            })
-        }
-    }
 </script>
 @endsection

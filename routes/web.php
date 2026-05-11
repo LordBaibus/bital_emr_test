@@ -15,14 +15,23 @@ use App\Http\Controllers\Patients\PatientController;
 use App\Http\Controllers\Patients\PrescriptionController;
 use App\Http\Controllers\Patients\ProcedureFormController;
 use App\Http\Controllers\Patients\ReferralFormController;
+use App\Http\Controllers\Patients\TabulatedRecordController;
 use App\Http\Controllers\Patients\VisitingRecordController;
 use App\Http\Controllers\RecordsManagerController;
+use App\Http\Controllers\References\ClearanceController;
+use App\Http\Controllers\References\DiagnosisController;
 use App\Http\Controllers\References\GoodController;
+use App\Http\Controllers\References\LaboratoryController;
+use App\Http\Controllers\References\MedicationsController;
+use App\Http\Controllers\References\RemarksController;
+use App\Http\Controllers\References\RemarksmedicationController;
 use App\Http\Controllers\References\ServiceController;
+use App\Http\Controllers\References\TabulatedController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\Users\OwnerProfileController;
 use App\Http\Controllers\Users\UserController;
 use App\Http\Controllers\Users\RoleController;
+use App\Http\Requests\Patients\TabulatedRequest;
 use App\Models\Patients\AdmittingOrder;
 use App\Models\Patients\Appointment;
 use App\Models\Patients\Billing;
@@ -39,8 +48,16 @@ use App\Models\Patients\OperativeTechnique;
 use App\Models\Patients\Prescription;
 use App\Models\Patients\ProcedureForm;
 use App\Models\Patients\ReferralForm;
+use App\Models\Patients\TabulatedRecord;
+use App\Models\References\Clearance;
+use App\Models\References\Diagnosis;
 use App\Models\References\Good;
+use App\Models\References\Laboratory;
+use App\Models\References\Medications;
+use App\Models\References\Remarks;
+use App\Models\References\Remarksmedication;
 use App\Models\References\Service;
+use App\Models\References\Tabulated;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
@@ -60,19 +77,39 @@ Route::middleware('auth')->group(function(){
 
     //Patient Information routes
     Route::prefix('patients')->group(function() {
-        //general information routes
+        // General information routes
         Route::controller(PatientController::class)->group(function() {
             Route::get('index', 'index')->name('patients.index');
             Route::get('create', 'create')->name('patients.create');
+            Route::get('create_visiting', 'create_visiting')->name('patients.create_visiting');
             Route::post('save', 'store')->name('patients.save');
             Route::get('edit/{patient}', 'edit')->name('patients.edit');
+            Route::get('view/{patient}', 'show')->name('patients.view');
             Route::put('update/{patient}', 'update')->name('patients.update');
             Route::delete('delete/{patient}', 'destroy')->name('patients.delete');
-            
-            //route to set selected and remove selected patient in session 
+            Route::delete('delete/{visitingRecord}', 'destroy')->can('delete', 'visitingRecord')->name('visiting_records.delete');
+    
+            // Route to set selected and remove selected patient in session 
             Route::get('/select-patient/{patient}', 'select')->name('patients.select');
             Route::get('/remove-patient', 'remove')->name('patients.remove');
         });
+    
+        // Visiting record routes
+        Route::controller(VisitingRecordController::class)->group(function() {
+            Route::delete('delete-record/{visitingRecord}', 'destroy')->name('visiting_records.destroy');
+            // Add other routes for visiting records if needed
+        });
+
+        Route::prefix('tabulated-record')->group(function() {
+            Route::controller(TabulatedRecordController::class)->group(function() {
+                Route::get('index', 'index')->name('tabulated_record.index');
+                Route::get('view/{patient}', 'show')->name('tabulated_record.view');
+                Route::post('save', 'store')->can('create', TabulatedRecord::class)->name('tabulated_record.save');
+                Route::put('update/{tabulated}', 'update')->can('update', 'tabulated')->name('tabulated_record.update');
+                Route::delete('delete/{tabulated}', 'destroy')->can('delete', 'tabulated')->name('tabulated_record.delete');
+            });
+        });
+
 
         //Visiting Records routes
         Route::prefix('visiting-records')->group(function() {
@@ -224,6 +261,8 @@ Route::middleware('auth')->group(function(){
         Route::prefix('appointments')->group(function() {
             Route::controller(AppointmentController::class)->group(function() {
                 Route::get('index', 'index')->name('appointments.index');
+                Route::get('out-patients', 'index')->name('appointments.out_patients');
+                Route::get('in-patients', 'index')->name('appointments.in_patients');
                 Route::get('view/{patient}', 'show')->name('appointments.view');
                 Route::post('save', 'store')->can('create', Appointment::class)->name('appointments.save');
                 Route::put('update/{appointment}', 'update')->can('update', 'appointment')->name('appointments.update');
@@ -255,6 +294,74 @@ Route::middleware('auth')->group(function(){
                 Route::post('save', 'store')->can('create', Good::class)->name('goods.save');
                 Route::put('update/{good}', 'update')->can('update', 'good')->name('goods.update');
                 Route::delete('delete/{good}', 'destroy')->can('delete', 'good')->name('goods.delete');
+            });
+        });
+
+        Route::prefix('medications')->group(function() {
+            Route::controller(MedicationsController::class)->group(function() {
+                Route::get('index', 'index')->name('medications.index');
+                Route::get('view/{patient}', 'show')->name('medications.view');
+                Route::post('save', 'store')->can('create', Medications::class)->name('medications.save');
+                Route::put('update/{medications}', 'update')->can('update', 'medications')->name('medications.update');
+                Route::delete('delete/{medications}', 'destroy')->can('delete', 'medications')->name('medications.delete');
+            });
+        });
+        
+        Route::prefix('remarks')->group(function() {
+            Route::controller(RemarksController::class)->group(function() {
+                Route::get('index', 'index')->name('remarks.index');
+                Route::get('view/{patient}', 'show')->name('remarks.view');
+                Route::post('save', 'store')->can('create', Remarks::class)->name('remarks.save');
+                Route::put('update/{remarks}', 'update')->can('update', 'remarks')->name('remarks.update');
+                Route::delete('delete/{remarks}', 'destroy')->can('delete', 'remarks')->name('remarks.delete');
+            });
+        });
+
+        Route::prefix('remarkmedication')->group(function() {
+            Route::controller(RemarksmedicationController::class)->group(function() {
+                Route::get('index', 'index')->name('remarkmedication.index');
+                Route::get('view/{patient}', 'show')->name('remarksmedication.view');
+                Route::post('save', 'store')->can('create', Remarksmedication::class)->name('remarksmedication.save');
+                Route::put('update/{remarksmedication}', 'update')->can('update', 'remarksmedication')->name('remarksmedication.update');
+                Route::delete('delete/{remarksmedication}', 'destroy')->can('delete', 'remarksmedication')->name('remarksmedication.delete');
+            });
+        });
+        Route::prefix('diagnosis')->group(function() {
+            Route::controller(DiagnosisController::class)->group(function() {
+                Route::get('index', 'index')->name('diagnosis.index');
+                Route::get('view/{patient}', 'show')->name('diagnosis.view');
+                Route::post('save', 'store')->can('create', Diagnosis::class)->name('diagnosis.save');
+                Route::put('update/{diagnosis}', 'update')->can('update', 'diagnosis')->name('diagnosis.update');
+                Route::delete('delete/{diagnosis}', 'destroy')->can('delete', 'diagnosis')->name('diagnosis.delete');
+            });
+        });
+        Route::prefix('clearance')->group(function() {
+            Route::controller(ClearanceController::class)->group(function() {
+                Route::get('index', 'index')->name('clearance.index');
+                Route::get('view/{patient}', 'show')->name('clearance.view');
+                Route::post('save', 'store')->can('create', Clearance::class)->name('clearance.save');
+                Route::put('update/{clearance}', 'update')->can('update', 'clearance')->name('clearance.update');
+                Route::delete('delete/{clearance}', 'destroy')->can('delete', 'clearance')->name('clearance.delete');
+            });
+        });
+
+ 
+        Route::prefix('laboratory-packages')->group(function() {
+            Route::controller(LaboratoryController::class)->group(function() {
+                Route::get('index', 'index')->name('laboratory-packages.index');
+                Route::get('view/{patient}', 'show')->name('laboratory-packages.view');
+                Route::post('save', 'store')->can('create', Laboratory::class)->name('laboratory-packages.save');
+                Route::put('update/{laboratory}', 'update')->can('update', 'laboratory-packages')->name('laboratory-packages.update');
+                Route::delete('delete/{laboratory}', 'destroy')->can('delete', 'laboratory-packages')->name('laboratory-packages.delete');
+            });
+        });
+        Route::prefix('tabulated-list')->group(function() {
+            Route::controller(TabulatedController::class)->group(function() {
+                Route::get('index', 'index')->name('tabulated-list.index');
+                Route::get('view/{patient}', 'show')->name('tabulated-list.view');
+                Route::post('save', 'store')->can('create', Tabulated::class)->name('tabulated-list.save');
+                Route::put('update/{tabulated}', 'update')->can('update', 'tabulated-list')->name('tabulated-list.update');
+                Route::delete('delete/{tabulated}', 'destroy')->can('delete', 'tabulated-list')->name('tabulated-list.delete');
             });
         });
     });

@@ -6,8 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\MedicalCertificateOutPatientRequest;
 use App\Models\Patients\MedicalCertificateOutPatient;
 use App\Models\Patients\Patient;
+use App\Models\References\Diagnosis;
+use App\Models\References\Remarks;
+use App\Models\References\Remarksmedication;
 use App\Models\Setting;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class MedicalCertificateOutPatientController extends Controller
 {
@@ -16,7 +20,8 @@ class MedicalCertificateOutPatientController extends Controller
      */
     public function index()
     {
-        $patients = Patient::latest()->get();
+        $patients = Patient::all()->unique('full_name');
+  
         return view('patients.medical-certificates.out-patients.index', compact('patients'));
     }
 
@@ -48,11 +53,19 @@ class MedicalCertificateOutPatientController extends Controller
      * Display the specified resource.
      */
     public function show(Patient $patient)
+    
     {
+        $medical = DB::table('medical_certificate_out_patients')
+        ->orderBy('id', 'desc') // Sort by 'id' in descending order
+        ->first(); // Retrieve the first record from the sorted results
+        $items = Diagnosis::all();
+        $items1 = Remarksmedication::all();
         $settings = Setting::first();
         $medicalCertificates = $patient->medicalCertificateOutPatients()->latest()->get();
-        return view('patients.medical-certificates.out-patients.show', compact('medicalCertificates', 'patient', 'settings'));
+        return view('patients.medical-certificates.out-patients.show', compact('medicalCertificates','items','items1','medical', 'patient', 'settings'));
     }
+
+
 
     /**
      * Update the specified resource in storage.

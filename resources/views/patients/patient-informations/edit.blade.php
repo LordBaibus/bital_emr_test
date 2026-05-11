@@ -6,7 +6,7 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-sm-6">
-                <h3 class="m-0 p-0 font-weight-bold"><i class="fas fa-users px-2"></i>{{ __('Patient General Information') }}</h3>
+                <h3 class="m-0 p-0 font-weight-bold"><i class="fas fa-users px-2"></i>{{ __('Patient Information') }}</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">
@@ -36,7 +36,7 @@
             <div class="col-lg-12">
                 <div class="card card-outline card-alphamed">
                     <div class="card-header py-2">
-                        <span class="font-weight-bold"><span class="text-success">Edit Patient Record</span> | Add</span>
+                        <span class="font-weight-bold"><span class="text-success">General Information</span></span>
                     </div>
                     <div class="card-body">
                         <form id="edit-patient-form" action="{{ route('patients.update', $patient) }}" method="POST" onsubmit="appendOthers()">
@@ -236,6 +236,7 @@
                                                         @endforeach
                                                         <option @selected($errors->has('update') ? (old('type_of_transaction') === 'HMO') : ($patient->type_of_transaction === 'HMO')) value="HMO">HMO</option>
                                                     </select>
+                                            
                                                     
                                                 </div>
                                             </div>
@@ -376,6 +377,307 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="card card-outline card-alphamed">
+                                <div class="card-header py-2">
+                                    <span class="font-weight-bold"><span class="text-success">Medical Information</span></span>
+                                </div>
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="card">
+                                        <div class="card-header py-1 bg-light">
+                                            <span class="font-weight-bold"><i class="fas fa-list mr-2"></i> Past Medical History</span>
+                                            <div class="fixed-button-container text-right">
+                                                <button onclick="addNewRow()" class="btn btn-primary btn-sm">
+                                                    <i class="fas fa-plus-circle"></i>
+                                                    Add Row
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="card-body py-2">
+                                            <div id="row-container" class="col-sm-12">
+                                                <div class="form-group row mb-1">
+                                               
+                                                   
+                                                        {{-- <input type="text" id="pastmedical" name="pastmedical[0]"  class="form-control @if($errors->has('store')) @error('first_name') is-invalid @enderror @endif" placeholder="Noted" value="{{ $errors->has('update') ? old('company_name') : $patient->company_name }}"> --}}
+                                                      
+                                                        @php
+                                                        // Ensure $data is an array and get the keys
+                                                        $data =  $patient->pastmedical ?? [];
+                                                        $keys = array_keys($data);
+                                                    @endphp
+                                                
+                                                    @foreach ($keys as $index)
+                                                    
+                                                        <tr id="edited_row{{ $loop->iteration }}">
+                                                            <td>
+                                                                <div class=" input-group input-group-sm">
+                                                 
+                                                                <div class="input-group-prepend">
+                                                                    <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                                                                </div>
+                                                            
+                                                                <input type="text" id="pastmedical" name="pastmedical[{{ $loop->iteration }}]"  class="form-control @if($errors->has('store')) @error('first_name') is-invalid @enderror @endif" placeholder="Noted"  value="{{  $patient->pastmedical[$index] }}">
+</div>
+                                                            </td>
+                                                            
+                                                        </tr>
+                                                    @endforeach
+
+                                                     
+                                                    
+                                                   
+                                                </div>
+                                            </div>
+                                        </div>
+                                     
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-header py-1 bg-light">
+                                            <span class="font-weight-bold"><i class="fas fa-list mr-2"></i> Vaccination History</span>
+                                                
+                                            <div class="fixed-button-container text-right">
+                                                <button onclick="addNewRow1()" class="btn btn-primary btn-sm">
+                                                    <i class="fas fa-plus-circle"></i>
+                                                    Add Row
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="card-body py-2">
+                                            <div id="row-container1" class="col-sm-12">
+                                                <div class="form-group row mb-1">
+                                               
+                                                  
+                                                        @php
+                                                        // Ensure $data is an array and get the keys
+                                                        $data =  $patient->vaccination ?? [];
+                                                        $keys = array_keys($data);
+                                                    @endphp
+                                                
+                                                    @foreach ($keys as $index)
+                                                        <tr id="edited_row{{ $loop->iteration }}">
+                                                            <td>
+                                                                <div class=" input-group input-group-sm">
+                                                                    <div class="input-group-prepend">
+                                                                        <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                                                                    </div>
+                                                                <input type="text" id="vaccination" name="vaccination[{{ $loop->iteration }}]"  class="form-control @if($errors->has('store')) @error('first_name') is-invalid @enderror @endif" placeholder="Noted"  value="{{ $errors->has('update') ? old('company_name') : $patient->vaccination[$index] }}">
+                                                            </div>
+                                                            </td>
+                                                            
+                                                        </tr>
+                                                    @endforeach
+                                                     
+                                               
+                                                   
+                                                </div>
+                                            </div>
+                                        </div>
+                                     
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-header py-1 bg-light">
+                                            <span class="font-weight-bold"><i class="fas fa-list mr-2"></i> Medication History</span>
+                                       
+
+                                                 
+                                                <div class="fixed-button-container text-right">
+                                                    <button onclick="addNewRow2()" class="btn btn-primary btn-sm">
+                                                        <i class="fas fa-plus-circle"></i>
+                                                        Add Row
+                                                    </button>
+                                                </div>
+                                        </div>
+                                        <div class="card-body py-2">
+                                            <div id="row-container2" class="col-sm-12">
+                                                <div class="form-group row mb-1">
+                                               
+                                                  
+                                                        
+                                                        @php
+                                                        // Ensure $data is an array and get the keys
+                                                        $data =  $patient->drug ?? [];
+                                                        $keys = array_keys($data);
+                                                    @endphp
+                                              
+                                                    @foreach ($keys as $index)
+                                                        <tr id="edited_row{{ $loop->iteration }}">
+                                                            <td>
+                                                                <div class=" input-group input-group-sm">
+                                                                    <div class="input-group-prepend">
+                                                                        <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                                                                    </div>
+                                                                <input type="text" id="drug" name="drug[{{ $loop->iteration }}]"  class="form-control @if($errors->has('store')) @error('first_name') is-invalid @enderror @endif" placeholder="Noted"  value="{{ $errors->has('update') ? old('company_name') : $patient->drug[$index] }}">
+                                                                <div class="input-group-prepend">
+                                                                    <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                                                                </div>
+                                                                <input type="text" id="dosage" name="dosage[{{ $loop->iteration }}]"  class="form-control @if($errors->has('store')) @error('first_name') is-invalid @enderror @endif" placeholder="Noted"  value="{{ $errors->has('update') ? old('company_name') : $patient->dosage[$index] }}">
+                                                            </div>
+                                                            </td>
+                                                            
+                                                        </tr>
+                                                    @endforeach
+                                                      
+                                           
+                                                    </div>
+                                                   
+                                                </div>
+                                            </div>
+                                     
+                                     
+                                    </div>
+                                </div>
+                                
+                                <div class="col-lg-6">
+                                    <div class="card">
+                                        <div class="card-header py-1 bg-light">
+                                            <span class="font-weight-bold"><i class="fas fa-list mr-2"></i> Medical Exposure</span>
+                                                <div class="fixed-button-container text-right">
+                                                    <button onclick="addNewRow3()" class="btn btn-primary btn-sm">
+                                                        <i class="fas fa-plus-circle"></i>
+                                                        Add Row
+                                                    </button>
+                                                </div>
+                                        </div>
+                                        <div class="card-body py-2">
+                                            <div id="row-container3" class="col-sm-12">
+                                                <div class="form-group row mb-1">
+                                               
+                                                 
+                                                        {{-- <input type="text" id="medical" name="medical[0]"  class="form-control @if($errors->has('store')) @error('first_name') is-invalid @enderror @endif" placeholder="Noted"  value="{{ $errors->has('update') ? old('company_name') : $patient->company_name }}"> --}}
+                                                        {{-- <input type="text" id="medicalexposure" name="medicalexposure" required class="form-control @if($errors->has('store')) @error('first_name') is-invalid @enderror @endif" placeholder="Noted" value="{{ $errors->has('store') ? old('first_name') : '' }}"> --}}
+                                                        @php
+                                                        // Ensure $data is an array and get the keys
+                                                        $data =  $patient->medical ?? [];
+                                                        $keys = array_keys($data);
+                                                    @endphp
+                                                
+                                                    @foreach ($keys as $index)
+                                                        <tr id="edited_row{{ $loop->iteration }}">
+                                                            <td>
+                                                                <div class=" input-group input-group-sm">
+                                                                    <div class="input-group-prepend">
+                                                                        <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                                                                    </div>
+                                                                <input type="text" id="medical" name="medical[{{ $loop->iteration }}]"  class="form-control @if($errors->has('store')) @error('first_name') is-invalid @enderror @endif" placeholder="Noted"  value="{{ $errors->has('update') ? old('company_name') : $patient->medical[$index] }}">
+                                                            </div>
+                                                            </td>
+                                                            
+                                                        </tr>
+                                                    @endforeach
+                                                   
+                                                   
+                                                </div>
+                                            </div>
+                                        </div>
+                                     
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-header py-1 bg-light">
+                                            <span class="font-weight-bold"><i class="fas fa-list mr-2"></i> OB/GYN History</span>
+                                     
+                                                <div class="fixed-button-container text-right">
+                                                    <button onclick="addNewRow4()" class="btn btn-primary btn-sm">
+                                                        <i class="fas fa-plus-circle"></i>
+                                                        Add Row
+                                                    </button>
+                                                </div>
+                                        </div>
+                                        <div class="card-body py-2">
+                                            <div id="row-container4" class="col-sm-12">
+                                                <div class="form-group row mb-1">
+                                               
+                                            
+                                                      
+                                                        @php
+                                                        // Ensure $data is an array and get the keys
+                                                        $data =  $patient->obgyn ?? [];
+                                                        $keys = array_keys($data);
+                                                    @endphp
+                                                
+                                                    @foreach ($keys as $index)
+                                                        <tr id="edited_row{{ $loop->iteration }}">
+                                                            <td>
+                                                                <div class=" input-group input-group-sm">
+                                                                    <div class="input-group-prepend">
+                                                                        <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                                                                    </div>
+                                                                <input type="text" id="obgyn" name="obgyn[{{ $loop->iteration }}]"  class="form-control @if($errors->has('store')) @error('first_name') is-invalid @enderror @endif" placeholder="Noted"  value="{{ $errors->has('update') ? old('company_name') : $patient->obgyn[$index] }}">
+                                                            </div>
+                                                            </td>
+                                                            
+                                                        </tr>
+                                                    @endforeach
+                                                   
+                                                   
+                                                </div>
+                                            </div>
+                                        </div>
+                                     
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-header py-1 bg-light">
+                                            <span class="font-weight-bold"><i class="fas fa-list mr-2"></i> Others</span>
+                                        
+
+                                                <div class="fixed-button-container text-right">
+                                                    <button onclick="addNewRow5()" class="btn btn-primary btn-sm">
+                                                        <i class="fas fa-plus-circle"></i>
+                                                        Add Row
+                                                    </button>
+                                                </div>
+                                        </div>
+                                        <div class="card-body py-2">
+                                            <div id="row-container5" class="col-sm-12">
+                                                <div class="form-group row mb-1">
+                                               
+                                                        {{-- <input type="text" id="others" name="others" required class="form-control @if($errors->has('store')) @error('first_name') is-invalid @enderror @endif" placeholder="Noted" value="{{ $errors->has('store') ? old('first_name') : '' }}"> --}}
+                                                        
+                                                        <tbody>
+                                                
+                                                            @php
+                                                                // Ensure $data is an array and get the keys
+                                                                $data =  $patient->others ?? [];
+                                                                $keys = array_keys($data);
+                                                            @endphp
+                                                        
+                                                            @foreach ($keys as $index)
+                                                                <tr id="edited_row{{ $loop->iteration }}">
+                                                                    <td>
+                                                                        <div class=" input-group input-group-sm">
+                                                                            <div class="input-group-prepend">
+                                                                                <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                                                                            </div>
+                                                                        <input type="text" id="others" name="others[{{ $loop->iteration }}]"  class="form-control @if($errors->has('store')) @error('first_name') is-invalid @enderror @endif" placeholder="Noted"  value="{{ $errors->has('update') ? old('company_name') : $patient->others[$index] }}">
+     
+                                                                    </div>
+                                                                    </td>
+                                                                    
+                                                                </tr>
+                                                            @endforeach
+                                                        </tbody>
+                                                   
+                                                   
+                                                </div>
+                                            </div>
+                                        </div>
+                                     
+                                    </div>
+
+                                    
+                                </div>
+                               
+                                </div>
+                                
+
+
+
+
+                                </div>
+                               
+                            
+                            
+
+                            <input type="hidden" name="previousUrl" value="{{ url()->previous() }}">
 
                         </form>
                     </div>
@@ -396,6 +698,209 @@
     </div>
 </div>
 @endsection {{-- / content section --}}
+<style>
+
+    .fixed-button-container {
+        position: relative; /* Ensure it's relative to its normal position */
+        margin-top: -21px; /* Adjust as needed for desktop */
+      
+    }
+    
+    
+    @media (max-width: 1200px) {
+        .fixed-button-container {
+            margin-top: -20px; /* Adjust for medium-sized screens */
+    
+        }
+        .form-control{
+        width: 90px;
+    }
+    }
+    
+    @media (max-width: 992px) {
+        .fixed-button-container {
+            margin-top: -20px; /* Adjust for medium-sized screens */
+           
+        }
+    
+    }
+    
+    @media (max-width: 768px) {
+        .fixed-button-container {
+            margin-top: 0; 
+            height: 20px;/* Remove negative margin on smaller screens */
+            margin-left: -30px; /* Remove left margin on smaller screens */
+            position: absolute; /* Use absolute positioning if needed */
+            width: 100%; /* Make button container full width */
+            margin-top: -10px; /* Adjust for medium-sized screens */
+            text-align: center; /* Center the button */
+        }
+        .btn-group-sm>.btn, .btn-sm {
+        padding: .25rem .5rem;
+        font-size: .875rem;
+        line-height: 1.5;
+        border-radius: .2rem;
+        margin-top: -43px; 
+        margin-left: 10px;
+    }
+      
+    }
+    
+    @media (max-width: 576px) {
+        .fixed-button-container {
+            font-size: 12px; /* Adjust font size for very small screens */
+        }
+    
+    }
+    </style>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        // Initialize row index counter
+        let rowIndex = 1;
+    
+        function addNewRow() {
+            // Get the container where new rows will be added
+            const container = document.getElementById('row-container');
+    
+            // Create a new div element to hold the new row
+            const newRow = document.createElement('div');
+            newRow.classList.add('form-group', 'row', 'mb-1');
+            newRow.innerHTML = `
+                <div class="input-group input-group-sm">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                    </div>
+                    <input type="text" id="pastmedical" name="pastmedical[${rowIndex}]" required class="form-control" placeholder="Noted">
+                </div>
+            `;
+    
+            // Append the new row to the container
+            container.appendChild(newRow);
+    
+            // Increment the row index for the next addition
+            rowIndex++;
+        }
+        function addNewRow1() {
+            // Get the container where new rows will be added
+            const container = document.getElementById('row-container1');
+    
+            // Create a new div element to hold the new row
+            const newRow = document.createElement('div');
+            newRow.classList.add('form-group', 'row', 'mb-1');
+            newRow.innerHTML = `
+                <div class="input-group input-group-sm">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                    </div>
+                    <input type="text" id="vaccination" name="vaccination[${rowIndex}]" required class="form-control" placeholder="Noted">
+                </div>
+            `;
+    
+            // Append the new row to the container
+            container.appendChild(newRow);
+    
+            // Increment the row index for the next addition
+            rowIndex++;
+        }
+        function addNewRow2() {
+            // Get the container where new rows will be added
+            const container = document.getElementById('row-container2');
+    
+            // Create a new div element to hold the new row
+            const newRow = document.createElement('div');
+            newRow.classList.add('form-group', 'row', 'mb-1');
+            newRow.innerHTML = `
+                <div class="input-group input-group-sm">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                    </div>
+                    <input type="text" id="drug" name="drug[${rowIndex}]" required class="form-control" placeholder="Drug">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                    </div>
+                    <input type="text" id="dosage" name="dosage[${rowIndex}]" required class="form-control" placeholder="Dosage">
+                </div>
+            `;
+    
+            // Append the new row to the container
+            container.appendChild(newRow);
+    
+            // Increment the row index for the next addition
+            rowIndex++;
+        }
+        function addNewRow3() {
+            // Get the container where new rows will be added
+            const container = document.getElementById('row-container3');
+    
+            // Create a new div element to hold the new row
+            const newRow = document.createElement('div');
+            newRow.classList.add('form-group', 'row', 'mb-1');
+            newRow.innerHTML = `
+                <div class="input-group input-group-sm">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                    </div>
+                    <input type="text" id="medical" name="medical[${rowIndex}]" required class="form-control" placeholder="Noted">
+                   
+                </div>
+            `;
+    
+            // Append the new row to the container
+            container.appendChild(newRow);
+    
+            // Increment the row index for the next addition
+            rowIndex++;
+        }
+      
+        function addNewRow4() {
+            // Get the container where new rows will be added
+            const container = document.getElementById('row-container4');
+    
+            // Create a new div element to hold the new row
+            const newRow = document.createElement('div');
+            newRow.classList.add('form-group', 'row', 'mb-1');
+            newRow.innerHTML = `
+                <div class="input-group input-group-sm">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                    </div>
+                    <input type="text" id="obgyn" name="obgyn[${rowIndex}]" required class="form-control" placeholder="Noted">
+                   
+                </div>
+            `;
+    
+            // Append the new row to the container
+            container.appendChild(newRow);
+    
+            // Increment the row index for the next addition
+            rowIndex++;
+        }function addNewRow5() {
+            // Get the container where new rows will be added
+            const container = document.getElementById('row-container5');
+    
+            // Create a new div element to hold the new row
+            const newRow = document.createElement('div');
+            newRow.classList.add('form-group', 'row', 'mb-1');
+            newRow.innerHTML = `
+                <div class="input-group input-group-sm">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                    </div>
+                    <input type="text" id="others" name="others[${rowIndex}]" required class="form-control" placeholder="Noted">
+                   
+                </div>
+            `;
+    
+            // Append the new row to the container
+            container.appendChild(newRow);
+    
+            // Increment the row index for the next addition
+            rowIndex++;
+        }
+    </script>
+
 
 
 @section('scripts')
@@ -408,6 +913,8 @@
         title: "Please fill all invalid inputs!"
     })
 </script>
+
+
 <script>
     let oldInput = `{{ old('type_of_transaction')}}`
     const select = document.querySelector('#type_of_transaction')
@@ -429,10 +936,23 @@
             $('#hmo_option').removeAttr('disabled')
             $('#card_number').removeAttr('disabled')
             $('#hmo_option').focus()
-        } else {
+        }else  if($('#type_of_transaction').val() === 'NC') {
             $('#hmo_option').attr('disabled', 'disabled')
             $('#card_number').attr('disabled', 'disabled')
             $('#hmo_option').val('')
+        }else  if($('#type_of_transaction').val() === 'GCash') {
+            $('#hmo_option').attr('disabled', 'disabled')
+            $('#card_number').attr('disabled', 'disabled')
+            $('#hmo_option').val('')
+        }else  if($('#type_of_transaction').val() === 'Cash') {
+            $('#hmo_option').attr('disabled', 'disabled')
+            $('#card_number').attr('disabled', 'disabled')
+            $('#hmo_option').val('')
+        }
+        else {
+            $('#hmo_option').removeAttr('disabled')
+            $('#card_number').removeAttr('disabled')
+            $('#hmo_option').focus()
         }
     }
     
@@ -445,10 +965,21 @@
 </script>
 
 <script type="module">
-    $(function() {
+    Toast.fire({
+        icon: "error",
+        title: "Please fill all invalid inputs!"
+    })
+</script>
+
+
+
+<script type="module">
+  $(function() {
         $('#birthdate').datepicker({
             changeYear: true,
             changeMonth: true,
+            yearRange: "1922:c", // Start from 1922 to the current year
+            dateFormat: "mm/dd/yy" // Adjust the format to match your placeholder
         })
         const inputField = document.getElementById("mobile")
 

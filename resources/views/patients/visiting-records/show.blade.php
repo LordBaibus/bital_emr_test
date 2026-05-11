@@ -1,5 +1,14 @@
 @extends('layouts.main')
-
+<style>
+    .short-paragraph {
+        display: -webkit-box;
+        -webkit-line-clamp: 2; /* Number of lines to show (adjust as needed) */
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        width: 620px; /* Set a fixed width (adjust as needed) */
+    }
+</style>
 @section('content')
 <div class="content-header p-2">
     <div class="container-fluid">
@@ -76,8 +85,11 @@
                                             {{ $record->visit_number }}
                                         </td>
                                         <td>{{ $record->visit_date->format('m/d/Y') }}</td>
-                                        <td>{{ $record->assessment }}</td>
-                                        <td>{{ $record->remarks }}</td>
+                                        <td style="width: 50%; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+                                            {{ $record->assessment }}
+                                        </td>
+                                      
+                                        <td style="width: 50%; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">{{ $record->remarks }}</td>
                                         <td class="text-center">
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="View Record" type="button" class="btn btn-primary btn-sm" 
                                             onclick="@can('view', $record) viewRecordModal({{$record->id}}) @else noAccess() @endcan">
@@ -109,30 +121,80 @@
 </div>
 
 <a id="billing-link" class="d-none" href="{{ route('billings.view', $patient) }}"></a>
+<a id="prescription-link" class="d-none" href="{{ route('prescriptions.view', $patient) }}"></a>
 
 @endsection
 
 @section('scripts')
 
+
 @if(session()->has('newly-saved'))
 <script type="module">
     Swal.fire({
-        title: 'Billing',
-        text: 'Shall we bill the patient now ?',
+       title: 'Billing ,Laboratory or Prescription',
+       text: 'Shall we bill the patient now or Go to Laboratory or Prescriptions ?',
         icon: 'question',
-        showConfirmButton: true,
-        showCancelButton: true,
-        confirmButtonText: 'Yes',
-        confirmButtonColor: '#28a745',
-        cancelButtonText: 'No',
-        cancelButtonColor: '#dc3545',
+        showConfirmButton: false, // Hide default confirm button
         allowOutsideClick: false,
-        focusCancel: true,
-    }).then((result) => {
-        if (result.isConfirmed) {
-            document.querySelector('#billing-link').click()
-        }
-    })
+        focusCancel: false,
+        footer: `
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+
+  <a href="{{ session()->has('patient') ? route('billings.view', session('patient')) : route('billings.index') }}"
+                   id="billing-button"
+                   class="custom-button"
+                   style="background-color: #28a745; color: white; margin: 1px;padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                   Billing
+                </a>
+                     <a href="{{ session()->has('patient') ? route('prescriptions.view', session('patient')) : route('prescriptions.index') }}"
+                   id="billing-button"
+                   class="custom-button"
+                   style="background-color: #007bff; color: white; margin: 1px;padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                  Prescription
+                </a>
+                    <a href="{{ session()->has('patient') ? route('laboratory_requests.view', session('patient')) : route('laboratory_requests.index') }}"
+                   id="billing-button"
+                   class="custom-button"
+                   style="background-color: 295F98; color: white; margin: 1px;padding: 10px 8px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+               Lab Request
+                </a>
+                    <a href="{{ session()->has('patient') ? route('laboratory_records.view', session('patient')) : route('laboratory_records.index') }}"
+                   id="billing-button"
+                   class="custom-button"
+                   style="background-color: 295F98; color: white; margin: 1px;padding: 10px 8px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                Lab Record
+                </a>
+                
+                 <button onclick="$('#visiting-record-document-{{$visitingRecord->id}}').print()" 
+                       class="btn btn-secondary">
+                    <i class="fas fa-print px-1"></i>
+                    Print
+                </button>
+             
+                  <a href=""
+                   id="close-button"
+                   class="custom-button"
+                   style="background-color: #EE4E4E; color: white; margin: 1px; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                   Close
+                </a>
+            </div>
+        `,
+    }).then(() => {
+        // Optionally handle any additional logic after the Swal dialog
+        setTimeout(() => {
+            const footer = document.querySelector('#swal2-footer');
+            if (footer) {
+                footer.addEventListener('click', (event) => {
+                    const target = event.target;
+                    if (target.id === 'close-button') {
+                        // Redirect to the specified route
+                    
+                    }
+                    // Optionally handle other button clicks if needed
+                });
+            }
+        }, 100); // Ensure SweetAlert2 is fully rendered
+    });
 </script>
 @endif
 
@@ -151,8 +213,8 @@
 @elseif($errors->has('update'))
 <script type="module">
     $(function() {
-        const userId = {{ $errors->first('update')}}
-        $(`#edit-visiting-record-modal-${userId}`).modal('show')
+        const recordId = {{ $errors->first('update')}}
+        $(`#edit-visiting-record-modal-${recordId}`).modal('show')
         
         Toast.fire({
             icon: "error",
@@ -293,6 +355,8 @@
         })
     }
 
+    
+
     function viewRecordModal(recordId) {
         $(`#view-visiting-record-modal-${recordId}`).modal('show')
     }
@@ -372,31 +436,31 @@
     }
 
     function addDiagnosis() {
-        const diagnosis = document.querySelector('#diagnosis-select')
+        const diagnosis = document.querySelector('#diagnosis')
         let assessment = document.querySelector('#assessment')
 
-        assessment.value += diagnosis.value
+        assessment.value += `${diagnosis.value}; `
     }
 
     function addIcd10() {
         const icd10 = document.querySelector('#icd-10-select')
         let assessment = document.querySelector('#assessment')
 
-        assessment.value += icd10.value
+        assessment.value += `${icd10.value}; `
     }
 
     function addUpdateDiagnosis(recordId) {
-        const diagnosis = document.querySelector(`#diagnosis-select-${recordId}`)
+        const diagnosis = document.querySelector(`#diagnosis-${recordId}`)
         let assessment = document.querySelector(`#assessment-${recordId}`)
 
-        assessment.value += diagnosis.value
+        assessment.value += `${diagnosis.value}; `
     }
 
     function addUpdateIcd10(recordId) {
         const icd10 = document.querySelector(`#icd-10-select-${recordId}`)
         let assessment = document.querySelector(`#assessment-${recordId}`)
 
-        assessment.value += icd10.value
+        assessment.value += `${icd10.value}; `
     }
 </script>
 

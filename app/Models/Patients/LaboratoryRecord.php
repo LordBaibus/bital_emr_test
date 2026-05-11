@@ -14,6 +14,7 @@ class LaboratoryRecord extends Model
         'record_number',
         'entry_date',
         'result',
+        'image_rotation',
         'laboratory_image'
     ];
 

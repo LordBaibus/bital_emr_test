@@ -35,6 +35,12 @@ return new class extends Migration
             $table->string('referring_physician')->nullable();
             $table->string('primary_care_physician')->nullable();
             $table->string('referring_institution')->nullable();
+            $table->string('pastmedical')->nullable();
+            $table->string('vaccination')->nullable();
+            $table->string('drug')->nullable();
+            $table->string('dosage')->nullable();
+            $table->string('obgyn')->nullable();
+            $table->string('others')->nullable();
             $table->timestamps();
         });
     }

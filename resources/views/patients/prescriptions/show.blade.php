@@ -112,25 +112,123 @@
 
 @section('scripts')
 
+
+<style>
+    .line-container {
+         /* Center the text and line container */
+        margin: 10px 0;    /* Vertical spacing around the line */
+        position: relative; /* Position context for the line */
+    }
+    
+    .custom-line {
+        display: inline-block; /* Treat the line as an inline-block to allow text centering */
+        position: relative;    /* Position context for the text overlay */
+        background-color: #212529; /* Line color */
+        color: white;     
+        width: 100%;
+        padding: 10px 10px 10px 0;
+        font-weight: bold;      /* Text color */
+        padding: 10px;        /* Padding to increase the area of the line */
+        margin: 0;            /* Remove default margin */
+    }
+    
+    .custom-line::before {
+        content: '';           /* Create an empty pseudo-element */
+        display: block;        /* Make the pseudo-element a block-level element */
+        height: 2px;           /* Line thickness */
+        background-color: #212529; /* Line color */
+        width: 100%;           /* Full width of the container */
+        position: absolute;    /* Position relative to the .custom-line */
+        top: 50%;              /* Center the line vertically */
+        left: 0;               /* Align with the left edge */
+        z-index: -1;           /* Place the line behind the text */
+    }
+    .button-grid {
+        display: grid;               /* Use grid layout */
+        grid-template-columns: repeat(2, 1fr); /* Create a 2-column layout */
+        gap: 10px;                   /* Spacing between buttons */
+        justify-content: center;     /* Center the grid within its container */
+        margin: 20px;                /* Margin around the grid container */
+    }
+    
+    .custom-button {
+        background-color: #295F98; /* Background color */
+        color: white;              /* Text color */
+        padding: 10px 20px;        /* Padding inside the button */
+        text-decoration: none;     /* Remove underline from links */
+        border-radius: 5px;        /* Rounded corners */
+        font-size: 14px;           /* Font size */
+        text-align: center;        /* Center text horizontally */
+        display: block;            /* Make button a block-level element */
+        border: 1px solid #295F98; /* Border matching the background color */
+        transition: background-color 0.3s; /* Smooth transition for hover effect */
+    }
+    
+    .custom-button:hover {
+        background-color: #ffffff; /* Darker background color on hover */
+    }
+    </style>
+
 @if(session()->has('newly-saved'))
 <script type="module">
     Swal.fire({
-        title: 'Billing',
-        text: 'Shall we bill the patient now ?',
+       title: 'Billing ,Laboratory or Prescription',
+       text: 'Shall we bill the patient now or Go to Laboratory or Prescriptions ?',
         icon: 'question',
-        showConfirmButton: true,
-        showCancelButton: true,
-        confirmButtonText: 'Yes',
-        confirmButtonColor: '#28a745',
-        cancelButtonText: 'No',
-        cancelButtonColor: '#dc3545',
+        showConfirmButton: false, // Hide default confirm button
         allowOutsideClick: false,
-        focusCancel: true,
-    }).then((result) => {
-        if (result.isConfirmed) {
-            document.querySelector('#billing-link').click()
-        }
-    })
+        focusCancel: false,
+        footer: `
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+
+  <a href="{{ session()->has('patient') ? route('billings.view', session('patient')) : route('billings.index') }}"
+                   id="billing-button"
+                   class="custom-button"
+                   style="background-color: #28a745; color: white; margin: 5px;padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                   Billing
+                </a>
+                    <a href="{{ session()->has('patient') ? route('laboratory_requests.view', session('patient')) : route('laboratory_requests.index') }}"
+                   id="billing-button"
+                   class="custom-button"
+                   style="background-color: 295F98; color: white; margin: 5px;padding: 10px 8px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+               Lab Request
+                </a>
+                    <a href="{{ session()->has('patient') ? route('laboratory_records.view', session('patient')) : route('laboratory_records.index') }}"
+                   id="billing-button"
+                   class="custom-button"
+                   style="background-color: 295F98; color: white; margin: 5px;padding: 10px 8px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                Lab Record
+                </a>
+                          <button onclick="$('#prescription-document-{{$prescription->id}}').print()" 
+                       class="btn btn-secondary">
+                    <i class="fas fa-print px-1"></i>
+                    Print
+                </button>
+             
+                  <a href=""
+                   id="close-button"
+                   class="custom-button"
+                   style="background-color: #EE4E4E; color: white; margin: 5px; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                   Close
+                </a>
+            </div>
+        `,
+    }).then(() => {
+        // Optionally handle any additional logic after the Swal dialog
+        setTimeout(() => {
+            const footer = document.querySelector('#swal2-footer');
+            if (footer) {
+                footer.addEventListener('click', (event) => {
+                    const target = event.target;
+                    if (target.id === 'close-button') {
+                        // Redirect to the specified route
+                    
+                    }
+                    // Optionally handle other button clicks if needed
+                });
+            }
+        }, 100); // Ensure SweetAlert2 is fully rendered
+    });
 </script>
 @elseif (session('status') === 'updated')
 <script type="module">
@@ -374,6 +472,8 @@
         let pmArray = []
         let bedArray = []
         let remarkArray = []
+        let suggestionArray = []
+        let suggestionsArray = []
 
         const newMeds = document.querySelector('#prescription-table-' + id).querySelectorAll('input[id*="meds"]');
         const newQty = document.querySelector('#prescription-table-' + id).querySelectorAll('input[id*="qty"]');
@@ -382,6 +482,7 @@
         const newPM = document.querySelector('#prescription-table-' + id).querySelectorAll('input[id*="editPM"]');
         const newBedtime = document.querySelector('#prescription-table-' + id).querySelectorAll('input[id*="editBed"]');
         const newRemarks = document.querySelector('#prescription-table-' + id).querySelectorAll('input[id*="editRemarks"]');
+        
 
         newMeds.forEach((element, index) => {
             if(element.value !== '') {
@@ -419,6 +520,7 @@
             } else {
                 remarkArray.push('')
             }
+          
         });
 
         document.querySelector('#input-meds-'+id).value = JSON.stringify(meds)
@@ -430,92 +532,72 @@
         document.querySelector('#input-rems-'+id).value = JSON.stringify(remarkArray)
     }
 
-    let rowNumber = 2;
+    let rowNumber = 5;  // Start with the next available row number
 
-    function addNewRow() {
-        const table = document.querySelector('#prescription-table').getElementsByTagName('tbody')[0]
-        
-        let newRow = table.insertRow(table.rows.length)
-        newRow.setAttribute('id', 'row' + rowNumber)
+function addNewRow(numberOfRows) {
+    const table = document.querySelector('#prescription-table').getElementsByTagName('tbody')[0];
 
-        let icon = document.createElement('i')
-        icon.setAttribute('class', 'fas fa-trash')
+    for (let i = 0; i < numberOfRows; i++) {
+        let newRow = table.insertRow(); // Insert a new row at the end
+        newRow.setAttribute('id', 'row' + rowNumber);
 
-        let medication = document.createElement('input')
-        medication.setAttribute('class', 'form-control form-control-sm')
-        medication.setAttribute('type', 'text')
-        medication.setAttribute('id', `medication${rowNumber}`)
-        medication.setAttribute('oninput', 'this.value = this.value.toUpperCase()')
+    let icon = document.createElement('i');
+    icon.setAttribute('class', 'fas fa-trash');
 
-        let quantity = document.createElement('input')
-        quantity.setAttribute('class', 'form-control form-control-sm')
-        quantity.setAttribute('type', 'text')
-        quantity.setAttribute('id', `quantity${rowNumber}`)
-        quantity.setAttribute('oninput', 'this.value = this.value.toUpperCase()')
-        
-        let am = document.createElement('input')
-        am.setAttribute('class', 'form-control form-control-sm')
-        am.setAttribute('type', 'text')
-        am.setAttribute('id', `am${rowNumber}`)
-        am.setAttribute('oninput', 'this.value = this.value.toUpperCase()')
-        
-        let nn = document.createElement('input')
-        nn.setAttribute('class', 'form-control form-control-sm')
-        nn.setAttribute('type', 'text')
-        nn.setAttribute('id', `nn${rowNumber}`)
-        nn.setAttribute('oninput', 'this.value = this.value.toUpperCase()')
-        
-        let pm = document.createElement('input')
-        pm.setAttribute('class', 'form-control form-control-sm')
-        pm.setAttribute('type', 'text')
-        pm.setAttribute('id', `pm${rowNumber}`)
-        pm.setAttribute('oninput', 'this.value = this.value.toUpperCase()')
+    // Create input and div elements
+    let createInput = (name, id) => {
+        let input = document.createElement('input');
+        input.setAttribute('class', 'form-control form-control-sm');
+        input.setAttribute('type', 'text');
+        input.setAttribute('name', name);
+        input.setAttribute('id', id);
+        input.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
+        input.setAttribute('autocomplete', 'off');
+        return input;
+    };
 
-        let bedtime = document.createElement('input')
-        bedtime.setAttribute('class', 'form-control form-control-sm')
-        bedtime.setAttribute('type', 'text')
-        bedtime.setAttribute('id', `bedtime${rowNumber}`)
-        bedtime.setAttribute('oninput', 'this.value = this.value.toUpperCase()')
-        
-        let remarks = document.createElement('input')
-        remarks.setAttribute('class', 'form-control form-control-sm')
-        remarks.setAttribute('type', 'text')
-        remarks.setAttribute('id', `remarks${rowNumber}`)
-        remarks.setAttribute('oninput', 'this.value = this.value.toUpperCase()')
+    let createDiv = (id) => {
+        let div = document.createElement('div');
+        div.setAttribute('class', 'suggestions');
+        div.setAttribute('id', id);
+        return div;
+    };
 
-        let action = document.createElement('button')
-        action.setAttribute('class', 'btn btn-sm btn-danger')
-        action.setAttribute('type', 'button')
-        action.setAttribute('onclick', `deleteRow('row${rowNumber}')`)
-        action.appendChild(icon);
-        
-        let currentCell = newRow.insertCell(-1)
-        currentCell.appendChild(medication)
+    // Create cells and append elements
+    let cell1 = newRow.insertCell(-1);
+    cell1.appendChild(createInput('medinput', `medication${rowNumber}`));
+    cell1.appendChild(createDiv(`suggestions${rowNumber}`));
 
-        currentCell = newRow.insertCell(-1)
-        currentCell.appendChild(quantity);
+    let cell2 = newRow.insertCell(-1);
+    cell2.appendChild(createInput('qtyinput', `quantity${rowNumber}`));
 
-        currentCell = newRow.insertCell(-1)
-        currentCell.appendChild(am);
+    let cell3 = newRow.insertCell(-1);
+    cell3.appendChild(createInput('aminput', `am${rowNumber}`));
 
-        currentCell = newRow.insertCell(-1)
-        currentCell.appendChild(nn);
+    let cell4 = newRow.insertCell(-1);
+    cell4.appendChild(createInput('nninput', `nn${rowNumber}`));
 
-        currentCell = newRow.insertCell(-1)
-        currentCell.appendChild(pm);
+    let cell5 = newRow.insertCell(-1);
+    cell5.appendChild(createInput('pminput', `pm${rowNumber}`));
 
-        currentCell = newRow.insertCell(-1)
-        currentCell.appendChild(bedtime)
+    let cell6 = newRow.insertCell(-1);
+    cell6.appendChild(createInput('bedinput', `bedtime${rowNumber}`));
 
-        currentCell = newRow.insertCell(-1)
-        currentCell.appendChild(remarks)
+    let cell7 = newRow.insertCell(-1);
+    cell7.appendChild(createInput('remarksinput', `remarks${rowNumber}`));
+    cell7.appendChild(createDiv(`suggestion${rowNumber}`));
 
-        currentCell = newRow.insertCell(-1)
-        currentCell.appendChild(action)
+    let cell8 = newRow.insertCell(-1);
+    let actionButton = document.createElement('button');
+    actionButton.setAttribute('type', 'button');
+    actionButton.setAttribute('class', 'btn btn-sm btn-danger w-auto');
+    actionButton.setAttribute('onclick', `deleteRow('row${rowNumber}')`);
+    actionButton.appendChild(icon);
+    cell8.appendChild(actionButton);
 
-        rowNumber++
-
-    }
+    rowNumber++;  // Increment the row number for the next new row
+}
+}
 
     function deleteRow(rowId) {
         const row = document.querySelector('#' + rowId);
@@ -537,30 +619,35 @@
         medication.setAttribute('class', 'form-control form-control-sm');
         medication.setAttribute('type', 'text');
         medication.setAttribute('id', 'meds' + (lastRow + 1));
+        medication.setAttribute('name', 'medinput');
         medication.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
 
         let quantity = document.createElement('input');
         quantity.setAttribute('class', 'form-control form-control-sm');
         quantity.setAttribute('type', 'text');
         quantity.setAttribute('id', 'qty' + (lastRow + 1));
+        quantity.setAttribute('name', 'qtyinput');
         quantity.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
         
         let am = document.createElement('input');
         am.setAttribute('class', 'form-control form-control-sm');
         am.setAttribute('type', 'text');
         am.setAttribute('id', 'editAM' + (lastRow + 1));
+        am.setAttribute('name', 'aminput');
         am.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
         
         let nn = document.createElement('input');
         nn.setAttribute('class', 'form-control form-control-sm');
         nn.setAttribute('type', 'text');
         nn.setAttribute('id', 'editNN' + (lastRow + 1));
+        nn.setAttribute('name', 'nninput');
         nn.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
         
         let pm = document.createElement('input');
         pm.setAttribute('class', 'form-control form-control-sm');
         pm.setAttribute('type', 'text');
         pm.setAttribute('id', 'editPM' + (lastRow + 1));
+        pm.setAttribute('name', 'pminput');
         pm.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
         
 
@@ -568,13 +655,19 @@
         bedtime.setAttribute('class', 'form-control form-control-sm');
         bedtime.setAttribute('type', 'text');
         bedtime.setAttribute('id', 'editBed' + (lastRow + 1));
+        bedtime.setAttribute('name', 'bedinput')
         bedtime.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
         
         let remarks = document.createElement('input');
         remarks.setAttribute('class', 'form-control form-control-sm');
         remarks.setAttribute('type', 'text');
         remarks.setAttribute('id', 'editRemarks' + (lastRow + 1));
+        remarks.setAttribute('name', 'remarksinput')
         remarks.setAttribute('oninput', 'this.value = this.value.toUpperCase()');
+
+        let suggestions = document.createElement('div')
+        suggestions.setAttribute('class', 'suggestions')
+        suggestions.setAttribute('id', `suggestions${rowNumber}`);
 
         let action = document.createElement('button');
         action.setAttribute('class', 'btn btn-sm btn-danger');
@@ -602,6 +695,9 @@
 
         currentCell = newRow.insertCell(-1);
         currentCell.appendChild(remarks);
+      
+        currentCell = newRow.insertCell(-1);
+        currentCell.appendChild(suggestions);
 
         currentCell = newRow.insertCell(-1);
         currentCell.appendChild(action);

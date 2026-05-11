@@ -1,7 +1,7 @@
 <div class="modal fade" id="new-out-patient-appointment-modal" tabindex="-1">
     <div class="modal-dialog modal-dialog-scrollable">
         <div class="modal-content text-left">
-            <div class="modal-header bg-alphamed p-2 text-white align-items-center">
+            <div class="modal-header  p-2 text-white align-items-center" style=" background-color:{{ $owner->background}}; color:white;">
                 <h5 class="modal-title">New Appointment</h5>
                 <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true" class="mr-1">&times;</span>
@@ -75,7 +75,7 @@
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-calendar"></i></span>
                             </div>
-                            <input type="time" id="out-patient-appointment_start" name="appointment_start" required class="form-control @if($errors->has('store')) @error('appointment_start') is-invalid @enderror @endif"  value="{{ $errors->has('store') ? old('appointment_start') : Carbon\Carbon::now()->format('H:i') }}">
+                            <input type="time" id="out-patient-appointment_start" name="appointment_start" required class="form-control @if($errors->has('store')) @error('appointment_start') is-invalid @enderror @endif"  value="{{ $errors->has('store') ? old('appointment_start') : ($outPatientLatestEndAppointmentTime ? Carbon\Carbon::parse($outPatientLatestEndAppointmentTime->appointment_end)->format('H:i') : Carbon\Carbon::now()->format('H:i')) }}">
                         </div>
                     </div>
 
@@ -85,7 +85,7 @@
                             <div class="input-group-prepend">
                                 <span class="input-group-text"><i class="fas fa-calendar"></i></span>
                             </div>
-                            <input type="time" id="out-patient-appointment_end" name="appointment_end" required class="form-control @if($errors->has('store')) @error('appointment_end') is-invalid @enderror @endif"  value="{{ $errors->has('store') ? old('appointment_end') : Carbon\Carbon::now()->addMinutes(5)->format('H:i') }}">
+                            <input type="time" id="out-patient-appointment_end" name="appointment_end" required class="form-control @if($errors->has('store')) @error('appointment_end') is-invalid @enderror @endif"  value="{{ $errors->has('store') ? old('appointment_end') : ($outPatientLatestEndAppointmentTime ? Carbon\Carbon::parse($outPatientLatestEndAppointmentTime->appointment_end)->addMinutes(10)->format('H:i') : Carbon\Carbon::now()->addMinutes(10)->format('H:i')) }}">
                         </div>
                     </div>
                 </form>

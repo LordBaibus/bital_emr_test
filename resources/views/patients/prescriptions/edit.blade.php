@@ -55,7 +55,7 @@
                             </div>
                         </div>
                         <div class="col-lg-4 col-sm-6">
-                            <label for="appointment_date_{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm">Appointment Date:</label>
+                            <label for="appointment_date_{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span>Appointment Date:</label>
                             <div class="col-sm-12 input-group input-group-sm">
                                 <div class="input-group-prepend">
                                     <span class="input-group-text"><i class="fas fa-calendar"></i></span>
@@ -63,7 +63,7 @@
                                 <input type="text" id="appointment_date_{{$record->id}}" name="appointment_date" 
                                 class="form-control @if($errors->has('store')) @error('appointment_date') is-invalid @enderror @endif" 
                                 placeholder="mm/dd/yyyy" autocomplete="off" 
-                                value="{{ $errors->has('store') ? old('appointment_date') : ($record->appointment_date ? $record->appointment_date->format('m/d/Y') : '') }}" >
+                                value="{{ $errors->has('store') ? old('appointment_date') : ($record->appointment_date ? $record->appointment_date->format('m/d/Y') : '') }}" required >
                             </div>
                         </div>
                     </div>
@@ -90,6 +90,7 @@
                                     <tr id="edited_row{{$index + 1}}">
                                         <td>
                                             <input class="form-control form-control-sm" type="text" name="medinput" id="meds{{$index + 1}}" value="{{$record->medication ? $record->medication[$index] : ''}}" oninput="this.value = this.value.toUpperCase()">
+                                            <div class="suggestions"    name="suggestinput"  id="suggestions{{$index + 1}}" ></div>
                                         </td>
                                         <td>
                                             <input class="form-control form-control-sm" type="text" name="qtyinput" id="qty{{$index + 1}}" value="{{$record->quantity ? $record->quantity[$index] : 0}}" oninput="this.value = this.value.toUpperCase()">
@@ -106,9 +107,12 @@
                                         <td>
                                             <input class="form-control form-control-sm" type="text" name="bedinput" id="editBed{{$index + 1}}" value="{{$record->bedtime ? $record->bedtime[$index] : 0}}" oninput="this.value = this.value.toUpperCase()">
                                         </td>
+                             
                                         <td>
-                                            <input class="form-control form-control-sm" type="text" name="remarksinput" id="editRemarks{{$index + 1}}" value="{{$record->remarks ? $record->remarks[$index] : ''}}" oninput="this.value = this.value.toUpperCase()">
+                                            <input class="form-control form-control-sm remarks-input" type="text" name="remarksinput" id="editRemarks{{$index + 1}}" oninput="showSuggestions(this)" value="{{$record->remarks ? $record->remarks[$index] : ''}}" autocomplete="off">
+                                            <div class="suggestion" id="suggestion{{$index + 1}}"></div>
                                         </td>
+                                     
                                         <td>
                                             <button type="button" class="btn btn-sm btn-danger w-auto" onclick="deleteUpdateRow('edited_row{{$index + 1}}', {{$record->id}})">
                                                 <i class="fas fa-trash"></i>
@@ -122,14 +126,18 @@
                 </form>
             </div>
             <div class="modal-footer py-1">
+                <!--<button onclick="$('#prescription-document-{{$record->id}}').print()" class="btn btn-secondary">-->
+                <!--    <i class="fas fa-print px-1"></i>-->
+                <!--    Print-->
+                <!--</button>-->
                 <button onclick="sendUpdatePrescription({{$record->id}})" class="btn btn-success btn-sm">
                     <i class="fas fa-check px-1"></i>
                     Save
                 </button>
-                <button onclick="addUpdateRow({{$record->id}})" class="btn btn-primary btn-sm">
-                    <i class="fas fa-plus-circle px-1"></i>
-                    Add Row
-                </button>
+                <!--<button onclick="addUpdateRow({{$record->id}})" class="btn btn-primary btn-sm">-->
+                <!--    <i class="fas fa-plus-circle px-1"></i>-->
+                <!--    Add Row-->
+                <!--</button>-->
                 <button class="btn btn-danger btn-sm" data-dismiss="modal">
                     <i class="fas fa-times px-1"></i>
                     Cancel
@@ -138,3 +146,85 @@
         </div>
     </div>
 </div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    // Convert the entire collection of medication and remarks to JavaScript variables
+    const previousMedications = @json($medications->pluck('name'));
+    const previousRemarks = @json($items->pluck('name'));
+
+    // Helper function to parse JSON safely
+    function safeJsonParse(jsonString) {
+        try {
+            return JSON.parse(jsonString);
+        } catch (e) {
+            console.error('Error parsing JSON:', e);
+            return [];
+        }
+    }
+
+    // Function to get unique inputs for autocomplete suggestions
+    function getUniqueInputs(inputArray) {
+        return [...new Set(inputArray.flatMap(item => safeJsonParse(item)))];
+    }
+
+    const uniqueMedications = getUniqueInputs(previousMedications);
+    const uniqueRemarks = getUniqueInputs(previousRemarks);
+
+    // Generic function to show suggestions based on input
+    function showSuggestions(inputElement, suggestionsDiv, uniqueInputs) {
+    // Clear previous suggestions
+    suggestionsDiv.innerHTML = '';
+    
+    const value = inputElement.value.trim();
+    if (!value) return;
+
+    // Filter unique inputs to include any item containing the current input
+    const filteredInputs = uniqueInputs.filter(input => input.toLowerCase().includes(value.toLowerCase()));
+
+    if (filteredInputs.length > 0) {
+        // If there are filtered suggestions, show them
+        filteredInputs.forEach(input => {
+            const suggestionItem = document.createElement('div');
+            suggestionItem.className = 'suggestion-item';
+            suggestionItem.textContent = input;
+            
+            // Add click event to suggestion item
+            suggestionItem.addEventListener('click', () => {
+                inputElement.value = input;
+                suggestionsDiv.innerHTML = ''; // Clear suggestions
+            });
+            
+            suggestionsDiv.appendChild(suggestionItem);
+        });
+    } else {
+        // If no suggestions, show the "No results" message
+        const noResultsMessage = document.createElement('div');
+        noResultsMessage.className = 'suggestion-item no-results';
+        noResultsMessage.textContent = 'No results found. Could you please input in the references?';
+        suggestionsDiv.appendChild(noResultsMessage);
+    }
+}
+
+    // Event handler for input fields
+    function handleInput(event) {
+        const inputField = event.target;
+        const suggestionsDiv = inputField.nextElementSibling;
+
+        if (inputField.id.startsWith('editRemarks')) {
+            showSuggestions(inputField, suggestionsDiv, uniqueRemarks);
+        } else if (inputField.id.startsWith('meds')) {
+            showSuggestions(inputField, suggestionsDiv, uniqueMedications);
+        }
+    }
+
+    // Add event listeners to all remarks and medication inputs
+    document.querySelectorAll('input[id^="editRemarks"]').forEach(input => {
+        input.addEventListener('input', handleInput);
+    });
+
+    document.querySelectorAll('input[id^="meds"]').forEach(input => {
+        input.addEventListener('input', handleInput);
+    });
+});
+</script>

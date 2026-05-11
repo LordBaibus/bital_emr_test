@@ -20,7 +20,8 @@ class MedicalClearance extends Model
         'recommendation',
         'physician',
         'license_number',
-        'ptr'
+        'ptr',
+        'others',
     ];
 
     protected function casts(): array
@@ -33,7 +34,7 @@ class MedicalClearance extends Model
     public function recommendation(): Attribute
     {
         return Attribute::make(
-            get: fn(string $value) => explode(', ', $value)
+            get: fn(string $value) => $value ? explode(', ', $value) : []
         );
     }
 

@@ -39,13 +39,28 @@ class Patient extends Model
         'referring_physician',
         'primary_care_physician',
         'primary_care_physician',
-        'referring_institution'
+        'referring_institution',
+        'pastmedical',
+        'vaccination',
+        'drug',
+        'dosage',
+        'medical',
+        'obgyn',
+        'others',
+
     ];
 
     protected function casts(): array
     {
         return [
-            'birthdate' => 'date'
+            'birthdate' => 'date',
+            'pastmedical' => 'array',
+            'vaccination' => 'array',
+            'drug' => 'array',
+            'dosage' => 'array',
+            'medical' => 'array',
+            'obgyn' => 'array',
+            'others' => 'array'
         ];
     }
 
@@ -109,7 +124,11 @@ class Patient extends Model
     {
         return $this->hasMany(LaboratoryRecord::class);
     }
-
+    
+    public function tabulated()
+    {
+        return $this->hasMany(TabulatedRecord::class);
+    }
     public function prescriptions(): HasMany
     {
         return $this->hasMany(Prescription::class);
@@ -174,16 +193,19 @@ class Patient extends Model
     {
         $data = false;
 
-        foreach($this->documentCount->attributes as $key => $item) {
-            if(str_contains($key, 'count')) {
-                if($item > 0) {
-                    $data = true;
+        if ($this->documentCount && $this->documentCount->attributes) {
+            foreach ($this->documentCount->attributes as $key => $item) {
+                if (str_contains($key, 'count')) {
+                    if ($item > 0) {
+                        $data = true;
+                    }
                 }
             }
         }
 
         return $data;
     }
+
 
     public static function filterGeneralInformation(Request $request)
     {

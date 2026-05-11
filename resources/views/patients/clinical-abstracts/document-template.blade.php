@@ -1,27 +1,42 @@
 <div id="clinical-abstract-document-{{$record->id}}" style="display: none;">
     <div id="container" style="font-family: sans-serif; height: 100%;">
         <div class="letter-heading" style="padding: 15px 0; border: 1px solid black;">
-            <div style="display: flex; justify-content: space-around; align-items: center;">
+      <div style="display: flex; justify-content: space-around; align-items: center;">
                 <div style="text-align: center;">
-                    <img src="{{ $settings->logo1_image }}" width="100" height="100" style="border-radius: 50%;">
+                    @if($owner->left_logo==null)
+             <img src="{{ asset('images/white.jpg') }}" width="100" height="100" style="border-radius: 70%;">
+                    @else
+              <img src="{{ asset('storage/' . $owner->left_logo) }}" width="100" height="100" style="border-radius: 50%;">
+                    @endif
                 </div>
                 <div style="text-align: center; display: flex; flex-direction: column; justify-content: center;">
-                    <h3 style="font-weight: bold; margin: 0;">ALVIN G. PENAFIEL MD, MHA, FPCP, FPCCP</h3>
-                    <p style="font-size: 1.1rem; margin: 0;">Pulmonary Medicine and Critical Care</p>
-                    <div style="margin-top: 15px; font-size: 0.9rem; text-align: center;">
+                    <h2 style="font-weight: bold; margin: 0;">{{$owner->first_name }} {{$owner->middle_name}} {{$owner->last_name}}</h2>
+                    <p style="font-size: 1.3rem; margin: 0;">{{$owner->specialty }}</p>
+                    <div style="margin-top: 15px; font-size: 1rem; text-align: center;">
+                        @php
+                        $data = $owner->clinic;
+                        $itemCount = count($data);
+                    @endphp
+                    @foreach (range(0, $itemCount - 1) as $index)
                         <div>
-                            <span>Greencity Medical Center (room 29) Mon-Wed-Fri 2-5pm</span>
+                                <span> {{ $owner->clinic ? $owner->clinic[$index] : ''}} Room( {{$owner->clinic ? $owner->room_number[$index] : ''}} ) {{$owner->clinic ? $owner->schedule[$index] : ''}}
+                                </span>
                         </div>
-                        <div>
-                            <span>St. John Paul II Medical Center (OPD) every Tues 3-5pm</span>
-                        </div>
-                        <div>
-                            <span>Alphamed Building - every Thurs 3-5pm</span>
-                        </div>
-                    </div>
+                        @endforeach
+                 
+                </div>
+             
                 </div>
                 <div style="text-align: center;">
-                    <img src="{{ $settings->logo2_image }}" width="100" height="100" style="border-radius: 50%;">
+                   
+                
+                    @if($owner->right_logo==null)
+                    <img src="{{ asset('images/AlphamedLogo.png') }}" width="100" height="100" style="border-radius: 50%;">
+                    @else
+                  
+                    <img src="{{ asset('storage/' . $owner->right_logo) }}" width="100" height="100" style="border-radius: 50%;">
+                   
+                    @endif
                 </div>
             </div>
         </div>
@@ -93,26 +108,29 @@
             </div>
             <div style="border-bottom: 1px solid black; height: 70px; padding-top: 5px;">
                 <span style="text-transform: uppercase; font-weight: bold; font-size: 13px; margin-left: 10px;">Medications:</span>
-                <span style="margin-left: 10px;"> {{ $record->physical_findings }} </span>
+                <span style="margin-left: 10px;">{{ $record->medical_history }} </span>
             </div>
             <div style="border-bottom: 1px solid black; height: 50px; padding-top: 5px;">
                 <span style="text-transform: uppercase; font-weight: bold; font-size: 13px; margin-left: 10px;">Final Diagnosis:</span>
-                <span style="margin-left: 10px;"> {{ $record->physical_findings }} </span>
+                <span style="margin-left: 10px;"> {{ $record->final_diagnosis }}</span>
             </div>
             <div style="border-bottom: 1px solid black; height: 45px; padding-top: 5px;">
                 <span style="text-transform: uppercase; font-weight: bold; font-size: 13px; margin-left: 10px;">Final Disposition:</span>
-                <span style="margin-left: 10px;"> {{ $record->physical_findings }} </span>
+                <span style="margin-left: 10px;"> {{ $record->final_disposition }}</span>
             </div>
         </div>
-        <div class="letter-footer" style="margin-top: 15px;">
+        <div class="letter-footer">
             <div style="display: grid; grid-template-columns: 2fr 1fr;">
-                <div style="grid-column-start: 2; grid-column-end: 3; padding: 10px;">
+                <div style="grid-column-start: 2; grid-column-end: 3; padding: 10px;"  style="margin-top: 0px;">
                     <div style="border-bottom: 1px solid black; width: 100%; text-align: center;">{{ $record->attending_physician }}</div>
                     <div>License #: {{ $record->license_number }}</div>
+                    <div>PTR #: {{ $record->ptr}}</div>
                     <div style="margin: 8px 0; text-align: center"><span style="font-weight: bold; text-transform: uppercase; font-size: 0.8rem;">Attending Physician</span></div>
                 </div>
+               
             </div>
-            <div style="font-size: 0.75rem; text-align: center;">
+            
+            <div style="font-size: 0.75rem; text-align: center; margin-top:-10px;">
                 <div>Greecity Medical Center clinic, Jose Abad Santos Avenue, CSFP; tel: 09429744142</div>
                 <div>St. John Paul II Medical Center, Concepcion-Magalang Road, Magalang, Pampanga; tel: 09193168449</div>
                 <div>Alphamed Building, MacArthur Highway, City of San Fernando; tel: 09429744142</div>

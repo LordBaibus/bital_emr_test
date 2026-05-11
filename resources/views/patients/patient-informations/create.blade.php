@@ -36,12 +36,13 @@
             <div class="col-lg-12">
                 <div class="card card-outline card-alphamed">
                     <div class="card-header py-2">
-                        <span class="font-weight-bold"><span class="text-success">New Patient Record</span> | Add</span>
+                        <span class="font-weight-bold"><span class="text-success">General Information</span></span>
                     </div>
                     <div class="card-body">
                         <form id="new-patient-form" action="{{ route('patients.save') }}" method="POST" onsubmit="appendOthers()">
                             @csrf
                             <div class="row">
+    
                                 <div class="col-lg-6">
                                     <div class="card">
                                         <div class="card-header py-1 bg-light">
@@ -104,11 +105,12 @@
                                                     <div class="input-group-prepend">
                                                         <span class="input-group-text"><i class="fas fa-user mx-1"></i></span>
                                                     </div>
-                                                    <select id="gender" name="gender" required class="form-control @if($errors->has('store')) @error('gender') is-invalid @enderror @endif">
+                                                    <select id="gender" name="gender" required class="form-control @error('gender') is-invalid @enderror">
                                                         <option disabled selected value="">Select</option>
-                                                        <option @selected($errors->has('store') && (old('gender') === 'Male')) value="Male">Male</option>
-                                                        <option @selected($errors->has('store') && (old('gender') === 'Female')) value="Female">Female</option>
+                                                        <option @selected(old('gender') === 'Male') value="Male">Male</option>
+                                                        <option @selected(old('gender') === 'Female') value="Female">Female</option>
                                                     </select>
+                                                    
                                                     
                                                 </div>
     
@@ -233,6 +235,7 @@
                                                             <option @selected($errors->has('store') && (old('type_of_transaction') === $item)) value="{{$item}}">{{$item}}</option>
                                                         @endforeach
                                                         <option @selected($errors->has('store') && (old('type_of_transaction') === 'HMO')) value="HMO">HMO</option>
+                       
                                                     </select>
                                                     
                                                 </div>
@@ -371,6 +374,240 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="card card-outline card-alphamed">
+                                <div class="card-header py-2">
+                                    <span class="font-weight-bold"><span class="text-success">Medical Information</span></span>
+                                </div>
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="card">
+                                        <div class="card-header py-1 bg-light">
+                                            <span class="font-weight-bold"><i class="fas fa-list mr-2"></i> Past Medical History</span>
+                                            <div class="fixed-button-container text-right">
+                                                <button onclick="addNewRow()" class="btn btn-primary btn-sm">
+                                                    <i class="fas fa-plus-circle"></i>
+                                                    Add Row
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="card-body py-2">
+                                            <div id="row-container" class="col-sm-12">
+                                                <div class="form-group row mb-1">
+                                               
+                                                    <div class=" input-group input-group-sm">
+                                                        <div class="input-group-prepend">
+                                                            <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                                                        </div>
+                                                        <input type="text" id="pastmedical" name="pastmedical[0]" 
+                                                        class="form-control @error('pastmedical.0') is-invalid @enderror" 
+                                                        placeholder="Noted" 
+                                                        value="{{ old('pastmedical.0') }}">
+                                                                                                           
+                                                    </div>
+                                                   
+                                                </div>
+                                            </div>
+                                        </div>
+                                     
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-header py-1 bg-light">
+                                            <span class="font-weight-bold"><i class="fas fa-list mr-2"></i> Vaccination History</span>
+                                                
+                                            <div class="fixed-button-container text-right">
+                                                <button onclick="addNewRow1()" class="btn btn-primary btn-sm">
+                                                    <i class="fas fa-plus-circle"></i>
+                                                    Add Row
+                                                </button>
+                                        
+                                            </div>
+                                        </div>
+                                        <div class="card-body py-2">
+                                            <div id="row-container1" class="col-sm-12">
+                                                <div class="form-group row mb-1">
+                                               
+                                                    <div class=" input-group input-group-sm">
+                                                        <div class="input-group-prepend">
+                                                            <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                                                        </div>
+                                                        <input type="text" id="vaccination" name="vaccination[0]"  
+                                                        class="form-control @error('vaccination.0') is-invalid @enderror" 
+                                                        placeholder="Noted" 
+                                                        value="{{ old('vaccination.0') }}">                                                     
+                                                    </div>
+                                                   
+                                                </div>
+                                            </div>
+                                        </div>
+                                     
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-header py-1 bg-light">
+                                            <span class="font-weight-bold"><i class="fas fa-list mr-2"></i> Medication History</span>
+                                       
+
+                                                 
+                                                <div class="fixed-button-container text-right">
+                                                    <button onclick="addNewRow2()" class="btn btn-primary btn-sm">
+                                                        <i class="fas fa-plus-circle"></i>
+                                                        Add Row
+                                                    </button>
+                                                </div>
+                                        </div>
+                                        <div class="card-body py-2">
+                                            <div id="row-container2" class="col-sm-12">
+                                                <div class="form-group row mb-1">
+                                               
+                                                    <div class=" input-group input-group-sm">
+                                                        <div class="input-group-prepend">
+                                                            <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                                                        </div>
+                                                        <input type="text" id="drug" name="drug[0]"  
+                                                        class="form-control @error('drug.0') is-invalid @enderror" 
+                                                        placeholder="Drug" 
+                                                        value="{{ old('drug.0') }}">
+                                                                                                       
+                                                        <div class="input-group-prepend">
+                                                            <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                                                        </div>
+                                                        <input type="text" id="dosage" name="dosage[0]"  
+                                                        class="form-control @error('dosage.0') is-invalid @enderror" 
+                                                        placeholder="Dosage" 
+                                                        value="{{ old('dosage.0') }}">
+                                                                                                        
+                                                    </div>
+                                                   
+                                                </div>
+                                            </div>
+                                        </div>
+                                     
+                                    </div>
+                                </div>
+                                
+                                <div class="col-lg-6">
+                                    <div class="card">
+                                        <div class="card-header py-1 bg-light">
+                                            <span class="font-weight-bold"><i class="fas fa-list mr-2"></i> Medical Exposure</span>
+                                                <div class="fixed-button-container text-right">
+                                                    <button onclick="addNewRow3()" class="btn btn-primary btn-sm">
+                                                        <i class="fas fa-plus-circle"></i>
+                                                        Add Row
+                                                    </button>          
+
+
+                                                    
+                                                </div>
+                                        </div>
+                                        <div class="card-body py-2">
+                                            <div id="row-container3" class="col-sm-12">
+                                                <div class="form-group row mb-1">
+                                               
+                                                    <div class=" input-group input-group-sm">
+                                                        <div class="input-group-prepend">
+                                                            <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                                                        </div>
+                                                        <input type="text" id="medical" name="medical[0]" 
+                                                        class="form-control @error('medical.0') is-invalid @enderror" 
+                                                        placeholder="Noted" 
+                                                        value="{{ old('medical.0') }}">
+                                                                                                        
+                                                    </div>
+                                                   
+                                                </div>
+                                            </div>
+                                        </div>
+                                     
+                                    </div>
+                                    <script>
+                                        document.getElementById('gender').addEventListener('change', function() {
+                                            const obgynCard = document.getElementById('obgyn-card');
+                                            if (this.value === 'Female') {
+                                                obgynCard.style.display = 'block'; // Show if Female
+                                            } else {
+                                                obgynCard.style.display = 'none';  // Hide if Male
+                                            }
+                                        });
+                                    
+                                        // Optional: Trigger change event on page load to set initial state based on old input
+                                        document.addEventListener('DOMContentLoaded', function() {
+                                            const genderSelect = document.getElementById('gender');
+                                            if (genderSelect.value === 'Female') {
+                                                document.getElementById('obgyn-card').style.display = 'block';
+                                            }
+                                        });
+                                    </script>
+                                   <div id="obgyn-card" class="card" style="display: none;"> <!-- Initially hidden -->
+                                    <div class="card-header py-1 bg-light">
+                                        <span class="font-weight-bold"><i class="fas fa-list mr-2"></i> OB/GYN History</span>
+                                        <div class="fixed-button-container text-right">
+                                            <button onclick="addNewRow4()" class="btn btn-primary btn-sm">
+                                                <i class="fas fa-plus-circle"></i>
+                                                Add Row
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="card-body py-2">
+                                        <div id="row-container4" class="col-sm-12">
+                                            <div class="form-group row mb-1">
+                                                <div class="input-group input-group-sm">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                                                    </div>
+                                                    <input type="text" id="obgyn" name="obgyn[0]" 
+                                                    class="form-control @error('obgyn.0') is-invalid @enderror" 
+                                                    placeholder="Noted" 
+                                                    value="{{ old('obgyn.0') }}">
+                                                 </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                    <div class="card">
+                                        <div class="card-header py-1 bg-light">
+                                            <span class="font-weight-bold"><i class="fas fa-list mr-2"></i> Others</span>
+                                        
+
+                                                <div class="fixed-button-container text-right">
+                                                    <button onclick="addNewRow5()" class="btn btn-primary btn-sm">
+                                                        <i class="fas fa-plus-circle"></i>
+                                                        Add Row
+                                                    </button>
+                                                </div>
+                                        </div>
+                                        <div class="card-body py-2">
+                                            <div id="row-container5" class="col-sm-12">
+                                                <div class="form-group row mb-1">
+                                               
+                                                    <div class=" input-group input-group-sm">
+                                                        <div class="input-group-prepend">
+                                                            <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                                                        </div>
+                                               
+                                                        <input type="text" id="others" name="others[0]" 
+                                                        class="form-control @error('others.0') is-invalid @enderror" 
+                                                        placeholder="Noted" 
+                                                        value="{{ old('others.0') }}">
+                                                     </div>
+                                                   
+                                                </div>
+                                            </div>
+                                        </div>
+                                     
+                                    </div>
+
+                                    
+                                </div>
+                               
+                                </div>
+                                
+
+
+
+
+                                </div>
+                               
+                            
+                            
 
                             <input type="hidden" name="previousUrl" value="{{ url()->previous() }}">
 
@@ -392,6 +629,263 @@
         </div>
     </div>
 </div>
+<style>
+
+.fixed-button-container {
+    position: relative; /* Ensure it's relative to its normal position */
+    margin-top: -21px; /* Adjust as needed for desktop */
+  
+}
+
+
+@media (max-width: 1200px) {
+    .fixed-button-container {
+        margin-top: -20px; /* Adjust for medium-sized screens */
+
+    }
+    .form-control{
+    width: 90px;
+}
+}
+
+@media (max-width: 992px) {
+    .fixed-button-container {
+        margin-top: -20px; /* Adjust for medium-sized screens */
+       
+    }
+
+}
+
+@media (max-width: 768px) {
+    .fixed-button-container {
+        margin-top: 0; 
+        height: 20px;/* Remove negative margin on smaller screens */
+        margin-left: -30px; /* Remove left margin on smaller screens */
+        position: absolute; /* Use absolute positioning if needed */
+        width: 100%; /* Make button container full width */
+        margin-top: -10px; /* Adjust for medium-sized screens */
+        text-align: center; /* Center the button */
+    }
+    .btn-group-sm>.btn, .btn-sm {
+    padding: .25rem .5rem;
+    font-size: .875rem;
+    line-height: 1.5;
+    border-radius: .2rem;
+    margin-top: -43px; 
+    margin-left: 10px;
+}
+  
+}
+
+@media (max-width: 576px) {
+    .fixed-button-container {
+        font-size: 12px; /* Adjust font size for very small screens */
+    }
+
+}
+</style>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.2/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script>
+    // Initialize row index counter
+    let rowIndex = 1;
+
+    function addNewRow() {
+        // Get the container where new rows will be added
+        const container = document.getElementById('row-container');
+
+        // Create a new div element to hold the new row
+        const newRow = document.createElement('div');
+        newRow.classList.add('form-group', 'row', 'mb-1');
+        newRow.innerHTML = `
+            <div class="input-group input-group-sm">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                </div>
+                <input type="text" id="pastmedical" name="pastmedical[${rowIndex}]" required class="form-control" placeholder="Noted">
+                <div class="input-group-append">
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteRow1(this)">Delete Row</button>
+            </div>
+           
+        `;
+
+        // Append the new row to the container
+        container.appendChild(newRow);
+
+        // Increment the row index for the next addition
+    }
+        rowIndex++;
+    function deleteRow1(button) {
+        // Find the row (div) that contains the clicked delete button and remove it
+        const row = button.closest('.form-group');
+        row.remove();
+    }
+    function addNewRow1() {
+        // Get the container where new rows will be added
+        const container = document.getElementById('row-container1');
+
+        // Create a new div element to hold the new row
+        const newRow = document.createElement('div');
+        newRow.classList.add('form-group', 'row', 'mb-1');
+        newRow.innerHTML = `
+            <div class="input-group input-group-sm">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                </div>
+                <input type="text" id="vaccination" name="vaccination[${rowIndex}]" required class="form-control" placeholder="Noted">
+                <div class="input-group-append">
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteRow1(this)">Delete Row</button>
+            </div>
+            </div>
+        `;
+
+        // Append the new row to the container
+        container.appendChild(newRow);
+
+        // Increment the row index for the next addition
+        rowIndex++;
+    }
+    function deleteRow1(button) {
+        // Find the row (div) that contains the clicked delete button and remove it
+        const row = button.closest('.form-group');
+        row.remove();
+    }
+    function addNewRow2() {
+        // Get the container where new rows will be added
+        const container = document.getElementById('row-container2');
+
+        // Create a new div element to hold the new row
+        const newRow = document.createElement('div');
+        newRow.classList.add('form-group', 'row', 'mb-1');
+        newRow.innerHTML = `
+            <div class="input-group input-group-sm">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                </div>
+                <input type="text" id="drug" name="drug[${rowIndex}]" required class="form-control" placeholder="Drug">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                </div>
+                <input type="text" id="dosage" name="dosage[${rowIndex}]" required class="form-control" placeholder="Dosage">
+                <div class="input-group-append">
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteRow1(this)">Delete Row</button>
+                
+            </div>
+        `;
+
+        // Append the new row to the container
+        container.appendChild(newRow);
+
+        // Increment the row index for the next addition
+        rowIndex++;
+    }
+    function addNewRow3() {
+        // Get the container where new rows will be added
+        const container = document.getElementById('row-container3');
+
+        
+        // Create a new div element to hold the new row
+        const newRow = document.createElement('div');
+        newRow.classList.add('form-group', 'row', 'mb-1');
+        newRow.innerHTML = `
+            <div class="input-group input-group-sm">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                </div>
+                <input type="text" id="medical" name="medical[${rowIndex}]" required class="form-control" placeholder="Noted">
+                <div class="input-group-append">
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteRow1(this)">Delete Row</button>
+               
+            </div>
+        `;
+
+        // Append the new row to the container
+        container.appendChild(newRow);
+
+        // Increment the row index for the next addition
+        rowIndex++;
+    }
+    function RemoveNewRow() {
+        // Get the container where new rows will be added
+        const container = document.getElementById('row-container3');
+
+        
+        // Create a new div element to hold the new row
+        const newRow = document.createElement('div');
+        newRow.classList.remove('form-group', 'row', 'mb-1');
+        newRow.innerHTML = `
+            <div class="input-group input-group-sm">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                </div>
+                <input type="text" id="medical" name="medical[${rowIndex}]" required class="form-control" placeholder="Noted">
+                <div class="input-group-append">
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteRow1(this)">Delete Row</button>
+               
+            </div>
+        `;
+
+        // Append the new row to the container
+        container.appendChild(newRow);
+
+        // Increment the row index for the next addition
+        rowIndex++;
+    }
+ 
+    function addNewRow4() {
+        // Get the container where new rows will be added
+        const container = document.getElementById('row-container4');
+
+        // Create a new div element to hold the new row
+        const newRow = document.createElement('div');
+        newRow.classList.add('form-group', 'row', 'mb-1');
+        newRow.innerHTML = `
+            <div class="input-group input-group-sm">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                </div>
+                <input type="text" id="obgyn" name="obgyn[${rowIndex}]" required class="form-control" placeholder="Noted">
+                                <div class="input-group-append">
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteRow1(this)">Delete Row</button>
+               
+                
+               
+            </div>
+        `;
+
+        // Append the new row to the container
+        container.appendChild(newRow);
+
+        // Increment the row index for the next addition
+        rowIndex++;
+    }function addNewRow5() {
+        // Get the container where new rows will be added
+        const container = document.getElementById('row-container5');
+
+        // Create a new div element to hold the new row
+        const newRow = document.createElement('div');
+        newRow.classList.add('form-group', 'row', 'mb-1');
+        newRow.innerHTML = `
+            <div class="input-group input-group-sm">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-file mx-1"></i></span>
+                </div>
+                <input type="text" id="others" name="others[${rowIndex}]" required class="form-control" placeholder="Noted">
+                                <div class="input-group-append">
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteRow1(this)">Delete Row</button>
+               
+               
+            </div>
+        `;
+
+        // Append the new row to the container
+        container.appendChild(newRow);
+
+        // Increment the row index for the next addition
+        rowIndex++;
+    }
+</script>
 @endsection {{-- / content section --}}
 
 
@@ -420,18 +914,31 @@
 
 
 <script>
+
     function typeOfTransaction() {
         if($('#type_of_transaction').val() === 'HMO') {
             $('#hmo_option').removeAttr('disabled')
             $('#card_number').removeAttr('disabled')
             $('#hmo_option').focus()
-        } else {
+        }else  if($('#type_of_transaction').val() === 'NC') {
+            $('#hmo_option').attr('disabled', 'disabled')
+            $('#card_number').attr('disabled', 'disabled')
+            $('#hmo_option').val('')
+        }else  if($('#type_of_transaction').val() === 'GCash') {
+            $('#hmo_option').attr('disabled', 'disabled')
+            $('#card_number').attr('disabled', 'disabled')
+            $('#hmo_option').val('')
+        }else  if($('#type_of_transaction').val() === 'Cash') {
             $('#hmo_option').attr('disabled', 'disabled')
             $('#card_number').attr('disabled', 'disabled')
             $('#hmo_option').val('')
         }
+        else {
+            $('#hmo_option').removeAttr('disabled')
+            $('#card_number').removeAttr('disabled')
+            $('#hmo_option').focus()
+        }
     }
-
     function appendOthers() {
         $('#hmo_option').val(function(){
             return this.value + '-hmo'
@@ -444,6 +951,8 @@
         $('#birthdate').datepicker({
             changeYear: true,
             changeMonth: true,
+            yearRange: "1922:c", // Start from 1922 to the current year
+            dateFormat: "mm/dd/yy" // Adjust the format to match your placeholder
         })
         const inputField = document.getElementById("mobile")
 
@@ -454,6 +963,100 @@
             event.target.value = inputValue
         })
     })
+    
+</script>
+
+@endsection
+
+
+
+@section('scripts')
+
+@if(session()->has('newly-saved'))
+<script type="module">
+    Swal.fire({
+        title: 'Billing',
+        text: 'Shall we bill the patient now ?',
+        icon: 'question',
+        showConfirmButton: true,
+        showCancelButton: true,
+        confirmButtonText: 'Yes',
+        confirmButtonColor: '#28a745',
+        cancelButtonText: 'No',
+        cancelButtonColor: '#dc3545',
+        allowOutsideClick: false,
+        focusCancel: true,
+    }).then((result) => {
+        if (result.isConfirmed) {
+            document.querySelector('#billing-link').click()
+        }
+    })
+</script>
+@elseif (session('status') === 'updated')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'Prescription record has been updated!'
+        })
+    })
+</script>
+@elseif (session('status') === 'deleted')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'Prescription record has been deleted!'
+        })
+    })
+</script>
+@endif
+
+@if($errors->has('store'))
+<script type="module">
+    $(function() {
+        $('#new-prescription-modal').modal('show')
+
+        Toast.fire({
+            icon: "error",
+            title: "Update all invalid inputs!"
+        })
+    })
+</script>
+
+@elseif($errors->has('update'))
+<script type="module">
+    $(function() {
+        const userId = {{ $errors->first('update')}}
+        $(`#edit-prescription-modal-${userId}`).modal('show')
+        
+        Toast.fire({
+            icon: "error",
+            title: "Update all invalid inputs!"
+        })
+    })
+</script>
+@endif
+
+<script type="module">
+    $(function() {
+        $('#recordList').DataTable({
+            autoWidth: true,
+            responsive: true,
+            order: [],
+            columnDefs: [{ orderable: false, targets: 3,}]
+        })
+    })
+
+    $('#date_prescribed').datepicker({
+        changeYear: true,
+        changeMonth: true,
+    })
+    $('#appointment_date').datepicker({
+        changeYear: true,
+        changeMonth: true,
+    })
+
 </script>
 
 @endsection

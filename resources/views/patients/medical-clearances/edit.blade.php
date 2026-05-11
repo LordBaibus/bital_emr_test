@@ -66,22 +66,17 @@
                             </div>
                             <div class="form-group row mb-0">
                                 <label for="diagnosis_{{$record->id}}" class="col-sm-3 col-form-label col-form-label-sm">Diagnosis:</label>
-                                <div class="col-sm-8 input-group input-group-sm mb-2">
-                                    <select id="visit-record-diagnosis-container-{{$record->id}}" class="form-control form-control-sm" style="width: 95%;">
-                                        <option></option>
-                                        @if($patient->visitingRecords()->exists())
-                                            @foreach ($patient->visitingRecords()->latest()->get() as $value)
-                                                <option value="{{$value->assessment}}">{{ $value->visit_number }}</option>
-                                            @endforeach
-                                        @endif
-                                    </select>
+                                <div class="col-auto">
+                                    <input class="form-control form-control-sm" style="width: 100%;text-transform: uppercase;"   placeholder="Add Diagnosis" type="text" name="diagnosisInput" id="diagnosis1-{{$record->id}}" oninput="this.value = this.value.toUpperCase()" autocomplete="off">
+                                    <div class="suggestions" id="diagnosis-suggestions-{{$record->id}}"></div>
+                                    <div id="diagnosis-error" style="display: none; color: red;"></div>
                                 </div>
-                                <div class="col-sm-1 input-group input-group-sm mb-2 justify-content-end">
+                                <div class="col-auto px-0">
                                     <button type="button" onclick="addUpdateAssessment({{$record->id}})" class="btn btn-sm btn-success px-2">
                                         Add
                                     </button>
                                 </div>
-                                <div class="col-sm-12 input-group input-group-sm">
+                                <div class="col-sm-12 input-group input-group-sm" style="margin-top:10px;">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fas fa-file"></i></span>
                                     </div>
@@ -131,71 +126,26 @@
                             <div class="form-group row mb-0">
                                 <label class="col-sm-12 col-form-label col-form-label-sm">Recommendation:</label>
                             </div>
-        
+                            @foreach($clearance_items as $index => $records)
+                           
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="May go ahead with contemplated surgery" id="first_{{$record->id}}" onchange="firstUpdateCheckbox({{$record->id}})"
-                                    @checked(in_array('May go ahead with contemplated surgery', $record->recommendation))>
-                                <label class="form-check-label" for="first_{{$record->id}}">May go ahead with contemplated surgery</label>
+                                <input class="form-check-input" type="checkbox" value="{{ $records->name }}" id="first_{{$record->id}}" onchange="firstUpdateCheckbox({{ $index}})"
+                                    @checked(in_array( $records->name, $record->recommendation))>
+                                <label class="form-check-label" for="first_{{$record->id}}">{{ $records->name }}</label>
                             </div>
-                            <fieldset id="first-fieldset-{{$record->id}}" {{ in_array('May go ahead with contemplated surgery', $record->recommendation) ? '' : 'disabled'}} class="ml-5 text-wrap">
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="No NSAIDs and COX-2 inhibitors as pain reliever" id="first_sub_first_{{$record->id}}"
-                                        @checked(in_array('No NSAIDs and COX-2 inhibitors as pain reliever', $record->recommendation))>
-                                    <label class="form-check-label" for="first_sub_first_{{$record->id}}">No NSAIDs and COX-2 inhibitors as pain reliever</label>
+                        @endforeach
+
+                        <div class="form-group row mb-0">
+                            <label for="physician" class="col-sm-12 col-form-label col-form-label-sm">Others:</label>
+                            <div class="col-sm-12 input-group input-group-sm" >
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-file"></i></span>
                                 </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="Avoid fluid overload" id="first_sub_second_{{$record->id}}"
-                                        @checked(in_array('Avoid fluid overload', $record->recommendation))>
-                                    <label class="form-check-label" for="first_sub_second_{{$record->id}}">Avoid fluid overload</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="No potassium containing IV Fluid" id="first_sub_third_{{$record->id}}"
-                                        @checked(in_array('No potassium containing IV Fluid', $record->recommendation))>
-                                    <label class="form-check-label" for="first_sub_third_{{$record->id}}">No potassium containing IV Fluid</label>
-                                </div>
-                            </fieldset>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="May go ahead with contemplated CT Scan with contrast" id="second_{{$record->id}}" onchange="secondUpdateCheckbox({{$record->id}})"
-                                    @checked(in_array('May go ahead with contemplated CT Scan with contrast', $record->recommendation))>
-                                <label class="form-check-label" for="second_{{$record->id}}">May go ahead with contemplated CT Scan with contrast</label>
+                                <textarea type="text" id="others" name="others" class="form-control @if($errors->has('update')) @error('others') is-invalid @enderror @endif" placeholder="Others" value="{{ $errors->has('update') ? old('others') : $record->others }}">{{ $record->others }}</textarea>
                             </div>
-                            <fieldset id="second-fieldset-{{$record->id}}" {{ in_array('May go ahead with contemplated CT Scan with contrast', $record->recommendation) ? '' : 'disabled'}} class="ml-5 text-wrap">
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="Please use non ionic iso osmolar contrast(GE Visipaque) less than 100mL" id="second_sub_first_{{$record->id}}"
-                                        @checked(in_array('Please use non ionic iso osmolar contrast(GE Visipaque) less than 100mL', $record->recommendation))>
-                                    <label class="form-check-label" for="second_sub_first_{{$record->id}}">Please use non ionic iso osmolar contrast(GE Visipaque) less than 100mL</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="Give N Acetylcystein 600mg 2x a day 2 days before and after CT Scan" id="second_sub_second_{{$record->id}}"
-                                        @checked(in_array('Give N Acetylcystein 600mg 2x a day 2 days before and after CT Scan', $record->recommendation))>
-                                    <label class="form-check-label" for="second_sub_second_{{$record->id}}">Give N Acetylcystein 600mg 2x a day 2 days before and after CT Scan</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="Give Trimetazidine 35mg 2x a day 2days before and after CT Scan" id="second_sub_third_{{$record->id}}"
-                                        @checked(in_array('Give Trimetazidine 35mg 2x a day 2days before and after CT Scan', $record->recommendation))>
-                                    <label class="form-check-label" for="second_sub_third_{{$record->id}}">Give Trimetazidine 35mg 2x a day 2days before and after CT Scan</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="Oral hydration at least 2 liters per day" id="second_sub_fourth_{{$record->id}}"
-                                        @checked(in_array('Oral hydration at least 2 liters per day', $record->recommendation))>
-                                    <label class="form-check-label" for="second_sub_fourth_{{$record->id}}">Oral hydration at least 2 liters per day</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="Repeat Creatinine 2 days after CT Scan" id="second_sub_fifth_{{$record->id}}"
-                                        @checked(in_array('Repeat Creatinine 2 days after CT Scan', $record->recommendation))>
-                                    <label class="form-check-label" for="second_sub_fifth_{{$record->id}}">Repeat Creatinine 2 days after CT Scan</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="For Cystatin C immediately after CT Scan" id="second_sub_sixth_{{$record->id}}"
-                                        @checked(in_array('For Cystatin C immediately after CT Scan', $record->recommendation))>
-                                    <label class="form-check-label" for="second_sub_sixth_{{$record->id}}">For Cystatin C immediately after CT Scan</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="Urine NGAL immediately after CT Scan" id="second_sub_seventh_{{$record->id}}"
-                                        @checked(in_array('Urine NGAL immediately after CT Scan', $record->recommendation))>
-                                    <label class="form-check-label" for="second_sub_seventh_{{$record->id}}">Urine NGAL immediately after CT Scan</label>
-                                </div>
-                            </fieldset>
+                        </div>
+                     
+                           
                         </div>
                     </div>
 
@@ -217,3 +167,94 @@
         </div>
     </div>
 </div>
+<script>
+    // Convert the entire collection of diagnosis and remarks to JavaScript variables
+    var diagnosisItems = @json($items->pluck('name'));
+    var remarksItems = @json($items1->pluck('name'));
+
+    // Function to process rows and display data in the table
+    function populateRows(dataType, cellClass, previousItems) {
+        document.querySelectorAll('tr').forEach((row, index) => {
+            if (index === 0) return; // Skip the header
+
+            const jsonData = previousItems[index - 1]; // Adjust index for header row
+            if (jsonData) {
+                try {
+                    const dataArray = JSON.parse(jsonData);
+                    const cell = row.querySelector(cellClass);
+                    if (cell) {
+                        cell.innerHTML = Array.isArray(dataArray) ? dataArray.join('<br>') : jsonData;
+                    } else {
+                        console.warn(`No element with class '${cellClass}' found in row ${index}`);
+                    }
+                } catch (e) {
+                    console.error('Error parsing JSON:', e);
+                }
+            } else {
+                console.warn(`No data found for row ${index}`);
+            }
+        });
+    }
+
+    // Process diagnosis and remarks rows
+    populateRows('diagnosis1', '.diagnosis-cell', diagnosisItems);
+    populateRows('remarks1', '.remarks-cell', remarksItems);
+
+    // Get unique inputs for autocomplete suggestions
+    var uniqueDiagnosisItems = [...new Set(diagnosisItems.flatMap(diagnosis => {
+        try {
+            return JSON.parse(diagnosis);
+        } catch {
+            return [];
+        }
+    }))];
+
+   var uniqueRemarksItems = [...new Set(remarksItems.flatMap(remark => {
+        try {
+            return JSON.parse(remark);
+        } catch {
+            return [];
+        }
+    }))];
+
+    // Function to show suggestions
+    function displaySuggestions(inputField, suggestionsDiv, uniqueInputs) {
+    suggestionsDiv.innerHTML = ''; // Clear previous suggestions
+    const value = inputField.value.trim();
+    if (!value) return;
+
+    const filteredInputs = uniqueInputs.filter(input => input.toLowerCase().includes(value.toLowerCase()));
+
+    if (filteredInputs.length > 0) {
+        // If there are filtered inputs, display them
+        filteredInputs.forEach(input => {
+            const suggestionItem = document.createElement('div');
+            suggestionItem.className = 'suggestion-item';
+            suggestionItem.textContent = input;
+
+            suggestionItem.addEventListener('click', () => {
+                inputField.value = input;
+                suggestionsDiv.innerHTML = ''; // Clear suggestions
+            });
+
+            suggestionsDiv.appendChild(suggestionItem);
+        });
+    } else {
+        // If no results found, show the "No results" message
+        const noResultsMessage = document.createElement('div');
+        noResultsMessage.className = 'suggestion-item no-results';
+        noResultsMessage.textContent = 'No results found. Could you please input in the references?';
+        suggestionsDiv.appendChild(noResultsMessage);
+    }
+}
+
+
+    // Add event listeners for input fields
+    document.getElementById('diagnosis1-{{$record->id}}').addEventListener('input', function() {
+        displaySuggestions(this, document.getElementById('diagnosis-suggestions-{{$record->id}}'), uniqueDiagnosisItems);
+    });
+
+    document.getElementById('remarks1-{{$record->id}}').addEventListener('input', function() {
+        displaySuggestions(this, document.getElementById('remarks-suggestions-{{$record->id}}'), uniqueRemarksItems);
+    });
+</script>

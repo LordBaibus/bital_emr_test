@@ -43,7 +43,7 @@
                     <div class="row g-2 mb-0">
                         <div class="col-6">
                             <div class="form-group row mb-1">
-                                <label for="subjective-{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Subjective</label>
+                                <label for="subjective-{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm"> Subjective</label>
                                 <div class="col-sm-12 input-group input-group-sm">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fas fa-file"></i></span>
@@ -72,7 +72,7 @@
                     <div class="row g-2 mb-0">
                         <div class="col-6">
                             <div class="form-group row mb-1">
-                                <label for="assessment-{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm">Assessment</label>
+                                <label for="assessment-{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span>Assessment</label>
                                 <div class="col-sm-12 input-group input-group-sm">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fas fa-file"></i></span>
@@ -86,9 +86,12 @@
                         <div class="col-6">
                             <div class="row mt-3 mb-1 pl-2">
                                 <div class="col-auto">
-                                    <select id="diagnosis-select-{{$record->id}}" class="form-control form-control-sm">
+                                    {{-- <select id="diagnosis-select-{{$record->id}}" class="form-control form-control-sm">
         
-                                    </select>
+                                    </select> --}}
+                                    <input class="form-control form-control-sm" style="width: 100%;text-transform: uppercase;"   placeholder="Add Diagnosis" type="text" name="diagnosisInput" id="diagnosis-{{$record->id}}" oninput="this.value = this.value.toUpperCase()" autocomplete="off">
+                                    <div class="suggestions" id="diagnosis-suggestions"></div>
+                                    <div id="diagnosis-error" style="display: none; color: red;"></div>
                                 </div>
                                 <div class="col-auto px-0">
                                     <button type="button" class="btn btn-success btn-sm" onclick="addUpdateDiagnosis({{$record->id}})">
@@ -132,10 +135,15 @@
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fas fa-file"></i></span>
                                     </div>
-                                    <textarea type="text" id="remarks-{{$record->id}}" name="remarks" 
+                                    {{-- <textarea type="text" id="remarks-{{$record->id}}" name="remarks" 
                                         class="form-control @if($errors->has('update')) @error('remarks') is-invalid @enderror @endif" 
-                                        placeholder="Remarks" value="{{ $errors->has('update') ? old('remarks') : $record->remarks }}">{{ $errors->has('update') ? old('remarks') : $record->remarks }}</textarea>
+                                        placeholder="Remarks" value="{{ $errors->has('update') ? old('remarks') : $record->remarks }}">{{ $errors->has('update') ? old('remarks') : $record->remarks }}</textarea> --}}
+                                     
+                                        <input class="form-control form-control-sm" value="{{ $errors->has('update') ? old('remarks') : $record->remarks }}" placeholder="Remarks" type="text" name="remarks" id="remarks-{{$record->id}}" oninput="this.value = this.value.toUpperCase()" autocomplete="off">
+                                    
+                                       
                                 </div>
+                                <div class="remarks_data" id="remarks-suggestions"></div>
                             </div>
                         </div>
                     </div>
@@ -169,3 +177,94 @@
         </div>
     </div>
 </div>
+<script>
+    // Convert the entire collection of diagnosis and remarks to JavaScript variables
+    const diagnosisItems = @json($items->pluck('name'));
+    const remarksItems = @json($items1->pluck('name'));
+
+    // Function to process rows and display data in the table
+    function populateRows(dataType, cellClass, previousItems) {
+        document.querySelectorAll('tr').forEach((row, index) => {
+            if (index === 0) return; // Skip the header
+
+            const jsonData = previousItems[index - 1]; // Adjust index for header row
+            if (jsonData) {
+                try {
+                    const dataArray = JSON.parse(jsonData);
+                    const cell = row.querySelector(cellClass);
+                    if (cell) {
+                        cell.innerHTML = Array.isArray(dataArray) ? dataArray.join('<br>') : jsonData;
+                    } else {
+                        console.warn(`No element with class '${cellClass}' found in row ${index}`);
+                    }
+                } catch (e) {
+                    console.error('Error parsing JSON:', e);
+                }
+            } else {
+                console.warn(`No data found for row ${index}`);
+            }
+        });
+    }
+
+    // Process diagnosis and remarks rows
+    populateRows('diagnosis', '.diagnosis-cell', diagnosisItems);
+    populateRows('remarks', '.remarks-cell', remarksItems);
+
+    // Get unique inputs for autocomplete suggestions
+    const uniqueDiagnosisItems = [...new Set(diagnosisItems.flatMap(diagnosis => {
+        try {
+            return JSON.parse(diagnosis);
+        } catch {
+            return [];
+        }
+    }))];
+
+    const uniqueRemarksItems = [...new Set(remarksItems.flatMap(remark => {
+        try {
+            return JSON.parse(remark);
+        } catch {
+            return [];
+        }
+    }))];
+
+    // Function to show suggestions
+    function displaySuggestions(inputField, suggestionsDiv, uniqueInputs) {
+    suggestionsDiv.innerHTML = ''; // Clear previous suggestions
+    const value = inputField.value.trim();
+    if (!value) return;
+
+    const filteredInputs = uniqueInputs.filter(input => input.toLowerCase().includes(value.toLowerCase()));
+
+    if (filteredInputs.length > 0) {
+        // If there are suggestions, display them
+        filteredInputs.forEach(input => {
+            const suggestionItem = document.createElement('div');
+            suggestionItem.className = 'suggestion-item';
+            suggestionItem.textContent = input;
+
+            suggestionItem.addEventListener('click', () => {
+                inputField.value = input; // Set input value to selected suggestion
+                suggestionsDiv.innerHTML = ''; // Clear suggestions
+            });
+
+            suggestionsDiv.appendChild(suggestionItem);
+        });
+    } else {
+        // If no suggestions, show the "No results" message
+        const noResultsMessage = document.createElement('div');
+        noResultsMessage.className = 'suggestion-item no-results';
+        noResultsMessage.textContent = 'No results found. Could you please input in the references?';
+        suggestionsDiv.appendChild(noResultsMessage);
+    }
+}
+
+
+    // Add event listeners for input fields
+    document.getElementById('diagnosis-{{$record->id}}').addEventListener('input', function() {
+        displaySuggestions(this, document.getElementById('diagnosis-suggestions'), uniqueDiagnosisItems);
+    });
+
+    document.getElementById('remarks-{{$record->id}}').addEventListener('input', function() {
+        displaySuggestions(this, document.getElementById('remarks-suggestions'), uniqueRemarksItems);
+    });
+</script>

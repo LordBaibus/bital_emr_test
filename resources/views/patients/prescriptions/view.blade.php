@@ -1,48 +1,63 @@
 <div class="modal fade" id="view-prescription-modal-{{$record->id}}" data-backdrop="static" data-keyboard="false" tabindex="-1">
-    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable" >
         <div class="modal-content text-left">
-            <div class="modal-header bg-alphamed px-2 py-1 text-white align-items-center">
+            <div class="modal-header bg-alphamed px-2 py-1 text-white align-items-center" >
                 <h5 class="modal-title"><i class="fas fa-print mx-2"></i>{{ $record->prescription_number }}</h5>
                 <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true" class="mr-1">&times;</span>
                 </button>
             </div>
-            <div class="moda-body px-3">
+            <div class="moda-body px-3" >
                 <div class="container px-0">
                     <div class="row g-3 justify-content-around align-items-center">
-                        <div class="col-auto align-items-center ">
-                            <img src="{{ $settings->logo1_image }}" width="100" height="100" style="border-radius: 50%;" >
+                        <div class="col-auto align-items-center">
+                             @if($owner->left_logo==null)
+              <img src="{{ asset('images/white.jpg') }}" width="100" height="100" style="border-radius: 70%;">
+                    @else
+              <img src="{{ asset('storage/' . $owner->left_logo) }}" width="100" height="100" style="border-radius: 50%;">
+                    @endif
                         </div>
+                    
                         <div class="col-auto text-center align-items-center pt-3">
-                            <h4 class="my-0" style="font-weight: bold">{{ strtoupper($settings->header_report['header_title']) }}</h4>
-                            <p class="my-0" style="font-size: 1.2rem;">{{ $settings->header_report['header_sub'] }}</p>
-                            <div style="margin-top: 15px; font-size: 1rem; text-align: center;">
-                                <div>
-                                    <span>Greencity Medical Center (room 29) Mon-Wed-Fri 2-5pm</span>
-                                </div>
-                                <div>
-                                    <span>St. John Paul II Medical Center (OPD) every Tues 3-5pm</span>
-                                </div>
-                                <div>
-                                    <span>Alphamed Building - every Thurs 3-5pm</span>
-                                </div>
+                            <h2 style="font-weight: bold; margin: 0;">{{$owner->first_name }} {{$owner->middle_name}} {{$owner->last_name}}</h2>
+                            <p style="font-size: 1.3rem; margin: 0;">{{$owner->specialty }}</p>
+                       <div style="margin-top: 15px; font-size: 1rem; text-align: center;">
+                        @php
+                        $data = $owner->clinic;
+                        $itemCount = count($data);
+                    @endphp
+                    @foreach (range(0, $itemCount - 1) as $index)
+                        <div>
+                                <span> {{ $owner->clinic ? $owner->clinic[$index] : ''}} Room( {{$owner->clinic ? $owner->room_number[$index] : ''}} ) {{$owner->clinic ? $owner->schedule[$index] : ''}}
+                                </span>
+                        </div>
+                        @endforeach
+              
+          
                             </div>
                         </div>
-                        <div class="col-auto align-items-center">
-                            <img src="{{ $settings->logo2_image }}" width="100" height="100" style="border-radius: 50%;">
+                        <div class="col-auto align-items-center ">
+                              @if($owner->right_logo==null)
+                    <img src="{{ asset('images/AlphamedLogo.png') }}" width="100" height="100" style="border-radius: 50%;">
+                    @else
+                  
+                    <img src="{{ asset('storage/' . $owner->right_logo) }}" width="100" height="100" style="border-radius: 50%;">
+                   
+                    @endif
                         </div>
+                      
                     </div>
 
                     <div class="row justify-content-center align-items-center mt-3 mb-1">
                         <h5 class="my-0" style="font-weight: bold;">Prescription</h5>
                     </div>
-
+                    <div style="max-height: 185px; overflow-y:auto; overflow-x:none;">
                     <div class="row g-4 justify-content-center align-items-center my-2">
-                        <div class="col-4 m-0">
-                            <p class="my-0">Patient name: <span style="font-weight: bold">{{ strtoupper($patient->full_name) }}</span></p>
+                        <div class="col-4 m-0" >
+                            <p class="my-0" >Patient name: <span style="font-weight: bold;">{{ strtoupper($patient->full_name) }}</span></p>
                         </div>
-                        <div class="col m-0">
-                            <p class="my-0">Age: {{ $patient->age }}</p>
+                        <div class="col m-0" >
+                            <p class="my-0" style="margin: 70px;">Age: {{ $patient->age }}</p>
                         </div>
                         <div class="col m-0">
                             <p class="my-0">Sex: {{ $patient->gender }}</p>
@@ -52,7 +67,7 @@
                         </div>
                     </div>
 
-                    <div class="container my-2 px-0">
+                    <div class="container my-2 px-0" style="max-height: 185px; overflow-y:auto;">
                         <table class="table table-sm table-bordered">
                             <thead>
                                 <tr>
@@ -66,21 +81,25 @@
                                 </tr>
                             </thead>
                             <tbody style="font-size: 0.9rem;">
-                                @foreach ($record->medication as $index => $data)
-                                    <tr>
-                                        <td>{{ $data ? $data : '' }}</td>
-                                        <td>{{ $record->quantity ? $record->quantity[$index] : 0 }}</td>
-                                        <td>{{ $record->am ? $record->am[$index] : 0 }}</td>
-                                        <td>{{ $record->nn ? $record->nn[$index] : 0 }}</td>
-                                        <td>{{ $record->pm ? $record->pm[$index] : 0 }}</td>
-                                        <td>{{ $record->bedtime ? $record->bedtime[$index] : 0 }}</td>
-                                        <td>{{ $record->remarks ? $record->remarks[$index] : '' }}</td>
-                                    </tr>
-                                @endforeach
+                      @foreach ($record->medication as $index => $data)
+    @if ($data || $record->quantity[$index] || $record->am[$index] || $record->nn[$index] || $record->pm[$index] || $record->bedtime[$index] || $record->remarks[$index])
+        <tr>
+            <td>{{ $data ?: '' }}</td>
+            <td>{{ $record->quantity[$index] ?? 0 }}</td>
+            <td>{{ $record->am[$index] ?? 0 }}</td>
+            <td>{{ $record->nn[$index] ?? 0 }}</td>
+            <td>{{ $record->pm[$index] ?? 0 }}</td>
+            <td>{{ $record->bedtime[$index] ?? 0 }}</td>
+            <td>{{ $record->remarks[$index] ?: '' }}</td>
+        </tr>
+    @endif
+@endforeach
                             </tbody>
                         </table>
                     </div>
-
+                    <div style="display: flex; justify-content: end;">
+                        <p style="margin: 0; justify-content: end;">Follow-up appointment: {{ $record->appointment_date->format('m/d/Y') }}</p>
+                    </div>
                     <div class="row g-2 justify-content-between my-3">
                         <div class="col" style="text-align: left; font-size: 0.7rem;">
                             <p class="my-0"><span style="font-weight: bold;">Note:</span> Do not change prescribed brand without my consent.</p>
@@ -89,12 +108,12 @@
                         <div class="col">
                             <div class="card px-5" style="width: auto; float: right;">
                                 <div class="card-body m-0 py-2 px-0" style="font-size: 0.7rem;">
-                                    <h6 class="my-0" style="font-size: 0.7rem; font-weight: bold;">{{ $settings->stamp_information['stamp_title']}}</h6>
-                                    <p class="my-0">{{ $settings->stamp_information['stamp_info'] }}</p>
-                                    <p class="my-0">PRC License # {{ $settings->stamp_information['prc_license'] }}</p>
-                                    <p class="my-0">PHIC Acrreditation # {{ $settings->stamp_information['phic_accreditation'] }}</p>
-                                    <p class="my-0">PTR # {{ $settings->stamp_information['ptr'] }}</p>
-                                    <p class="my-0">S2 # {{ $settings->stamp_information['s2'] }}</p>
+                                    <h3 style=" margin: 0;">{{$owner->first_name }} {{$owner->middle_name}} {{$owner->last_name}}</h3>
+                                    <p style="margin: 0;">{{$owner->specialty }}</p>
+                                    <p style="margin: 0;">PRC License # {{$owner->prc_license }}</p>
+                                    <p style="margin: 0;">PHIC Accreditation # {{$owner->philhealth_accreditation_number }} </p>
+                                    <p style="margin: 0;">PTR # {{$owner->ptr_license }}</p>
+                                    <p style="margin: 0;">S2 # {{$owner->s2_license }}</p>
                                 </div>
                             </div>
                         </div>
@@ -102,8 +121,9 @@
                     
                 </div>
             </div>
+            </div>
             <div class="modal-footer py-1">
-                <button onclick="$('#prescription-document-{{$record->id}}').print()" class="btn btn-success btn-sm">
+                <button onclick="$('#prescription-document-{{$record->id}}').print()" class="btn btn-secondary">
                     <i class="fas fa-print px-1"></i>
                     Print
                 </button>
@@ -115,5 +135,6 @@
         </div>
     </div>
 </div>
+
 
 @include('patients.prescriptions.document-template')

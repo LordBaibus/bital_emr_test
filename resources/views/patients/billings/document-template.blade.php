@@ -2,11 +2,15 @@
     <div class="container" style="font-family: sans-serif; height: 100%;">
         <div class="row">
             <div class="col-auto align-items-center">
-                @foreach ($owner->clinic as $index => $item)
-                    @if($item === $record->clinic)
-                        <img src="{{ asset("storage/{$owner->logo[$index]}") }}" width="100" height="100">
+          
+               
+              @if($owner->left_logo==null)
+             <img src="{{ asset('images/white.jpg') }}" width="100" height="100" style="border-radius: 70%;">
+                    @else
+              <img src="{{ asset('storage/' . $owner->left_logo) }}" width="100" height="100" style="border-radius: 50%;">
                     @endif
-                @endforeach
+               
+             
             </div>
             <div class="col-auto mt-auto mb-0">
                 <h2 style="letter-spacing: 3px;">BILLING<br>STATEMENT</h2>

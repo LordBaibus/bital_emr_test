@@ -27,13 +27,15 @@ class LaboratoryRecordRequest extends FormRequest
             return [
                 'entry_date' => 'required|string',
                 'result' => 'sometimes|nullable|string',
-                'laboratory_image' => ['nullable', File::image()->max(16 * 1024)]
+                'laboratory_image' => ['nullable'],
+                'laboratory_image.*' => File::image()->max(16 * 1024)
             ];
         } else if ($this->method() === 'PUT') {
             return [
                 'entry_date' => 'required|string',
                 'result' => 'sometimes|nullable|string',
-                'laboratory_image' => ['nullable', File::image()->max(16 * 1024)]
+                'laboratory_image' => ['nullable'],
+                'laboratory_image.*' => File::image()->max(16 * 1024)
             ];
         }
     }

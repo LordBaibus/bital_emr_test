@@ -5,20 +5,34 @@ namespace App\Http\Controllers\Patients;
 use App\Http\Controllers\Controller;
 use App\Models\Patients\Appointment;
 use App\Http\Requests\Patients\AppointmentRequest;
-use App\Models\OwnerProfile;
 use App\Models\Patients\Patient;
-use App\Models\Setting;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
 
 class AppointmentController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        $patients = Patient::latest()->get();
-        return view('patients.appointments.index', compact('patients'));
+        if(str_contains($request->path(), 'out-patients')) {
+
+            $outPatientAppointments = Appointment::where('appointment_for', 'Out-Patient')->latest()->get();
+            
+            return view('patients.appointments.out-patients.index', compact('outPatientAppointments'));
+
+        } else if(str_contains($request->path(), 'in-patients')) {
+
+            $inPatientAppointments = Appointment::where('appointment_for', 'In-Patient')->latest()->get();
+
+            return view('patients.appointments.in-patients.index', compact('inPatientAppointments'));
+        } else {
+
+            $patients = Patient::latest()->get();
+
+            return view('patients.appointments.index', compact('patients'));
+        }
     }
 
     /**
@@ -47,9 +61,8 @@ class AppointmentController extends Controller
      */
     public function show(Patient $patient)
     {
-        $settings = Setting::first();
         $appointments = $patient->appointments()->latest()->get();
-        return view('patients.appointments.show', compact('appointments', 'patient', 'settings'));
+        return view('patients.appointments.show', compact('appointments', 'patient'));
     }
 
     /**

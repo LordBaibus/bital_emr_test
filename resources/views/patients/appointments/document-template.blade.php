@@ -3,25 +3,38 @@
         <div class="letter-heading">
             <div style="display: flex; justify-content: space-around; align-items: center;">
                 <div style="text-align: center;">
-                    <img src="{{ $settings->logo1_image }}" width="100" height="100" style="border-radius: 50%; padding: 10px;">
+                    @if($owner->left_logo==null)
+             <img src="{{ asset('images/white.jpg') }}" width="100" height="100" style="border-radius: 70%;">
+                    @else
+              <img src="{{ asset('storage/' . $owner->left_logo) }}" width="100" height="100" style="border-radius: 50%;">
+                    @endif
                 </div>
-                <div style="text-align: center; display: flex; flex-direction: column; padding: 10px; justify-content: center;">
-                    <h3 style="font-weight: bold; margin: 0;">ALVIN G. PENAFIEL MD, MHA, FPCP, FPCCP</h3>
-                    <p style="font-size: 1.1rem; margin: 0;">Pulmonary Medicine and Critical Care</p>
-                    <div style="margin-top: 10px; font-size: 0.9rem; text-align: center;">
+                <div style="text-align: center; display: flex; flex-direction: column; justify-content: center;">
+                    <h2 style="font-weight: bold; margin: 0;">{{$owner->first_name }} {{$owner->middle_name}} {{$owner->last_name}}</h2>
+                    <p style="font-size: 1.3rem; margin: 0;">{{$owner->specialty }}</p>
+                    <div style="margin-top: 15px; font-size: 1rem; text-align: center;">
+                        @php
+                        $data = $owner->clinic;
+                        $itemCount = count($data);
+                    @endphp
+                    @foreach (range(0, $itemCount - 1) as $index)
                         <div>
-                            <span>Greencity Medical Center (room 29) Mon-Wed-Fri 2-5pm</span>
+                                <span> {{ $owner->clinic ? $owner->clinic[$index] : ''}} Room( {{$owner->clinic ? $owner->room_number[$index] : ''}} ) {{$owner->clinic ? $owner->schedule[$index] : ''}}
+                                </span>
                         </div>
-                        <div>
-                            <span>St. John Paul II Medical Center (OPD) every Tues 3-5pm</span>
-                        </div>
-                        <div>
-                            <span>Alphamed Building - every Thurs 3-5pm</span>
-                        </div>
-                    </div>
+                        @endforeach
+                 
+                </div>
+             
                 </div>
                 <div style="text-align: center;">
-                    <img src="{{ $settings->logo1_image }}" width="100" height="100" style="border-radius: 50%; padding: 10px;">
+                    @if($owner->right_logo==null)
+                    <img src="{{ asset('images/AlphamedLogo.png') }}" width="100" height="100" style="border-radius: 50%;">
+                    @else
+                  
+                    <img src="{{ asset('storage/' . $owner->right_logo) }}" width="100" height="100" style="border-radius: 50%;">
+                   
+                    @endif
                 </div>
             </div>
         </div>
@@ -42,10 +55,12 @@
                     <div style="font-weight: bold;">Appointment Date:</div>
                     <div style="margin-top: 10px;">{{ $record->appointment_date }}</div>
                 </div>
-                <div style="margin-top: 50px;">
-                    <div style="font-weight: bold;">Appointment Time:</div>
-                    <div style="margin-top: 10px;">{{ $record->appointment_time }}</div>
-                </div>
+                @if($record->appointment_for === 'Out-Patient')
+                    <div style="margin-top: 50px;">
+                        <div style="font-weight: bold;">Appointment Time:</div>
+                        <div style="margin-top: 10px;">{{ $record->appointment_time }}</div>
+                    </div>
+                @endif
             </div>
         </div>
     </div>

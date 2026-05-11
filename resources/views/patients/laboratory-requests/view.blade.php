@@ -9,34 +9,67 @@
             </div>
             <div class="modal-body">
                 <div class="d-flex justify-content-around">
-                    <div class="text-center">
-                        <img src="{{ $settings->logo1_image }}" width="100" height="100" class="rounded-circle">
-                    </div>
-                    <div class="text-center d-flex flex-column justify-content-center">
-                        <h4 class="font-weight-bold m-0">{{ strtoupper($settings->header_report['header_title']) }}</h4>
-                        <h5 class="font-weight-bold m-0">{{ $settings->header_report['header_sub'] }}</h5>
-                        <div class="mt-2 text-center">
-                            <div>
-                                <span>Greencity Medical Center (room 29) Mon-Wed-Fri 2-5pm</span>
-                            </div>
-                            <div>
-                                <span>St. John Paul II Medical Center (OPD) every Tues 3-5pm</span>
-                            </div>
-                            <div>
-                                <span>Alphamed Building - every Thurs 3-5pm</span>
-                            </div>
+                    <div style="text-align: center;">
+                    @if($owner->left_logo==null)
+             <img src="{{ asset('images/white.jpg') }}" width="100" height="100" style="border-radius: 70%;">
+                    @else
+              <img src="{{ asset('storage/' . $owner->left_logo) }}" width="100" height="100" style="border-radius: 50%;">
+                    @endif
+                </div>
+                <div style="text-align: center; display: flex; flex-direction: column; justify-content: center;">
+                    <h2 style="font-weight: bold; margin: 0;">{{$owner->first_name }} {{$owner->middle_name}} {{$owner->last_name}}</h2>
+                    <p style="font-size: 1.3rem; margin: 0;">{{$owner->specialty }}</p>
+                    <div style="margin-top: 15px; font-size: 1rem; text-align: center;">
+                        @php
+                        $data = $owner->clinic;
+                        $itemCount = count($data);
+                    @endphp
+                    @foreach (range(0, $itemCount - 1) as $index)
+                        <div>
+                                <span> {{ $owner->clinic ? $owner->clinic[$index] : ''}} Room( {{$owner->clinic ? $owner->room_number[$index] : ''}} ) {{$owner->clinic ? $owner->schedule[$index] : ''}}
+                                </span>
                         </div>
-                    </div>
-                    <div class="text-center">
-                        <img src="{{ $settings->logo2_image }}" width="100" height="100" class="rounded-circle">
-                    </div>
+                        @endforeach
+                 
+                </div>
+             
+                </div>
+                <div style="text-align: center;">
+                   
+                
+                    @if($owner->right_logo==null)
+                    <img src="{{ asset('images/AlphamedLogo.png') }}" width="100" height="100" style="border-radius: 50%;">
+                    @else
+                  
+                    <img src="{{ asset('storage/' . $owner->right_logo) }}" width="100" height="100" style="border-radius: 50%;">
+                   
+                    @endif
+                </div>
                 </div>
                 <div class="row my-4 justify-content-center">
                     <h4 class="font-weight-bold"><u>LABORATORY REQUEST</u></h4>
                 </div>
-
+                <div class="col-8">
+                    <div class="row font-weight-bold" style="font-size: 15px; display: flex; justify-content: center; align-items: center; width: 100%; gap:20%;">
+                        <u style="flex-grow: 1; text-align: right; ">{{ $patient->first_name }} {{ $patient->middle_name }} {{ $patient->last_name }}</u>
+                        <u style="font-size: 15px; text-align: right;">{{ \Carbon\Carbon::parse($record->entry_date)->format('F j, Y') }}</u>
+                    </div>
+                
+                </div>
+                <br>
                 <div class="row justify-content-center">
                     <div class="col-8">
+                        @if($record->packages)
+                            <div class="row font-weight-bold">PACKAGES</div>
+                            @foreach ($record->packages as $key => $value)
+                                <div class="row font-weight-bold ml-3">{{ ucwords(str_replace('-', ' ', $key)) }}</div>
+                                <ul class="d-flex flex-wrap w-auto">
+                                    @foreach ($value as $item)
+                                        <li class="w-50 text-wrap">{{ $item }}</li>
+                                    @endforeach
+                                </ul>
+                            @endforeach
+                        @endif
                         @if($record->hematology)
                             <div class="row font-weight-bold">HEMATOLOGY</div>
                             <ul class="d-flex flex-wrap w-auto">
@@ -80,7 +113,7 @@
 
                         <p>
                             Please have this test done on/or before 
-                            <span class="px-2 border-dark border-bottom">{{ $record->diagnostic_date->format('m/d/Y') }}</span> 
+                            <span class="px-2 border-dark border-bottom">{{ $record->diagnostic_date }}</span> 
                             at 
                             <span class="px-2 border-dark border-bottom">{{ $record->diagnostic_at }}</span>
                         </p>

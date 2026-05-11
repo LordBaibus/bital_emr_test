@@ -4,7 +4,11 @@ namespace App\Http\Controllers\Patients;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\PatientRequest;
+use App\Models\Diagnosis;
 use App\Models\Patients\Patient;
+use App\Models\Patients\VisitingRecord;
+use App\Models\Remarks;
+use App\Models\Setting;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -15,9 +19,11 @@ class PatientController extends Controller
      */
     public function index()
     {
-        $patients = Patient::latest()->get();
+        $patients = Patient::all()->unique('full_name'); // Ensure uniqueness by patient ID
+    
         return view('patients.patient-informations.index', compact('patients'));
     }
+
 
     /**
      * Show the form for creating a new resource.
@@ -39,7 +45,7 @@ class PatientController extends Controller
         $validated['first_name'] = ucwords($validated['first_name']);
         $validated['middle_name'] = ucwords($validated['middle_name']);
         $validated['last_name'] = ucwords($validated['last_name']);
-
+     
         if (DB::table('type_of_transactions')->where('name', $validated['type_of_transaction'])->doesntExist()) {
             if ($validated['type_of_transaction'] != 'NC' && 
                 $validated['type_of_transaction'] != 'GCash' && 
@@ -49,7 +55,7 @@ class PatientController extends Controller
                 ]);
             }
         }
-
+        $validated = $request->validated();
         $patient = Patient::create($validated);
         $patient->documentCount()->create();
 
@@ -59,11 +65,46 @@ class PatientController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
+    public function edits(VisitingRecord $visitingRecord)
+    {
+        return view('patients.patient-informations.edit_visiting', compact('visitingRecord')); // Show the form for editing
+    }
+    
     public function edit(Patient $patient)
     {
+        
         $typeOfTransaction = DB::table('type_of_transactions')->pluck('name');
         return view('patients.patient-informations.edit', compact('patient', 'typeOfTransaction'));
     }
+
+    public function updates(Request $request, VisitingRecord $visitingRecord)
+    {
+        $request->validate([
+            'visit_date' => 'required|date',
+            'assessment' => 'required|string',
+            // Add other validation rules as needed
+        ]);
+
+        $visitingRecord->update($request->all());
+
+        return redirect()->route('patients.index')->with('success', 'Record updated successfully.');
+    }
+
+    
+    public function show(Patient $patient)
+    {
+        $items = Diagnosis::all();
+        $items1 = Remarks::all();
+        session(['patient' => $patient]);
+        $visitingRecord = DB::table('visiting_records')
+        ->orderBy('id', 'desc') // Sort by 'id' in descending order
+        ->first(); // Retrieve the first record from the sorted results
+        $typeOfTransaction = DB::table('type_of_transactions')->pluck('name');
+        $visitingRecords = $patient->visitingRecords()->latest()->get();
+        return view('patients.patient-informations.view', compact('visitingRecords','patient', 'items','items1', 'typeOfTransaction'));
+    }
+
+
 
     /**
      * Update the specified resource in storage.
@@ -94,16 +135,23 @@ class PatientController extends Controller
     /**
      * Remove the specified resource from storage.
      */
+    
     public function destroy(Patient $patient)
     {
         $patient->delete();
 
         return redirect(route('patients.index'))->with('status', 'deleted');
     }
+    public function destroys(VisitingRecord $visitingRecord)
+    {
+        $visitingRecord->delete();
+
+        return back()->with('status', 'deleted');
+    }
 
     public function select(Patient $patient)
     {
-        session(['patient' => $patient]);
+        session(['patients' => $patient]);
 
         return back();
     }
@@ -113,7 +161,8 @@ class PatientController extends Controller
         if (session()->has('patient')) {
             session()->forget('patient');
         }
-
-        return back();
+    
+        // Redirect to the named route 'patients.patient-informations.index'
+        return redirect()->route('patients.index');
     }
 }

@@ -47,8 +47,8 @@ class DatabaseSeeder extends Seeder
 
         $patient = \App\Models\Patients\Patient::create([
             'first_name' => 'Juan',
-            'middle_name' => 'Dela',
-            'last_name' => 'Cruz',
+            'middle_name' => '',
+            'last_name' => 'Dela Cruz',
             'birthdate' => '09/05/2000',
             'gender' => 'Male',
             'civil_status' => 'Single',

@@ -103,7 +103,7 @@
                                 <i class="fas fa-print mr-2"></i>
                                 Excel
                             </button>
-                            <button type="button" class="btn btn-sm btn-primary" onclick="$('#medication-template').print('reports')">
+                            <button type="button" class="btn btn-sm btn-primary" onclick="$('#billing-template').print('reports')">
                                 <i class="fas fa-print mr-2"></i>
                                 Print
                             </button>

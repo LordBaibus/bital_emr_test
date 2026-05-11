@@ -33,13 +33,26 @@
             <div class="col-lg-8 col-md-6 col-sm-12">
                 <span>{{ $owner?->nationality ? $owner->nationality : 'N/A' }}</span>
             </div>
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <span class="font-weight-bold">Tag name: </span>
+            </div>
+            <div class="col-lg-8 col-md-6 col-sm-12">
+                <span>{{ data_get($owner, 'tag-name', 'N/A') }}</span>
+            </div>
+
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <span class="font-weight-bold">Background color: </span>
+            </div>
+            <div class="col-lg-8 col-md-6 col-sm-12">
+                <span>{{ $owner?->background ? $owner->background : 'N/A' }}</span>
+            </div>
 
             {{-- Mobile Number --}}
             <div class="col-lg-4 col-md-6 col-sm-12">
                 <span class="font-weight-bold">Mobile Number: </span>
             </div>
             <div class="col-lg-8 col-md-6 col-sm-12">
-                <span>{{ $owner?->mobile_number ? $owner->nationality : 'N/A' }}</span>
+                <span>{{ $owner?->mobile_number ? $owner->mobile_number : 'N/A' }}</span>
             </div>
 
             {{-- Email --}}
@@ -107,7 +120,7 @@
             </div>
 
             {{-- Clinic --}}
-            <div class="col-lg-4 col-sm-12 mt-4">
+            <div class="col-lg-4 col-md-6 col-sm-12 mt-4">
                 <span class="font-weight-bold">Clinic: </span><br>
                 @if ($owner)
                     @foreach ($owner?->clinic as $item)
@@ -119,7 +132,7 @@
             </div>
 
             {{-- Schedule --}}
-            <div class="col-lg-4 col-sm-12 mt-4">
+            <div class="col-lg-4 col-md-6 col-sm-12 mt-4">
                 <span class="font-weight-bold">Schedule: </span><br>
                 @if ($owner)
                     @foreach ($owner?->schedule as $item)
@@ -139,6 +152,20 @@
                     @endforeach
                 @else
                     <span class="ml-3">N/A</span>
+                @endif
+            </div>
+
+            {{-- In-Patient Clinic --}}
+            <div class="col-lg-4 col-md-6 col-sm-12 mt-4">
+                <span class="font-weight-bold">In-Patient Clinic: </span><br>
+            </div>
+            <div class="col-lg-8 col-md-6 col-sm-12 mt-4">
+                @if ($owner)
+                    @foreach ($owner?->in_patient_clinic as $item)
+                        <span>{{ $item ? $item : 'N/A' }},</span><br>
+                    @endforeach
+                @else
+                    <span>N/A</span>
                 @endif
             </div>
 
@@ -220,6 +247,30 @@
             </div>
             <div class="col-lg-8 col-md-6 col-sm-12">
                 <span>{{ $owner?->philhealth_date_of_validity ? $owner?->philhealth_date_of_validity?->format('F d, Y') : 'N/A' }}</span>
+            </div>
+
+            {{-- PTR License --}}
+            <div class="col-lg-4 col-md-6 col-sm-12 mt-4">
+                <span class="font-weight-bold">PTR License: </span>
+            </div>
+            <div class="col-lg-8 col-md-6 col-sm-12 mt-4">
+                <span>{{ $owner?->ptr_license ? $owner?->ptr_license : 'N/A' }}</span>
+            </div>
+
+            {{-- Date of Issuance --}}
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <span class="font-weight-bold">Date of Issuance: </span>
+            </div>
+            <div class="col-lg-8 col-md-6 col-sm-12">
+                <span>{{ $owner?->ptr_date_of_issuance ? $owner?->ptr_date_of_issuance?->format('F d, Y') : 'N/A' }}</span>
+            </div>
+
+            {{-- Date of Validity --}}
+            <div class="col-lg-4 col-md-6 col-sm-12">
+                <span class="font-weight-bold">Date of Validity: </span>
+            </div>
+            <div class="col-lg-8 col-md-6 col-sm-12">
+                <span>{{ $owner?->ptr_date_of_validity ? $owner?->ptr_date_of_validity?->format('F d, Y') : 'N/A' }}</span>
             </div>
 
             {{-- S2 License --}}

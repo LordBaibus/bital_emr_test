@@ -2,26 +2,41 @@
     <div class="container" style="font-family: sans-serif; width: 100%;">
         <div style="display: flex; justify-content: space-around;">
             <div style="text-align: center;">
-                <img src="{{ $settings->logo1_image }}" width="100" height="100" style="border-radius: 50%;">
-            </div>
-            <div style="text-align: center; display: flex; flex-direction: column; justify-content: center;">
-                <h2 style="font-weight: bold; margin: 0;">{{ $settings->header_report['header_title'] }}</h2>
-                <p style="font-size: 1.3rem; margin: 0;">{{ $settings->header_report['header_sub'] }}</p>
-                <div style="margin-top: 15px; font-size: 1rem; text-align: center;">
-                    <div>
-                        <span>Greencity Medical Center (room 29) Mon-Wed-Fri 2-5pm</span>
-                    </div>
-                    <div>
-                        <span>St. John Paul II Medical Center (OPD) every Tues 3-5pm</span>
-                    </div>
-                    <div>
-                        <span>Alphamed Building - every Thurs 3-5pm</span>
-                    </div>
+                    @if($owner->left_logo==null)
+             <img src="{{ asset('images/white.jpg') }}" width="100" height="100" style="border-radius: 70%;">
+                    @else
+              <img src="{{ asset('storage/' . $owner->left_logo) }}" width="100" height="100" style="border-radius: 50%;">
+                    @endif
                 </div>
-            </div>
-            <div style="text-align: center;">
-                <img src="{{ $settings->logo2_image }}" width="100" height="100" style="border-radius: 50%;">
-            </div>
+                <div style="text-align: center; display: flex; flex-direction: column; justify-content: center;">
+                    <h2 style="font-weight: bold; margin: 0;">{{$owner->first_name }} {{$owner->middle_name}} {{$owner->last_name}}</h2>
+                    <p style="font-size: 1.3rem; margin: 0;">{{$owner->specialty }}</p>
+                    <div style="margin-top: 15px; font-size: 1rem; text-align: center;">
+                        @php
+                        $data = $owner->clinic;
+                        $itemCount = count($data);
+                    @endphp
+                    @foreach (range(0, $itemCount - 1) as $index)
+                        <div>
+                                <span> {{ $owner->clinic ? $owner->clinic[$index] : ''}} Room( {{$owner->clinic ? $owner->room_number[$index] : ''}} ) {{$owner->clinic ? $owner->schedule[$index] : ''}}
+                                </span>
+                        </div>
+                        @endforeach
+                 
+                </div>
+             
+                </div>
+                <div style="text-align: center;">
+                   
+                
+                    @if($owner->right_logo==null)
+                    <img src="{{ asset('images/AlphamedLogo.png') }}" width="100" height="100" style="border-radius: 50%;">
+                    @else
+                  
+                    <img src="{{ asset('storage/' . $owner->right_logo) }}" width="100" height="100" style="border-radius: 50%;">
+                   
+                    @endif
+                </div>
         </div>
 
         <div style="text-align: center;">
@@ -56,29 +71,39 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach ($record->medication as $index => $data)
-                    <tr>
-                        <td style="padding: 5px; border: 1px solid lightgray">{{ $data ? $data : '' }}</td>
-                        <td style="padding: 5px; border: 1px solid lightgray">{{ $record->quantity ? $record->quantity[$index] : 0 }}</td>
-                        <td style="padding: 5px; border: 1px solid lightgray">{{ $record->am ? $record->am[$index] : 0 }}</td>
-                        <td style="padding: 5px; border: 1px solid lightgray">{{ $record->nn ? $record->nn[$index] : 0 }}</td>
-                        <td style="padding: 5px; border: 1px solid lightgray">{{ $record->pm ? $record->pm[$index] : 0 }}</td>
-                        <td style="padding: 5px; border: 1px solid lightgray">{{ $record->bedtime ? $record->bedtime[$index] : 0 }}</td>
-                        <td style="padding: 5px; border: 1px solid lightgray">{{ $record->remarks ? $record->remarks[$index] : '' }}</td>
-                    </tr>
-                @endforeach
+@foreach ($record->medication as $index => $data)
+    @if ($data || $record->quantity[$index] || $record->am[$index] || $record->nn[$index] || $record->pm[$index] || $record->bedtime[$index] || $record->remarks[$index])
+        <tr>
+            <td style="padding: 5px; border: 1px solid lightgray">{{ $data }}</td>
+            <td style="padding: 5px; border: 1px solid lightgray">{{ $record->quantity[$index] ?? 0 }}</td>
+            <td style="padding: 5px; border: 1px solid lightgray">{{ $record->am[$index] ?? 0 }}</td>
+            <td style="padding: 5px; border: 1px solid lightgray">{{ $record->nn[$index] ?? 0 }}</td>
+            <td style="padding: 5px; border: 1px solid lightgray">{{ $record->pm[$index] ?? 0 }}</td>
+            <td style="padding: 5px; border: 1px solid lightgray">{{ $record->bedtime[$index] ?? 0 }}</td>
+            <td style="padding: 5px; border: 1px solid lightgray">{{ $record->remarks[$index] }}</td>
+        </tr>
+    @endif
+@endforeach
             </tbody>
         </table>
+        <br>
+        <div style="display: flex; justify-content: end;">
+            <p style="margin: 0; justify-content: end;">Follow-up appointment: {{ $record->appointment_date->format('m/d/Y') }}</p>
+        </div>
+ 
 
         <div style="display: flex; justify-content: end;">
-            <div style="border: 1px solid lightgray; border-radius: 10px; padding: 15px 30px; position: absolute; bottom: 10; text-align: center;">
-                <h3 style=" margin: 0;">{{$settings->stamp_information['stamp_title'] }}</h3>
-                <p style="margin: 0;">{{$settings->stamp_information['stamp_info'] }}</p>
-                <p style="margin: 0;">PRC License # {{$settings->stamp_information['prc_license'] }}</p>
-                <p style="margin: 0;">PHIC Acrreditation # {{$settings->stamp_information['phic_accreditation'] }}</p>
-                <p style="margin: 0;">PTR # {{$settings->stamp_information['ptr'] }}</p>
-                <p style="margin: 0;">S2 # {{$settings->stamp_information['s2'] }}</p>
+            <div style="border: 1px solid lightgray; border-radius: 10px; padding: 15px 30px; bottom: 10; text-align: center;">
+                <h3 style=" margin: 0;">{{$owner->first_name }} {{$owner->middle_name}} {{$owner->last_name}}</h3>
+                <p style="margin: 0;">{{$owner->specialty }}</p>
+                <p style="margin: 0;">PRC License # {{$owner->prc_license }}</p>
+                <p style="margin: 0;">PHIC Accreditation # {{$owner->philhealth_accreditation_number }} </p>
+                <p style="margin: 0;">PTR # {{$owner->ptr_license }}</p>
+                <p style="margin: 0;">S2 # {{$owner->s2_license }}</p>
             </div>
         </div>
     </div>
 </div>
+
+
+

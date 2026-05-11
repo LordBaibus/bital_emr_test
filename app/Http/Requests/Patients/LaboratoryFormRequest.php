@@ -24,6 +24,7 @@ class LaboratoryFormRequest extends FormRequest
     {
         if($this->method() === 'POST') {
             return [
+                'packages' => 'nullable',
                 'hematology' => 'nullable',
                 'chemistry' => 'nullable',
                 'imaging_studies' => 'nullable',
@@ -35,6 +36,7 @@ class LaboratoryFormRequest extends FormRequest
             ];
         } else if ($this->method() === 'PUT') {
             return [
+                'packages' => 'nullable',
                 'hematology' => 'nullable',
                 'chemistry' => 'nullable',
                 'imaging_studies' => 'nullable',
@@ -50,6 +52,7 @@ class LaboratoryFormRequest extends FormRequest
     public function prepareForValidation()
     {
         $this->merge([
+            'packages' => json_decode($this->packages, true),
             'hematology' => json_decode($this->hematology),
             'chemistry' => json_decode($this->chemistry, true),
             'imaging_studies' => json_decode($this->imaging_studies, true),

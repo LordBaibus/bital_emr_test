@@ -88,15 +88,24 @@
                                 </div>
                             </div>
                             <div class="form-group row mb-1">
-                                <label for="diagnosis" class="col-sm-12 col-form-label col-form-label-sm">Diagnosis:</label>
-                                <div class="col-sm-12 input-group input-group-sm">
+                                <label for="diagnosis" class="col-sm-3 col-form-label col-form-label-sm"> Diagnosis:</label>
+                                <div class="col-auto">
+                                    <input class="form-control form-control-sm col-12 @if($errors->has('store')) @error('diagnosis') is-invalid @enderror @endif" placeholder="Add Diagnosis"  type="text" name="diagnosis1" id="diagnosis1" oninput="this.value = this.value.toUpperCase()" autocomplete="off">
+                                    <div class="suggestions" id="suggestions"></div>
+                                    <div id="diagnosis-error-select" style="display: none; color: red;"></div>
+                                </div>
+                                <div class="col-auto px-0">
+                                    <button type="button" onclick="addDiagnosis()" class="btn btn-sm btn-success px-3">
+                                        Add
+                                    </button>
+                                </div>     
+                                <div class="col-sm-12 input-group input-group-sm" style="margin-top:10px;">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fas fa-file"></i></span>
                                     </div>
-                                    <textarea id="diagnosis" name="diagnosis" placeholder="Diagnosis"
-                                        class="form-control @if($errors->has('store')) @error('diagnosis') is-invalid @enderror @endif"
-                                        value="{{ $errors->has('store') ? old('diagnosis') : '' }}">{{ $errors->has('store') ? old('diagnosis') : '' }}</textarea>
+                                    <textarea type="text" id="diagnosis" name="diagnosis" required class="form-control @if($errors->has('store')) @error('diagnosis') is-invalid @enderror @endif" placeholder="Diagnosis" value="{{ $errors->has('store') ? old('diagnosis') : '' }}"></textarea>
                                 </div>
+                      
                             </div>
                         </div>
                         <div class="col-6">
@@ -116,16 +125,27 @@
                     
                     <div class="row g-2">
                         <div class="col-6">
+                        
+
                             <div class="form-group row mb-1">
-                                <label for="medications" class="col-sm-12 col-form-label col-form-label-sm">Medications:</label>
-                                <div class="col-sm-12 input-group input-group-sm">
+                                <label for="diagnosis" class="col-sm-3 col-form-label col-form-label-sm">Medications:</label>
+                                <div class="col-auto">
+                                    <input class="form-control form-control-sm col-12 @if($errors->has('store')) @error('medications') is-invalid @enderror @endif" placeholder="Add Medications"  type="text" name="medications1" id="medications1" oninput="this.value = this.value.toUpperCase()" autocomplete="off">
+                                    <div class="suggestions" id="medications_data"></div>
+                                    <div id="diagnosis-error-select" style="display: none; color: red;"></div>
+                                </div>
+                                <div class="col-auto px-0">
+                                    <button type="button" onclick="addMedications()" class="btn btn-sm btn-success px-3">
+                                        Add
+                                    </button>
+                                </div>     
+                                <div class="col-sm-12 input-group input-group-sm" style="margin-top:10px;">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fas fa-file"></i></span>
                                     </div>
-                                    <textarea id="medications" name="medications" placeholder="Medications"
-                                        class="form-control @if($errors->has('store')) @error('medications') is-invalid @enderror @endif"
-                                        value="{{ $errors->has('store') ? old('medications') : '' }}">{{ $errors->has('store') ? old('medications') : '' }}</textarea>
+                                    <textarea type="text" id="medications" name="medications" required class="form-control @if($errors->has('store')) @error('medications') is-invalid @enderror @endif" placeholder="Medications" value="{{ $errors->has('store') ? old('medications') : '' }}"></textarea>
                                 </div>
+                      
                             </div>
                         </div>
                         <div class="col-6">
@@ -157,3 +177,99 @@
         </div>
     </div>
 </div>
+
+<script>
+    // Convert the entire collection of diagnosis and remarks to JavaScript variables
+    const previousDiagnosisInputs = @json($items->pluck('name'));
+    const previousMedicationsInputs = @json($items1->pluck('name'));
+
+    // Function to process rows and display data in the table
+    function processRows(data, cellClass, previousInputs) {
+        document.querySelectorAll('tr').forEach((row, index) => {
+            if (index === 0) return; // Skip the header
+
+            const jsonData = previousInputs[index - 1]; // Adjust index for header row
+            if (jsonData) {
+                try {
+                    const dataArray = JSON.parse(jsonData);
+                    const cell = row.querySelector(cellClass);
+                    if (cell) {
+                        cell.innerHTML = Array.isArray(dataArray) ? dataArray.join('<br>') : jsonData;
+                    } else {
+                        console.warn(`No element with class '${cellClass}' found in row ${index}`);
+                    }
+                } catch (e) {
+                    console.error('Error parsing JSON:', e);
+                }
+            } else {
+                console.warn(`No data found for row ${index}`);
+            }
+        });
+    }
+
+    // Process diagnosis and remarks rows
+    processRows('diagnosis1', '.diagnosis-cell', previousDiagnosisInputs);
+    processRows('medications1', '.medications-cell', previousMedicationsInputs);
+
+    // Get unique inputs for autocomplete suggestions
+    const uniqueDiagnosisInputs = [...new Set(previousDiagnosisInputs.flatMap(diagnosis => {
+        try {
+            return JSON.parse(diagnosis);
+        } catch {
+            return [];
+        }
+    }))];
+
+    const uniqueRemarksInputs = [...new Set(previousMedicationsInputs.flatMap(remark => {
+        try {
+            return JSON.parse(remark);
+        } catch {
+            return [];
+        }
+    }))];
+
+    // Function to show suggestions
+    function showSuggestions(inputElement, suggestionsDiv, uniqueInputs) {
+    // Clear previous suggestions
+    suggestionsDiv.innerHTML = '';
+    
+    const value = inputElement.value.trim();
+    if (!value) return;
+
+    // Filter unique inputs to include any item containing the current input
+    const filteredInputs = uniqueInputs.filter(input => input.toLowerCase().includes(value.toLowerCase()));
+
+    if (filteredInputs.length > 0) {
+        // If there are filtered results, display them
+        filteredInputs.forEach(input => {
+            const suggestionItem = document.createElement('div');
+            suggestionItem.className = 'suggestion-item';
+            suggestionItem.textContent = input;
+            
+            // Add click event to suggestion item
+            suggestionItem.addEventListener('click', () => {
+                inputElement.value = input;
+                suggestionsDiv.innerHTML = ''; // Clear suggestions
+            });
+            
+            suggestionsDiv.appendChild(suggestionItem);
+        });
+    } else {
+        // If no results found, show the "No results" message
+        const noResultsMessage = document.createElement('div');
+        noResultsMessage.className = 'suggestion-item no-results';
+        noResultsMessage.textContent = 'No results found. Could you please input in the references?';
+        suggestionsDiv.appendChild(noResultsMessage);
+    }
+}
+
+
+    // Add event listeners for input fields
+    document.getElementById('diagnosis1').addEventListener('input', function() {
+        showSuggestions(this, document.getElementById('suggestions'), uniqueDiagnosisInputs);
+    });
+
+    document.getElementById('medications1').addEventListener('input', function() {
+        showSuggestions(this, document.getElementById('medications_data'), uniqueRemarksInputs);
+    });
+</script>

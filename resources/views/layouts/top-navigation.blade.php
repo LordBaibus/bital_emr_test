@@ -1,77 +1,100 @@
-<li class="nav-item" data-toggle="tooltip" data-title="Visiting Record">
-    <a href="{{ session()->has('patient') ? route('visiting_records.view', session('patient')) : route('visiting_records.index') }}" class="nav-link ">
-        <i class="fas fa-file-alt fa-lg"></i>
+@if(str_contains(Request::path(), 'patients'))
+@if(session()->has('patient'))
+<li class="nav-items" data-toggle="tooltip" >
+    <a   style="font-size: 13px; " href="{{ session()->has('patient') ? route('visiting_records.view', session('patient')) : route('visiting_records.index') }}" class="nav-link ">
+    Visiting Record
     </a>
 </li>
 
-<li class="nav-item" data-toggle="tooltip" data-title="Laboratory Record">
-    <a href="{{ session()->has('patient') ? route('laboratory_records.view', session('patient')) : route('laboratory_records.index') }}" class="nav-link ">
-        <i class="fas fa-microscope fa-lg"></i>
+<li class="nav-items" data-toggle="tooltip" >
+    <a  style="font-size: 13px; "href="{{ session()->has('patient') ? route('laboratory_records.view', session('patient')) : route('laboratory_records.index') }}" class="nav-link ">
+    Laboratory Record
     </a>
 </li>
 
-<li class="nav-item" data-toggle="tooltip" data-title="Prescription">
-    <a href="{{ session()->has('patient') ? route('prescriptions.view', session('patient')) : route('prescriptions.index') }}" class="nav-link ">
-        <i class="fas fa-prescription fa-lg"></i>
+<li class="nav-items" data-toggle="tooltip" >
+    <a    style="font-size: 13px;"href="{{ session()->has('patient') ? route('prescriptions.view', session('patient')) : route('prescriptions.index') }}" class="nav-link ">
+    Prescription
     </a>
 </li>
 
-<li class="nav-item" data-toggle="tooltip" data-title="Laboratory Request">
-    <a href="{{ session()->has('patient') ? route('laboratory_requests.view', session('patient')) : route('laboratory_requests.index') }}" class="nav-link ">
-        <i class="fas fa-flask fa-lg"></i>
+<li class="nav-items" data-toggle="tooltip">
+    <a   style="font-size: 13px;" href="{{ session()->has('patient') ? route('laboratory_requests.view', session('patient')) : route('laboratory_requests.index') }}" class="nav-link ">
+       Laboratory Request
     </a>
 </li>
 
-<li class="nav-item dropdown" data-toggle="tooltip" data-placement="auto" data-title="Medical Forms">
-    <a class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" aria-expanded="false">
-        <i class="fas fa-list fa-lg"></i>
+<li class="nav-items dropdown" data-toggle="tooltip" data-placement="auto" >
+    <a   style="font-size: 13px;" class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" aria-expanded="false">
+     Medical Forms
     </a>
 
     <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
-        <a class="dropdown-item" href="{{ session()->has('patient') ? route('out_patients.view', session('patient')) : route('out_patients.index') }}">
-            <i class="fas fa-file-export fa-2x"></i>
+        <a   class="dropdown-item" href="{{ session()->has('patient') ? route('out_patients.view', session('patient')) : route('out_patients.index') }}">
+
             Medical Certificate (Out-Patient)
         </a>
         <a class="dropdown-item" href="{{ session()->has('patient') ? route('in_patients.view', session('patient')) : route('in_patients.index') }}">
-            <i class="fas fa-file-import fa-2x"></i>
+
             Medical Certificate (In-Patient)
         </a>
         <a class="dropdown-item" href="{{ session()->has('patient') ? route('referral_forms.view', session('patient')) : route('referral_forms.index') }}">
-            <i class="fas fa-file-prescription fa-2x mr-2"></i>
+
             Referral Forms
         </a>
         <a class="dropdown-item" href="{{ session()->has('patient') ? route('admitting_orders.view', session('patient')) : route('admitting_orders.index') }}">
-            <i class="fas fa-file-download fa-2x mr-2"></i>
+           
             Admitting Orders
         </a>
         <a class="dropdown-item" href="{{ session()->has('patient') ? route('procedure_forms.view', session('patient')) : route('procedure_forms.index') }}">
-            <i class="fas fa-file-upload fa-2x mr-2"></i>
+  
             Procedure Form
         </a>
         <a class="dropdown-item" href="{{ session()->has('patient') ? route('operative_techniques.view', session('patient')) : route('operative_techniques.index') }}">
-            <i class="fas fa-file-archive fa-2x mr-2"></i>
+         
             Operative Technique
         </a>
         <a class="dropdown-item" href="{{ session()->has('patient') ? route('medical_clearances.view', session('patient')) : route('medical_clearances.index') }}">
-            <i class="fas fa-file-medical fa-2x mr-2"></i>
+
             Medical Clearance
         </a>
         <a class="dropdown-item" href="{{ session()->has('patient') ? route('clinical_abstracts.view', session('patient')) : route('clinical_abstracts.index') }}">
-            <i class="fas fa-file-contract fa-2x mr-2"></i>
+
             Clinical Abstract
         </a>
     </ul>
 </li>
 
-<li class="nav-item" data-toggle="tooltip" data-title="Billing">
-    <a href="{{ session()->has('patient') ? route('billings.view', session('patient')) : route('billings.index') }}" class="nav-link ">
-        <i class="fas fa-file-invoice-dollar fa-lg"></i>
+<li class="nav-items" data-toggle="tooltip">
+    <a   style="font-size: 13px;" href="{{ session()->has('patient') ? route('billings.view', session('patient')) : route('billings.index') }}" class="nav-link ">
+        Billing
     </a>
 </li>
 
 
-<li class="nav-item" data-toggle="tooltip" data-title="Appointments">
-    <a href="{{ session()->has('patient') ? route('appointments.view', session('patient')) : route('appointments.index') }}" class="nav-link ">
-        <i class="fas fa-calendar-check fa-lg"></i>
+<li class="nav-items dropdown" data-toggle="tooltip" data-placement="auto" >
+    <a style="font-size: 13px;" class="nav-link dropdown-toggle" href="#" data-toggle="dropdown" aria-expanded="false">
+      Appointments
     </a>
+
+    <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-right">
+        <a class="dropdown-item" href="{{ route('appointments.out_patients') }}">
+           
+            Out-Patient Appointments
+        </a>
+        <a class="dropdown-item" href="{{ route('appointments.in_patients') }}">
+    
+            In-Patient Appointments
+        </a>
+        <a class="dropdown-item" href="{{ session()->has('patient') ? route('appointments.view', session('patient')) : route('appointments.index') }}">
+         
+            Patient Appointments
+        </a>
+    </ul>
+    
 </li>
+      @endif
+        @endif
+
+
+

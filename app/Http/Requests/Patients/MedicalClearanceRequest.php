@@ -31,7 +31,8 @@ class MedicalClearanceRequest extends FormRequest
                 'recommendation' => 'sometimes|nullable|string',
                 'physician' => 'required|string',
                 'license_number' => 'required|string',
-                'ptr' => 'required|string'
+                'ptr' => 'required|string',
+                'others' => 'sometimes|nullable|string',
             ];
         } else if($this->method() === 'PUT') {
             return [
@@ -42,7 +43,8 @@ class MedicalClearanceRequest extends FormRequest
                 'recommendation' => 'sometimes|nullable|string',
                 'physician' => 'required|string',
                 'license_number' => 'required|string',
-                'ptr' => 'required|string'
+                'ptr' => 'required|string',
+                'others' => 'sometimes|nullable|string',
             ];
         }
     }

@@ -12,6 +12,7 @@ class DocumentCount extends Model
     use HasFactory;
 
     protected $fillable = [
+        'tabulated_record_count',
         'visiting_record_count',
         'laboratory_record_count',
         'prescription_count',

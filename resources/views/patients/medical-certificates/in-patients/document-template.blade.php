@@ -3,25 +3,40 @@
         <div class="letter-heading">
             <div style="display: flex; justify-content: space-around; align-items: center;">
                 <div style="text-align: center;">
-                    <img src="{{ $settings->logo1_image }}" width="100" height="100" style="border-radius: 50%; padding: 10px;">
+                    @if($owner->left_logo==null)
+             <img src="{{ asset('images/white.jpg') }}" width="100" height="100" style="border-radius: 70%;">
+                    @else
+              <img src="{{ asset('storage/' . $owner->left_logo) }}" width="100" height="100" style="border-radius: 50%;">
+                    @endif
                 </div>
-                <div style="text-align: center; display: flex; flex-direction: column; padding: 10px; justify-content: center;">
-                    <h3 style="font-weight: bold; margin: 0;">ALVIN G. PENAFIEL MD, MHA, FPCP, FPCCP</h3>
-                    <p style="font-size: 1.1rem; margin: 0;">Pulmonary Medicine and Critical Care</p>
-                    <div style="margin-top: 10px; font-size: 0.9rem; text-align: center;">
+                <div style="text-align: center; display: flex; flex-direction: column; justify-content: center;">
+                    <h2 style="font-weight: bold; margin: 0;">{{$owner->first_name }} {{$owner->middle_name}} {{$owner->last_name}}</h2>
+                    <p style="font-size: 1.3rem; margin: 0;">{{$owner->specialty }}</p>
+                    <div style="margin-top: 15px; font-size: 1rem; text-align: center;">
+                        @php
+                        $data = $owner->clinic;
+                        $itemCount = count($data);
+                    @endphp
+                    @foreach (range(0, $itemCount - 1) as $index)
                         <div>
-                            <span>Greencity Medical Center (room 29) Mon-Wed-Fri 2-5pm</span>
+                                <span> {{ $owner->clinic ? $owner->clinic[$index] : ''}} Room( {{$owner->clinic ? $owner->room_number[$index] : ''}} ) {{$owner->clinic ? $owner->schedule[$index] : ''}}
+                                </span>
                         </div>
-                        <div>
-                            <span>St. John Paul II Medical Center (OPD) every Tues 3-5pm</span>
-                        </div>
-                        <div>
-                            <span>Alphamed Building - every Thurs 3-5pm</span>
-                        </div>
-                    </div>
+                        @endforeach
+                 
+                </div>
+             
                 </div>
                 <div style="text-align: center;">
-                    <img src="{{ $settings->logo1_image }}" width="100" height="100" style="border-radius: 50%; padding: 10px;">
+                   
+                
+                    @if($owner->right_logo==null)
+                    <img src="{{ asset('images/AlphamedLogo.png') }}" width="100" height="100" style="border-radius: 50%;">
+                    @else
+                  
+                    <img src="{{ asset('storage/' . $owner->right_logo) }}" width="100" height="100" style="border-radius: 50%;">
+                   
+                    @endif
                 </div>
             </div>
         </div>
@@ -34,6 +49,10 @@
                     <span>Certificate No. : <span style="border-bottom: 1px solid black; padding: 0 10px;">{{ $record->certificate_number }}</span></span>
                 </div>
                 <div>
+                    <span style="font-weight: bold;">  {{ \Carbon\Carbon::parse($record->date_of_med)->format('j F Y') }}</span>
+                </div>
+                <br>
+                <div>
                     <span>To Whom It May Concern,</span>
                 </div>
                 <div style="margin-top: 50px;">
@@ -41,39 +60,39 @@
                         This is to certify that, <span style="border-bottom: 1px solid black; padding: 0 10px;">{{ $patient->full_name }}</span>,
                         <span style="border-bottom: 1px solid black; padding: 0 10px;">{{ $patient->age }}</span>, a resident of 
                         <span style="border-bottom: 1px solid black; padding: 0 10px;">{{ $patient->address }}</span>,
-                        was confined in this institution from 
-                        <span style="border-bottom: 1px solid black; padding: 0 10px;">{{ $record->date_of_admission->format('m/d/Y') }}</span>
-                        to
-                        <span style="border-bottom: 1px solid black; padding: 0 10px;">{{ $record->date_of_discharge->format('m/d/Y') }}</span>
-                        because of:
+                        was confined at  <span style="border-bottom: 1px solid black; padding: 0 10px;">{{ $record->confine}}</span> from
+                        <span style="border-bottom: 1px solid black; padding: 0 10px;">
+                            {{ $record->date_of_admission->format('d F Y') }}
+                        </span>
+                         to
+                         <span style="border-bottom: 1px solid black; padding: 0 10px;">
+                            {{ $record->date_of_discharge->format('d F Y') }}
+                        </span>
+                       due to
                     </p>
                 </div>
                 <div style="margin-top: 10px;">
-                    <div style="display: grid; grid-template-columns: 1fr 4fr; margin-top: 20px;">
-                        <div style="font-weight: bold;">
-                            Diagnosis:
-                        </div>
-                        <div style="border-bottom: 1px solid black;">
-                            <div style="text-wrap: wrap; padding: 0 5px;">{{ $record->diagnosis }}</div>
-                        </div>
+                  
+                    <div style="margin-top: 50px;">
+                        <div style="font-weight: bold;">  Diagnosis:</div>
+                        <span style="margin-top: 10px; overflow-wrap: break-word; border-bottom: 1px solid black; padding: 0 5px;">{{ $record->diagnosis }}</span>
                     </div>
-                    <div style="display: grid; grid-template-columns: 1fr 4fr; margin-top: 20px;">
-                        <div style="font-weight: bold;">
-                            Operation:
-                        </div>
-                        <div style="border-bottom: 1px solid black;">
-                            <div style="text-wrap: wrap; padding: 0 5px;">{{ $record->operation }}</div>
-                        </div>
+                    <div style="margin-top: 50px;">
+                        <div style="font-weight: bold;"> Operation:</div>
+                        <span style="margin-top: 10px; overflow-wrap: break-word; border-bottom: 1px solid black; padding: 0 5px;">{{ $record->operation }}</span>
                     </div>
-                    <div style="margin-top: 20px;">
-                        <div style="margin-bottom: 10px; font-weight: bold;">Remarks:</div>
-                        <div style="border-bottom: 1px solid black; padding: 0 5px; text-wrap: wrap;">{{ $record->remarks }}</div>
+                    <div style="margin-top: 50px;">
+                        <div style="font-weight: bold;"> Remarks:</div>
+                        <span style="margin-top: 10px; overflow-wrap: break-word; border-bottom: 1px solid black; padding: 0 5px;">{{ $record->remarks }}</span>
                     </div>
+                 
                 </div>
+            
                 <div style="margin-top: 30px;">
                     <p>
                         This certification is issued upon the request of the patient for whatever purpose/s it may serve
-                        <span style="border-bottom: 1px solid black; padding: 0 5px;">{{ $record->disclaimer }}</span>
+       
+                        <span style="margin-top: 10px; overflow-wrap: break-word; border-bottom: 1px solid black; padding: 0 5px;">{{ $record->disclaimer }}</span>
                     </p>
                 </div>
             </div>
@@ -86,7 +105,7 @@
                     <div style="margin-left: 15px; margin-top: 10px;">PTR #: <span style="border-bottom: 1px solid black; padding: 0 5px;">{{ $record->ptr }}</span></div>
                 </div>
             </div>
-            <div style="position: absolute; bottom: 0; left: 0; right: 0; margin-left: auto; margin-right: auto; width: 80%; text-align: center;">
+            <div style="bottom: 0; left: 0; right: 0; margin-left: auto; margin-right: auto; width: 80%; text-align: center;">
                 <div style="font-size: 0.8rem;">
                     Greecity Medical Center clinic, Jose Abad Santos Avenue, CSFP; tel: 09429744142
                 </div>

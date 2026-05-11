@@ -12,14 +12,18 @@
     font-family: 'Web Serveroff', sans-serif;
 }
 
-.guest-html {
-    background-image: url('/public/images/LoginBackground.png');
-    background-repeat: no-repeat;
-    background-position: center;
-    background-size: cover;
-}
 
-#login-form .btn:hover {
+
+.guest-html {
+    background-image: url('/images/LoginBackground.png'); /* Adjusted file path */
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+
+}
+/* Optional: For responsiveness, you can limit the width on smaller screens */
+
+/* #login-form .btn:hover {
     background-color: #27ae60 ;
 }
 
@@ -75,6 +79,6 @@
 #login-form:hover {
     box-shadow: 5px 5px 50px white;
     transition: box-shadow 0.15s ease-in-out;
-}
+} */
 
 /* End of login css */

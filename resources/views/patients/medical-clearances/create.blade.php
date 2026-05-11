@@ -61,37 +61,34 @@
                             </div>
                             <div class="form-group row mb-0">
                                 <label for="diagnosis" class="col-sm-3 col-form-label col-form-label-sm">Diagnosis:</label>
-                                <div class="col-sm-8 input-group input-group-sm mb-2">
-                                    <select id="visit-record-diagnosis-container" class="form-control form-control-sm" style="width: 95%;">
-                                        <option></option>
-                                        @if($patient->visitingRecords()->exists())
-                                            @foreach ($patient->visitingRecords()->latest()->get() as $value)
-                                                <option value="{{$value->assessment}}">{{ $value->visit_number }}</option>
-                                            @endforeach
-                                        @endif
-                                    </select>
+                                <div class="col-auto">
+                                    <input class="form-control form-control-sm col-12 @if($errors->has('store')) @error('diagnosis') is-invalid @enderror @endif" placeholder="Add Diagnosis"  type="text" name="diagnosis1" id="diagnosis1" oninput="this.value = this.value.toUpperCase()" autocomplete="off">
+                                    <div class="suggestions" id="suggestions"></div>
+                                    <div id="diagnosis-error-select" style="display: none; color: red;"></div>
                                 </div>
-                                <div class="col-sm-1 input-group input-group-sm mb-2 justify-content-end">
-                                    <button type="button" onclick="addAssessment()" class="btn btn-sm btn-success px-2">
+                                <div class="col-auto px-0">
+                                    <button type="button" onclick="addAssessment()" class="btn btn-sm btn-success px-3">
                                         Add
                                     </button>
-                                </div>
-                                <div class="col-sm-12 input-group input-group-sm">
+                                </div>     
+                                <div class="col-sm-12 input-group input-group-sm" style="margin-top:10px;">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fas fa-file"></i></span>
                                     </div>
                                     <textarea type="text" id="diagnosis" name="diagnosis" class="form-control @if($errors->has('store')) @error('diagnosis') is-invalid @enderror @endif" placeholder="Diagnosis" value="{{ $errors->has('store') ? old('diagnosis') : '' }}"></textarea>
                                 </div>
                             </div>
+                       
                             <div class="form-group row mb-0">
                                 <label for="physician" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Physician:</label>
                                 <div class="col-sm-12 input-group input-group-sm">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fas fa-user"></i></span>
                                     </div>
-                                    <input type="text" id="physician" name="physician" required class="form-control @if($errors->has('store')) @error('physician') is-invalid @enderror @endif" placeholder="Physician" value="{{ $errors->has('store') ? old('physician') : '' }}">
+                                    <input type="text" id="physician" name="physician" required class="form-control @if($errors->has('store')) @error('physician') is-invalid @enderror @endif" placeholder="Physician" value="{{ $errors->has('store') ? old('physician') : $owner?->full_name }}">
                                 </div>
                             </div>
+                            
                             <div class="form-group row g-2 mb-0">
                                 <div class="col px-0">
                                     <label for="license_number" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> License No.:</label>
@@ -99,7 +96,7 @@
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"><i class="fas fa-credit-card"></i></span>
                                         </div>
-                                        <input type="text" id="license_number" name="license_number" required class="form-control @if($errors->has('store')) @error('license_number') is-invalid @enderror @endif" placeholder="License Number" value="{{ $errors->has('store') ? old('license_number') : '' }}">
+                                        <input type="text" id="license_number" name="license_number" required class="form-control @if($errors->has('store')) @error('license_number') is-invalid @enderror @endif" placeholder="License Number" value="{{ $errors->has('store') ? old('license_number') : $owner?->prc_license }}">
                                     </div>
                                 </div>
                                 <div class="col px-0">
@@ -108,7 +105,7 @@
                                         <div class="input-group-prepend">
                                             <span class="input-group-text"><i class="fas fa-credit-card"></i></span>
                                         </div>
-                                        <input type="text" id="ptr" name="ptr" required class="form-control @if($errors->has('store')) @error('ptr') is-invalid @enderror @endif" placeholder="PTR" value="{{ $errors->has('store') ? old('ptr') : '' }}">
+                                        <input type="text" id="ptr" name="ptr" required class="form-control @if($errors->has('store')) @error('ptr') is-invalid @enderror @endif" placeholder="PTR" value="{{ $errors->has('store') ? old('ptr') : $owner?->ptr_license }}">
                                     </div>
                                 </div>
                             </div>
@@ -118,59 +115,26 @@
                             <div class="form-group row mb-0">
                                 <label class="col-sm-12 col-form-label col-form-label-sm">Recommendation:</label>
                             </div>
+                            @foreach($clearance_items as $index => $record)
                             <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="May go ahead with contemplated surgery" id="first" onchange="firstCheckbox()">
-                                <label class="form-check-label" for="first">May go ahead with contemplated surgery</label>
+                                <input class="form-check-input" type="checkbox" value="{{ $record->name }}" id="first_{{ $index }}" onchange="setValue({{ $index }})">
+                                <label class="form-check-label" for="first_{{ $index }}">{{ $record->name }}</label>
                             </div>
-                            <fieldset id="first-fieldset" disabled class="ml-5 text-wrap">
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="No NSAIDs and COX-2 inhibitors as pain reliever" id="first_sub_first">
-                                    <label class="form-check-label" for="first_sub_first">No NSAIDs and COX-2 inhibitors as pain reliever</label>
+                        @endforeach
+
+                        <div class="form-group row mb-0">
+                            <label for="physician" class="col-sm-12 col-form-label col-form-label-sm"> Others:</label>
+                            <div class="col-sm-12 input-group input-group-sm" >
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-file"></i></span>
                                 </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="Avoid fluid overload" id="first_sub_second">
-                                    <label class="form-check-label" for="first_sub_second">Avoid fluid overload</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="No potassium containing IV Fluid" id="first_sub_third">
-                                    <label class="form-check-label" for="first_sub_third">No potassium containing IV Fluid</label>
-                                </div>
-                            </fieldset>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" value="May go ahead with contemplated CT Scan with contrast" id="second" onchange="secondCheckbox()">
-                                <label class="form-check-label" for="second">May go ahead with contemplated CT Scan with contrast</label>
+                                <textarea type="text" id="others" name="others" class="form-control @if($errors->has('store')) @error('others') is-invalid @enderror @endif" placeholder="Others" value="{{ $errors->has('store') ? old('others') : '' }}"></textarea>
                             </div>
-                            <fieldset id="second-fieldset" disabled class="ml-5 text-wrap">
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="Please use non ionic iso osmolar contrast(GE Visipaque) less than 100mL" id="second_sub_first">
-                                    <label class="form-check-label" for="second_sub_first">Please use non ionic iso osmolar contrast(GE Visipaque) less than 100mL</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="Give N Acetylcystein 600mg 2x a day 2 days before and after CT Scan" id="second_sub_second">
-                                    <label class="form-check-label" for="second_sub_second">Give N Acetylcystein 600mg 2x a day 2 days before and after CT Scan</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="Give Trimetazidine 35mg 2x a day 2days before and after CT Scan" id="second_sub_third">
-                                    <label class="form-check-label" for="second_sub_third">Give Trimetazidine 35mg 2x a day 2days before and after CT Scan</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="Oral hydration at least 2 liters per day" id="second_sub_fourth">
-                                    <label class="form-check-label" for="second_sub_fourth">Oral hydration at least 2 liters per day</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="Repeat Creatinine 2 days after CT Scan" id="second_sub_fifth">
-                                    <label class="form-check-label" for="second_sub_fifth">Repeat Creatinine 2 days after CT Scan</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="For Cystatin C immediately after CT Scan" id="second_sub_sixth">
-                                    <label class="form-check-label" for="second_sub_sixth">For Cystatin C immediately after CT Scan</label>
-                                </div>
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" value="Urine NGAL immediately after CT Scan" id="second_sub_seventh">
-                                    <label class="form-check-label" for="second_sub_seventh">Urine NGAL immediately after CT Scan</label>
-                                </div>
-                            </fieldset>
                         </div>
+                           
+                        </div>
+
+                        
                     </div>
 
                     
@@ -194,3 +158,98 @@
         </div>
     </div>
 </div>
+<script>
+    // Convert the entire collection of diagnosis and remarks to JavaScript variables
+    const previousDiagnosisInputs = @json($items->pluck('name'));
+    const previousRemarksInputs = @json($items1->pluck('name'));
+
+    // Function to process rows and display data in the table
+    function processRows(data, cellClass, previousInputs) {
+        document.querySelectorAll('tr').forEach((row, index) => {
+            if (index === 0) return; // Skip the header
+
+            const jsonData = previousInputs[index - 1]; // Adjust index for header row
+            if (jsonData) {
+                try {
+                    const dataArray = JSON.parse(jsonData);
+                    const cell = row.querySelector(cellClass);
+                    if (cell) {
+                        cell.innerHTML = Array.isArray(dataArray) ? dataArray.join('<br>') : jsonData;
+                    } else {
+                        console.warn(`No element with class '${cellClass}' found in row ${index}`);
+                    }
+                } catch (e) {
+                    console.error('Error parsing JSON:', e);
+                }
+            } else {
+                console.warn(`No data found for row ${index}`);
+            }
+        });
+    }
+
+    // Process diagnosis and remarks rows
+    processRows('diagnosis1', '.diagnosis-cell', previousDiagnosisInputs);
+    processRows('remarks1', '.remarks-cell', previousRemarksInputs);
+
+    // Get unique inputs for autocomplete suggestions
+    const uniqueDiagnosisInputs = [...new Set(previousDiagnosisInputs.flatMap(diagnosis => {
+        try {
+            return JSON.parse(diagnosis);
+        } catch {
+            return [];
+        }
+    }))];
+
+    const uniqueRemarksInputs = [...new Set(previousRemarksInputs.flatMap(remark => {
+        try {
+            return JSON.parse(remark);
+        } catch {
+            return [];
+        }
+    }))];
+
+    // Function to show suggestions
+    function showSuggestions(inputElement, suggestionsDiv, uniqueInputs) {
+    // Clear previous suggestions
+    suggestionsDiv.innerHTML = '';
+    
+    const value = inputElement.value.trim();
+    if (!value) return;
+
+    // Filter unique inputs to include any item containing the current input
+    const filteredInputs = uniqueInputs.filter(input => input.toLowerCase().includes(value.toLowerCase()));
+
+    if (filteredInputs.length > 0) {
+        // If there are filtered results, display them
+        filteredInputs.forEach(input => {
+            const suggestionItem = document.createElement('div');
+            suggestionItem.className = 'suggestion-item';
+            suggestionItem.textContent = input;
+            
+            // Add click event to suggestion item
+            suggestionItem.addEventListener('click', () => {
+                inputElement.value = input;
+                suggestionsDiv.innerHTML = ''; // Clear suggestions
+            });
+            
+            suggestionsDiv.appendChild(suggestionItem);
+        });
+    } else {
+        // If no results found, show the "No results" message
+        const noResultsMessage = document.createElement('div');
+        noResultsMessage.className = 'suggestion-item no-results';
+        noResultsMessage.textContent = 'No results found. Could you please input in the references?';
+        suggestionsDiv.appendChild(noResultsMessage);
+    }
+}
+
+
+    // Add event listeners for input fields
+    document.getElementById('diagnosis1').addEventListener('input', function() {
+        showSuggestions(this, document.getElementById('suggestions'), uniqueDiagnosisInputs);
+    });
+
+    document.getElementById('remarks1').addEventListener('input', function() {
+        showSuggestions(this, document.getElementById('remarks_data'), uniqueRemarksInputs);
+    });
+</script>

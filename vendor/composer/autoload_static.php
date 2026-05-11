@@ -42,22 +42,22 @@ class ComposerStaticInit968f73bcf5520ee401d641d0d79555ec
     );
 
     public static $prefixLengthsPsr4 = array (
-        'v' => 
+        'v' =>
         array (
             'voku\\' => 5,
         ),
-        'W' => 
+        'W' =>
         array (
             'Whoops\\' => 7,
             'Webmozart\\Assert\\' => 17,
         ),
-        'T' => 
+        'T' =>
         array (
             'TijsVerkoyen\\CssToInlineStyles\\' => 31,
             'Tests\\' => 6,
             'Termwind\\' => 9,
         ),
-        'S' => 
+        'S' =>
         array (
             'Symfony\\Polyfill\\Uuid\\' => 22,
             'Symfony\\Polyfill\\Php83\\' => 23,
@@ -93,12 +93,12 @@ class ComposerStaticInit968f73bcf5520ee401d641d0d79555ec
             'Spatie\\FlareClient\\' => 19,
             'Spatie\\Backtrace\\' => 17,
         ),
-        'R' => 
+        'R' =>
         array (
             'Ramsey\\Uuid\\' => 12,
             'Ramsey\\Collection\\' => 18,
         ),
-        'P' => 
+        'P' =>
         array (
             'Psy\\' => 4,
             'Psr\\SimpleCache\\' => 16,
@@ -113,16 +113,16 @@ class ComposerStaticInit968f73bcf5520ee401d641d0d79555ec
             'PhpOption\\' => 10,
             'ParagonIE\\ConstantTime\\' => 23,
         ),
-        'N' => 
+        'N' =>
         array (
             'NunoMaduro\\Collision\\' => 21,
         ),
-        'M' => 
+        'M' =>
         array (
             'Monolog\\' => 8,
             'Mockery\\' => 8,
         ),
-        'L' => 
+        'L' =>
         array (
             'League\\MimeTypeDetection\\' => 25,
             'League\\Flysystem\\Local\\' => 23,
@@ -135,12 +135,12 @@ class ComposerStaticInit968f73bcf5520ee401d641d0d79555ec
             'Laravel\\Prompts\\' => 16,
             'Laravel\\Fortify\\' => 16,
         ),
-        'I' => 
+        'I' =>
         array (
             'Illuminate\\Support\\' => 19,
             'Illuminate\\' => 11,
         ),
-        'G' => 
+        'G' =>
         array (
             'GuzzleHttp\\UriTemplate\\' => 23,
             'GuzzleHttp\\Psr7\\' => 16,
@@ -148,16 +148,16 @@ class ComposerStaticInit968f73bcf5520ee401d641d0d79555ec
             'GuzzleHttp\\' => 11,
             'GrahamCampbell\\ResultType\\' => 26,
         ),
-        'F' => 
+        'F' =>
         array (
             'Fruitcake\\Cors\\' => 15,
             'Faker\\' => 6,
         ),
-        'E' => 
+        'E' =>
         array (
             'Egulias\\EmailValidator\\' => 23,
         ),
-        'D' => 
+        'D' =>
         array (
             'Dotenv\\' => 7,
             'Doctrine\\Inflector\\' => 19,
@@ -168,386 +168,386 @@ class ComposerStaticInit968f73bcf5520ee401d641d0d79555ec
             'Database\\Factories\\' => 19,
             'DASPRiD\\Enum\\' => 13,
         ),
-        'C' => 
+        'C' =>
         array (
             'Cron\\' => 5,
             'Carbon\\Doctrine\\' => 16,
             'Carbon\\' => 7,
         ),
-        'B' => 
+        'B' =>
         array (
             'Brick\\Math\\' => 11,
             'BaconQrCode\\' => 12,
         ),
-        'A' => 
+        'A' =>
         array (
             'App\\' => 4,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'voku\\' => 
+        'voku\\' =>
         array (
             0 => __DIR__ . '/..' . '/voku/portable-ascii/src/voku',
         ),
-        'Whoops\\' => 
+        'Whoops\\' =>
         array (
             0 => __DIR__ . '/..' . '/filp/whoops/src/Whoops',
         ),
-        'Webmozart\\Assert\\' => 
+        'Webmozart\\Assert\\' =>
         array (
             0 => __DIR__ . '/..' . '/webmozart/assert/src',
         ),
-        'TijsVerkoyen\\CssToInlineStyles\\' => 
+        'TijsVerkoyen\\CssToInlineStyles\\' =>
         array (
             0 => __DIR__ . '/..' . '/tijsverkoyen/css-to-inline-styles/src',
         ),
-        'Tests\\' => 
+        'Tests\\' =>
         array (
             0 => __DIR__ . '/../..' . '/tests',
         ),
-        'Termwind\\' => 
+        'Termwind\\' =>
         array (
             0 => __DIR__ . '/..' . '/nunomaduro/termwind/src',
         ),
-        'Symfony\\Polyfill\\Uuid\\' => 
+        'Symfony\\Polyfill\\Uuid\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-uuid',
         ),
-        'Symfony\\Polyfill\\Php83\\' => 
+        'Symfony\\Polyfill\\Php83\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php83',
         ),
-        'Symfony\\Polyfill\\Php80\\' => 
+        'Symfony\\Polyfill\\Php80\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php80',
         ),
-        'Symfony\\Polyfill\\Php72\\' => 
+        'Symfony\\Polyfill\\Php72\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-php72',
         ),
-        'Symfony\\Polyfill\\Mbstring\\' => 
+        'Symfony\\Polyfill\\Mbstring\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-mbstring',
         ),
-        'Symfony\\Polyfill\\Intl\\Normalizer\\' => 
+        'Symfony\\Polyfill\\Intl\\Normalizer\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-intl-normalizer',
         ),
-        'Symfony\\Polyfill\\Intl\\Idn\\' => 
+        'Symfony\\Polyfill\\Intl\\Idn\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-intl-idn',
         ),
-        'Symfony\\Polyfill\\Intl\\Grapheme\\' => 
+        'Symfony\\Polyfill\\Intl\\Grapheme\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-intl-grapheme',
         ),
-        'Symfony\\Polyfill\\Ctype\\' => 
+        'Symfony\\Polyfill\\Ctype\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/polyfill-ctype',
         ),
-        'Symfony\\Contracts\\Translation\\' => 
+        'Symfony\\Contracts\\Translation\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/translation-contracts',
         ),
-        'Symfony\\Contracts\\Service\\' => 
+        'Symfony\\Contracts\\Service\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/service-contracts',
         ),
-        'Symfony\\Contracts\\EventDispatcher\\' => 
+        'Symfony\\Contracts\\EventDispatcher\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/event-dispatcher-contracts',
         ),
-        'Symfony\\Component\\Yaml\\' => 
+        'Symfony\\Component\\Yaml\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/yaml',
         ),
-        'Symfony\\Component\\VarDumper\\' => 
+        'Symfony\\Component\\VarDumper\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/var-dumper',
         ),
-        'Symfony\\Component\\Uid\\' => 
+        'Symfony\\Component\\Uid\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/uid',
         ),
-        'Symfony\\Component\\Translation\\' => 
+        'Symfony\\Component\\Translation\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/translation',
         ),
-        'Symfony\\Component\\String\\' => 
+        'Symfony\\Component\\String\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/string',
         ),
-        'Symfony\\Component\\Routing\\' => 
+        'Symfony\\Component\\Routing\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/routing',
         ),
-        'Symfony\\Component\\Process\\' => 
+        'Symfony\\Component\\Process\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/process',
         ),
-        'Symfony\\Component\\Mime\\' => 
+        'Symfony\\Component\\Mime\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/mime',
         ),
-        'Symfony\\Component\\Mailer\\' => 
+        'Symfony\\Component\\Mailer\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/mailer',
         ),
-        'Symfony\\Component\\HttpKernel\\' => 
+        'Symfony\\Component\\HttpKernel\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/http-kernel',
         ),
-        'Symfony\\Component\\HttpFoundation\\' => 
+        'Symfony\\Component\\HttpFoundation\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/http-foundation',
         ),
-        'Symfony\\Component\\Finder\\' => 
+        'Symfony\\Component\\Finder\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/finder',
         ),
-        'Symfony\\Component\\EventDispatcher\\' => 
+        'Symfony\\Component\\EventDispatcher\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/event-dispatcher',
         ),
-        'Symfony\\Component\\ErrorHandler\\' => 
+        'Symfony\\Component\\ErrorHandler\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/error-handler',
         ),
-        'Symfony\\Component\\CssSelector\\' => 
+        'Symfony\\Component\\CssSelector\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/css-selector',
         ),
-        'Symfony\\Component\\Console\\' => 
+        'Symfony\\Component\\Console\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/console',
         ),
-        'Symfony\\Component\\Clock\\' => 
+        'Symfony\\Component\\Clock\\' =>
         array (
             0 => __DIR__ . '/..' . '/symfony/clock',
         ),
-        'Spatie\\LaravelIgnition\\' => 
+        'Spatie\\LaravelIgnition\\' =>
         array (
             0 => __DIR__ . '/..' . '/spatie/laravel-ignition/src',
         ),
-        'Spatie\\Ignition\\' => 
+        'Spatie\\Ignition\\' =>
         array (
             0 => __DIR__ . '/..' . '/spatie/ignition/src',
         ),
-        'Spatie\\FlareClient\\' => 
+        'Spatie\\FlareClient\\' =>
         array (
             0 => __DIR__ . '/..' . '/spatie/flare-client-php/src',
         ),
-        'Spatie\\Backtrace\\' => 
+        'Spatie\\Backtrace\\' =>
         array (
             0 => __DIR__ . '/..' . '/spatie/backtrace/src',
         ),
-        'Ramsey\\Uuid\\' => 
+        'Ramsey\\Uuid\\' =>
         array (
             0 => __DIR__ . '/..' . '/ramsey/uuid/src',
         ),
-        'Ramsey\\Collection\\' => 
+        'Ramsey\\Collection\\' =>
         array (
             0 => __DIR__ . '/..' . '/ramsey/collection/src',
         ),
-        'Psy\\' => 
+        'Psy\\' =>
         array (
             0 => __DIR__ . '/..' . '/psy/psysh/src',
         ),
-        'Psr\\SimpleCache\\' => 
+        'Psr\\SimpleCache\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/simple-cache/src',
         ),
-        'Psr\\Log\\' => 
+        'Psr\\Log\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/log/src',
         ),
-        'Psr\\Http\\Message\\' => 
+        'Psr\\Http\\Message\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/http-factory/src',
             1 => __DIR__ . '/..' . '/psr/http-message/src',
         ),
-        'Psr\\Http\\Client\\' => 
+        'Psr\\Http\\Client\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/http-client/src',
         ),
-        'Psr\\EventDispatcher\\' => 
+        'Psr\\EventDispatcher\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/event-dispatcher/src',
         ),
-        'Psr\\Container\\' => 
+        'Psr\\Container\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/container/src',
         ),
-        'Psr\\Clock\\' => 
+        'Psr\\Clock\\' =>
         array (
             0 => __DIR__ . '/..' . '/psr/clock/src',
         ),
-        'PragmaRX\\Google2FA\\' => 
+        'PragmaRX\\Google2FA\\' =>
         array (
             0 => __DIR__ . '/..' . '/pragmarx/google2fa/src',
         ),
-        'PhpParser\\' => 
+        'PhpParser\\' =>
         array (
             0 => __DIR__ . '/..' . '/nikic/php-parser/lib/PhpParser',
         ),
-        'PhpOption\\' => 
+        'PhpOption\\' =>
         array (
             0 => __DIR__ . '/..' . '/phpoption/phpoption/src/PhpOption',
         ),
-        'ParagonIE\\ConstantTime\\' => 
+        'ParagonIE\\ConstantTime\\' =>
         array (
             0 => __DIR__ . '/..' . '/paragonie/constant_time_encoding/src',
         ),
-        'NunoMaduro\\Collision\\' => 
+        'NunoMaduro\\Collision\\' =>
         array (
             0 => __DIR__ . '/..' . '/nunomaduro/collision/src',
         ),
-        'Monolog\\' => 
+        'Monolog\\' =>
         array (
             0 => __DIR__ . '/..' . '/monolog/monolog/src/Monolog',
         ),
-        'Mockery\\' => 
+        'Mockery\\' =>
         array (
             0 => __DIR__ . '/..' . '/mockery/mockery/library/Mockery',
         ),
-        'League\\MimeTypeDetection\\' => 
+        'League\\MimeTypeDetection\\' =>
         array (
             0 => __DIR__ . '/..' . '/league/mime-type-detection/src',
         ),
-        'League\\Flysystem\\Local\\' => 
+        'League\\Flysystem\\Local\\' =>
         array (
             0 => __DIR__ . '/..' . '/league/flysystem-local',
         ),
-        'League\\Flysystem\\' => 
+        'League\\Flysystem\\' =>
         array (
             0 => __DIR__ . '/..' . '/league/flysystem/src',
         ),
-        'League\\Config\\' => 
+        'League\\Config\\' =>
         array (
             0 => __DIR__ . '/..' . '/league/config/src',
         ),
-        'League\\CommonMark\\' => 
+        'League\\CommonMark\\' =>
         array (
             0 => __DIR__ . '/..' . '/league/commonmark/src',
         ),
-        'Laravel\\Tinker\\' => 
+        'Laravel\\Tinker\\' =>
         array (
             0 => __DIR__ . '/..' . '/laravel/tinker/src',
         ),
-        'Laravel\\SerializableClosure\\' => 
+        'Laravel\\SerializableClosure\\' =>
         array (
             0 => __DIR__ . '/..' . '/laravel/serializable-closure/src',
         ),
-        'Laravel\\Sail\\' => 
+        'Laravel\\Sail\\' =>
         array (
             0 => __DIR__ . '/..' . '/laravel/sail/src',
         ),
-        'Laravel\\Prompts\\' => 
+        'Laravel\\Prompts\\' =>
         array (
             0 => __DIR__ . '/..' . '/laravel/prompts/src',
         ),
-        'Laravel\\Fortify\\' => 
+        'Laravel\\Fortify\\' =>
         array (
             0 => __DIR__ . '/..' . '/laravel/fortify/src',
         ),
-        'Illuminate\\Support\\' => 
+        'Illuminate\\Support\\' =>
         array (
             0 => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Macroable',
             1 => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Collections',
             2 => __DIR__ . '/..' . '/laravel/framework/src/Illuminate/Conditionable',
         ),
-        'Illuminate\\' => 
+        'Illuminate\\' =>
         array (
             0 => __DIR__ . '/..' . '/laravel/framework/src/Illuminate',
         ),
-        'GuzzleHttp\\UriTemplate\\' => 
+        'GuzzleHttp\\UriTemplate\\' =>
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/uri-template/src',
         ),
-        'GuzzleHttp\\Psr7\\' => 
+        'GuzzleHttp\\Psr7\\' =>
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/psr7/src',
         ),
-        'GuzzleHttp\\Promise\\' => 
+        'GuzzleHttp\\Promise\\' =>
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/promises/src',
         ),
-        'GuzzleHttp\\' => 
+        'GuzzleHttp\\' =>
         array (
             0 => __DIR__ . '/..' . '/guzzlehttp/guzzle/src',
         ),
-        'GrahamCampbell\\ResultType\\' => 
+        'GrahamCampbell\\ResultType\\' =>
         array (
             0 => __DIR__ . '/..' . '/graham-campbell/result-type/src',
         ),
-        'Fruitcake\\Cors\\' => 
+        'Fruitcake\\Cors\\' =>
         array (
             0 => __DIR__ . '/..' . '/fruitcake/php-cors/src',
         ),
-        'Faker\\' => 
+        'Faker\\' =>
         array (
             0 => __DIR__ . '/..' . '/fakerphp/faker/src/Faker',
         ),
-        'Egulias\\EmailValidator\\' => 
+        'Egulias\\EmailValidator\\' =>
         array (
             0 => __DIR__ . '/..' . '/egulias/email-validator/src',
         ),
-        'Dotenv\\' => 
+        'Dotenv\\' =>
         array (
             0 => __DIR__ . '/..' . '/vlucas/phpdotenv/src',
         ),
-        'Doctrine\\Inflector\\' => 
+        'Doctrine\\Inflector\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/inflector/lib/Doctrine/Inflector',
         ),
-        'Doctrine\\Common\\Lexer\\' => 
+        'Doctrine\\Common\\Lexer\\' =>
         array (
             0 => __DIR__ . '/..' . '/doctrine/lexer/src',
         ),
-        'Dflydev\\DotAccessData\\' => 
+        'Dflydev\\DotAccessData\\' =>
         array (
             0 => __DIR__ . '/..' . '/dflydev/dot-access-data/src',
         ),
-        'DeepCopy\\' => 
+        'DeepCopy\\' =>
         array (
             0 => __DIR__ . '/..' . '/myclabs/deep-copy/src/DeepCopy',
         ),
-        'Database\\Seeders\\' => 
+        'Database\\Seeders\\' =>
         array (
             0 => __DIR__ . '/../..' . '/database/seeders',
             1 => __DIR__ . '/..' . '/laravel/pint/database/seeders',
         ),
-        'Database\\Factories\\' => 
+        'Database\\Factories\\' =>
         array (
             0 => __DIR__ . '/../..' . '/database/factories',
             1 => __DIR__ . '/..' . '/laravel/pint/database/factories',
         ),
-        'DASPRiD\\Enum\\' => 
+        'DASPRiD\\Enum\\' =>
         array (
             0 => __DIR__ . '/..' . '/dasprid/enum/src',
         ),
-        'Cron\\' => 
+        'Cron\\' =>
         array (
             0 => __DIR__ . '/..' . '/dragonmantank/cron-expression/src/Cron',
         ),
-        'Carbon\\Doctrine\\' => 
+        'Carbon\\Doctrine\\' =>
         array (
             0 => __DIR__ . '/..' . '/carbonphp/carbon-doctrine-types/src/Carbon/Doctrine',
         ),
-        'Carbon\\' => 
+        'Carbon\\' =>
         array (
             0 => __DIR__ . '/..' . '/nesbot/carbon/src/Carbon',
         ),
-        'Brick\\Math\\' => 
+        'Brick\\Math\\' =>
         array (
             0 => __DIR__ . '/..' . '/brick/math/src',
         ),
-        'BaconQrCode\\' => 
+        'BaconQrCode\\' =>
         array (
             0 => __DIR__ . '/..' . '/bacon/bacon-qr-code/src',
         ),
-        'App\\' => 
+        'App\\' =>
         array (
             0 => __DIR__ . '/../..' . '/app',
             1 => __DIR__ . '/..' . '/laravel/pint/app',
@@ -555,9 +555,129 @@ class ComposerStaticInit968f73bcf5520ee401d641d0d79555ec
     );
 
     public static $classMap = array (
+        'App\\Actions\\Fortify\\CreateNewUser' => __DIR__ . '/../..' . '/app/Actions/Fortify/CreateNewUser.php',
+        'App\\Actions\\Fortify\\PasswordValidationRules' => __DIR__ . '/../..' . '/app/Actions/Fortify/PasswordValidationRules.php',
+        'App\\Actions\\Fortify\\ResetUserPassword' => __DIR__ . '/../..' . '/app/Actions/Fortify/ResetUserPassword.php',
+        'App\\Actions\\Fortify\\UpdateUserPassword' => __DIR__ . '/../..' . '/app/Actions/Fortify/UpdateUserPassword.php',
+        'App\\Actions\\Fortify\\UpdateUserProfileInformation' => __DIR__ . '/../..' . '/app/Actions/Fortify/UpdateUserProfileInformation.php',
         'App\\Http\\Controllers\\Controller' => __DIR__ . '/../..' . '/app/Http/Controllers/Controller.php',
-        'App\\Models\\User' => __DIR__ . '/../..' . '/app/Models/User.php',
+        'App\\Http\\Controllers\\DashboardController' => __DIR__ . '/../..' . '/app/Http/Controllers/DashboardController.php',
+        'App\\Http\\Controllers\\Patients\\AdmittingOrderController' => __DIR__ . '/../..' . '/app/Http/Controllers/Patients/AdmittingOrderController.php',
+        'App\\Http\\Controllers\\Patients\\AppointmentController' => __DIR__ . '/../..' . '/app/Http/Controllers/Patients/AppointmentController.php',
+        'App\\Http\\Controllers\\Patients\\BillingController' => __DIR__ . '/../..' . '/app/Http/Controllers/Patients/BillingController.php',
+        'App\\Http\\Controllers\\Patients\\ClinicalAbstractController' => __DIR__ . '/../..' . '/app/Http/Controllers/Patients/ClinicalAbstractController.php',
+        'App\\Http\\Controllers\\Patients\\LaboratoryRecordController' => __DIR__ . '/../..' . '/app/Http/Controllers/Patients/LaboratoryRecordController.php',
+        'App\\Http\\Controllers\\Patients\\LaboratoryRequestController' => __DIR__ . '/../..' . '/app/Http/Controllers/Patients/LaboratoryRequestController.php',
+        'App\\Http\\Controllers\\Patients\\MedicalCertificateInPatientController' => __DIR__ . '/../..' . '/app/Http/Controllers/Patients/MedicalCertificateInPatientController.php',
+        'App\\Http\\Controllers\\Patients\\MedicalCertificateOutPatientController' => __DIR__ . '/../..' . '/app/Http/Controllers/Patients/MedicalCertificateOutPatientController.php',
+        'App\\Http\\Controllers\\Patients\\MedicalClearanceController' => __DIR__ . '/../..' . '/app/Http/Controllers/Patients/MedicalClearanceController.php',
+        'App\\Http\\Controllers\\Patients\\OperativeTechniqueController' => __DIR__ . '/../..' . '/app/Http/Controllers/Patients/OperativeTechniqueController.php',
+        'App\\Http\\Controllers\\Patients\\PatientController' => __DIR__ . '/../..' . '/app/Http/Controllers/Patients/PatientController.php',
+        'App\\Http\\Controllers\\Patients\\PrescriptionController' => __DIR__ . '/../..' . '/app/Http/Controllers/Patients/PrescriptionController.php',
+        'App\\Http\\Controllers\\Patients\\ProcedureFormController' => __DIR__ . '/../..' . '/app/Http/Controllers/Patients/ProcedureFormController.php',
+        'App\\Http\\Controllers\\Patients\\ReferralFormController' => __DIR__ . '/../..' . '/app/Http/Controllers/Patients/ReferralFormController.php',
+        'App\\Http\\Controllers\\Patients\\TabulatedRecordController' => __DIR__ . '/../..' . '/app/Http/Controllers/Patients/TabulatedRecordController.php',
+        'App\\Http\\Controllers\\Patients\\VisitingRecordController' => __DIR__ . '/../..' . '/app/Http/Controllers/Patients/VisitingRecordController.php',
+        'App\\Http\\Controllers\\RecordsManagerController' => __DIR__ . '/../..' . '/app/Http/Controllers/RecordsManagerController.php',
+        'App\\Http\\Controllers\\References\\ClearanceController' => __DIR__ . '/../..' . '/app/Http/Controllers/References/ClearanceController.php',
+        'App\\Http\\Controllers\\References\\DiagnosisController' => __DIR__ . '/../..' . '/app/Http/Controllers/References/DiagnosisController.php',
+        'App\\Http\\Controllers\\References\\GoodController' => __DIR__ . '/../..' . '/app/Http/Controllers/References/GoodController.php',
+        'App\\Http\\Controllers\\References\\LaboratoryController' => __DIR__ . '/../..' . '/app/Http/Controllers/References/LaboratoryController.php',
+        'App\\Http\\Controllers\\References\\MedicationsController' => __DIR__ . '/../..' . '/app/Http/Controllers/References/MedicationsController.php',
+        'App\\Http\\Controllers\\References\\RemarksController' => __DIR__ . '/../..' . '/app/Http/Controllers/References/RemarksController.php',
+        'App\\Http\\Controllers\\References\\RemarksmedicationController' => __DIR__ . '/../..' . '/app/Http/Controllers/References/RemarksmedicationController.php',
+        'App\\Http\\Controllers\\References\\ServiceController' => __DIR__ . '/../..' . '/app/Http/Controllers/References/ServiceController.php',
+        'App\\Http\\Controllers\\References\\TabulatedController' => __DIR__ . '/../..' . '/app/Http/Controllers/References/TabulatedController.php',
+        'App\\Http\\Controllers\\SettingController' => __DIR__ . '/../..' . '/app/Http/Controllers/SettingController.php',
+        'App\\Http\\Controllers\\Users\\OwnerProfileController' => __DIR__ . '/../..' . '/app/Http/Controllers/Users/OwnerProfileController.php',
+        'App\\Http\\Controllers\\Users\\RoleController' => __DIR__ . '/../..' . '/app/Http/Controllers/Users/RoleController.php',
+        'App\\Http\\Controllers\\Users\\UserController' => __DIR__ . '/../..' . '/app/Http/Controllers/Users/UserController.php',
+        'App\\Http\\Requests\\Patients\\AdmittingOrderRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Patients/AdmittingOrderRequest.php',
+        'App\\Http\\Requests\\Patients\\AppointmentRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Patients/AppointmentRequest.php',
+        'App\\Http\\Requests\\Patients\\BillingRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Patients/BillingRequest.php',
+        'App\\Http\\Requests\\Patients\\ClinicalAbstractRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Patients/ClinicalAbstractRequest.php',
+        'App\\Http\\Requests\\Patients\\LaboratoryFormRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Patients/LaboratoryFormRequest.php',
+        'App\\Http\\Requests\\Patients\\LaboratoryRecordRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Patients/LaboratoryRecordRequest.php',
+        'App\\Http\\Requests\\Patients\\MedicalCertificateInPatientRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Patients/MedicalCertificateInPatientRequest.php',
+        'App\\Http\\Requests\\Patients\\MedicalCertificateOutPatientRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Patients/MedicalCertificateOutPatientRequest.php',
+        'App\\Http\\Requests\\Patients\\MedicalClearanceRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Patients/MedicalClearanceRequest.php',
+        'App\\Http\\Requests\\Patients\\OperativeTechniqueRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Patients/OperativeTechniqueRequest.php',
+        'App\\Http\\Requests\\Patients\\PatientRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Patients/PatientRequest.php',
+        'App\\Http\\Requests\\Patients\\PrescriptionRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Patients/PrescriptionRequest.php',
+        'App\\Http\\Requests\\Patients\\ProcedureFormRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Patients/ProcedureFormRequest.php',
+        'App\\Http\\Requests\\Patients\\ReferralFormRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Patients/ReferralFormRequest.php',
+        'App\\Http\\Requests\\Patients\\TabulatedRecordRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Patients/TabulatedRecordRequest.php',
+        'App\\Http\\Requests\\Patients\\VisitingRecordRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Patients/VisitingRecordRequest.php',
+        'App\\Http\\Requests\\References\\ClearanceRequest' => __DIR__ . '/../..' . '/app/Http/Requests/References/ClearanceRequest.php',
+        'App\\Http\\Requests\\References\\DiagnosisRequest' => __DIR__ . '/../..' . '/app/Http/Requests/References/DiagnosisRequest.php',
+        'App\\Http\\Requests\\References\\GoodRequest' => __DIR__ . '/../..' . '/app/Http/Requests/References/GoodRequest.php',
+        'App\\Http\\Requests\\References\\LaboratoryRequest' => __DIR__ . '/../..' . '/app/Http/Requests/References/LaboratoryRequest.php',
+        'App\\Http\\Requests\\References\\MedicationsRequest' => __DIR__ . '/../..' . '/app/Http/Requests/References/MedicationsRequest.php',
+        'App\\Http\\Requests\\References\\RemarksRequest' => __DIR__ . '/../..' . '/app/Http/Requests/References/RemarksRequest.php',
+        'App\\Http\\Requests\\References\\RemarksmedicationRequest' => __DIR__ . '/../..' . '/app/Http/Requests/References/RemarksmedicationRequest.php',
+        'App\\Http\\Requests\\References\\ServiceRequest' => __DIR__ . '/../..' . '/app/Http/Requests/References/ServiceRequest.php',
+        'App\\Http\\Requests\\References\\TabulatedRequest' => __DIR__ . '/../..' . '/app/Http/Requests/References/TabulatedRequest.php',
+        'App\\Http\\Requests\\Users\\OwnerProfileRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Users/OwnerProfileRequest.php',
+        'App\\Http\\Requests\\Users\\RoleRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Users/RoleRequest.php',
+        'App\\Http\\Requests\\Users\\UserRequest' => __DIR__ . '/../..' . '/app/Http/Requests/Users/UserRequest.php',
+        'App\\Models\\BirForm' => __DIR__ . '/../..' . '/app/Models/BirForm.php',
+        'App\\Models\\Diagnosis' => __DIR__ . '/../..' . '/app/Models/Diagnosis.php',
+        'App\\Models\\DocumentCount' => __DIR__ . '/../..' . '/app/Models/DocumentCount.php',
+        'App\\Models\\Laboratory' => __DIR__ . '/../..' . '/app/Models/Laboratory.php',
+        'App\\Models\\OwnerProfile' => __DIR__ . '/../..' . '/app/Models/OwnerProfile.php',
+        'App\\Models\\Patients\\AdmittingOrder' => __DIR__ . '/../..' . '/app/Models/Patients/AdmittingOrder.php',
+        'App\\Models\\Patients\\Appointment' => __DIR__ . '/../..' . '/app/Models/Patients/Appointment.php',
+        'App\\Models\\Patients\\Billing' => __DIR__ . '/../..' . '/app/Models/Patients/Billing.php',
+        'App\\Models\\Patients\\ClinicalAbstract' => __DIR__ . '/../..' . '/app/Models/Patients/ClinicalAbstract.php',
+        'App\\Models\\Patients\\LaboratoryRecord' => __DIR__ . '/../..' . '/app/Models/Patients/LaboratoryRecord.php',
+        'App\\Models\\Patients\\LaboratoryRequest' => __DIR__ . '/../..' . '/app/Models/Patients/LaboratoryRequest.php',
+        'App\\Models\\Patients\\MedicalCertificateInPatient' => __DIR__ . '/../..' . '/app/Models/Patients/MedicalCertificateInPatient.php',
+        'App\\Models\\Patients\\MedicalCertificateOutPatient' => __DIR__ . '/../..' . '/app/Models/Patients/MedicalCertificateOutPatient.php',
+        'App\\Models\\Patients\\MedicalClearance' => __DIR__ . '/../..' . '/app/Models/Patients/MedicalClearance.php',
+        'App\\Models\\Patients\\OperativeTechnique' => __DIR__ . '/../..' . '/app/Models/Patients/OperativeTechnique.php',
+        'App\\Models\\Patients\\Patient' => __DIR__ . '/../..' . '/app/Models/Patients/Patient.php',
+        'App\\Models\\Patients\\Prescription' => __DIR__ . '/../..' . '/app/Models/Patients/Prescription.php',
+        'App\\Models\\Patients\\ProcedureForm' => __DIR__ . '/../..' . '/app/Models/Patients/ProcedureForm.php',
+        'App\\Models\\Patients\\ReferralForm' => __DIR__ . '/../..' . '/app/Models/Patients/ReferralForm.php',
+        'App\\Models\\Patients\\TabulatedRecord' => __DIR__ . '/../..' . '/app/Models/Patients/TabulatedRecord.php',
+        'App\\Models\\Patients\\VisitingRecord' => __DIR__ . '/../..' . '/app/Models/Patients/VisitingRecord.php',
+        'App\\Models\\Prescriptions' => __DIR__ . '/../..' . '/app/Models/Prescriptions.php',
+        'App\\Models\\References\\Clearance' => __DIR__ . '/../..' . '/app/Models/References/Clearance.php',
+        'App\\Models\\References\\Diagnosis' => __DIR__ . '/../..' . '/app/Models/References/Diagnosis.php',
+        'App\\Models\\References\\Good' => __DIR__ . '/../..' . '/app/Models/References/Good.php',
+        'App\\Models\\References\\Laboratory' => __DIR__ . '/../..' . '/app/Models/References/Laboratory.php',
+        'App\\Models\\References\\Medications' => __DIR__ . '/../..' . '/app/Models/References/Medications.php',
+        'App\\Models\\References\\Remarks' => __DIR__ . '/../..' . '/app/Models/References/Remarks.php',
+        'App\\Models\\References\\Remarksmedication' => __DIR__ . '/../..' . '/app/Models/References/Remarksmedication.php',
+        'App\\Models\\References\\Service' => __DIR__ . '/../..' . '/app/Models/References/Service.php',
+        'App\\Models\\References\\Tabulated' => __DIR__ . '/../..' . '/app/Models/References/Tabulated.php',
+        'App\\Models\\Remarks' => __DIR__ . '/../..' . '/app/Models/Remarks.php',
+        'App\\Models\\Setting' => __DIR__ . '/../..' . '/app/Models/Setting.php',
+        'App\\Models\\Tabulated' => __DIR__ . '/../..' . '/app/Models/Tabulated.php',
+        'App\\Models\\Users\\Role' => __DIR__ . '/../..' . '/app/Models/Users/Role.php',
+        'App\\Models\\Users\\User' => __DIR__ . '/../..' . '/app/Models/Users/User.php',
+        'App\\Models\\Users\\UserDetail' => __DIR__ . '/../..' . '/app/Models/Users/UserDetail.php',
+        'App\\Policies\\AdmittingOrderPolicy' => __DIR__ . '/../..' . '/app/Policies/AdmittingOrderPolicy.php',
+        'App\\Policies\\AppointmentPolicy' => __DIR__ . '/../..' . '/app/Policies/AppointmentPolicy.php',
+        'App\\Policies\\BillingPolicy' => __DIR__ . '/../..' . '/app/Policies/BillingPolicy.php',
+        'App\\Policies\\ClinicalAbstractPolicy' => __DIR__ . '/../..' . '/app/Policies/ClinicalAbstractPolicy.php',
+        'App\\Policies\\GoodPolicy' => __DIR__ . '/../..' . '/app/Policies/GoodPolicy.php',
+        'App\\Policies\\LaboratoryRecordPolicy' => __DIR__ . '/../..' . '/app/Policies/LaboratoryRecordPolicy.php',
+        'App\\Policies\\LaboratoryRequestPolicy' => __DIR__ . '/../..' . '/app/Policies/LaboratoryRequestPolicy.php',
+        'App\\Policies\\MedicalCertificateInPatientPolicy' => __DIR__ . '/../..' . '/app/Policies/MedicalCertificateInPatientPolicy.php',
+        'App\\Policies\\MedicalCertificateOutPatientPolicy' => __DIR__ . '/../..' . '/app/Policies/MedicalCertificateOutPatientPolicy.php',
+        'App\\Policies\\MedicalClearancePolicy' => __DIR__ . '/../..' . '/app/Policies/MedicalClearancePolicy.php',
+        'App\\Policies\\OperativeTechniquePolicy' => __DIR__ . '/../..' . '/app/Policies/OperativeTechniquePolicy.php',
+        'App\\Policies\\PatientPolicy' => __DIR__ . '/../..' . '/app/Policies/PatientPolicy.php',
+        'App\\Policies\\PrescriptionPolicy' => __DIR__ . '/../..' . '/app/Policies/PrescriptionPolicy.php',
+        'App\\Policies\\ProcedureFormPolicy' => __DIR__ . '/../..' . '/app/Policies/ProcedureFormPolicy.php',
+        'App\\Policies\\ReferralFormPolicy' => __DIR__ . '/../..' . '/app/Policies/ReferralFormPolicy.php',
+        'App\\Policies\\RolePolicy' => __DIR__ . '/../..' . '/app/Policies/RolePolicy.php',
+        'App\\Policies\\ServicePolicy' => __DIR__ . '/../..' . '/app/Policies/ServicePolicy.php',
+        'App\\Policies\\UserPolicy' => __DIR__ . '/../..' . '/app/Policies/UserPolicy.php',
+        'App\\Policies\\VisitingRecordPolicy' => __DIR__ . '/../..' . '/app/Policies/VisitingRecordPolicy.php',
         'App\\Providers\\AppServiceProvider' => __DIR__ . '/../..' . '/app/Providers/AppServiceProvider.php',
+        'App\\Providers\\FortifyServiceProvider' => __DIR__ . '/../..' . '/app/Providers/FortifyServiceProvider.php',
         'Attribute' => __DIR__ . '/..' . '/symfony/polyfill-php80/Resources/stubs/Attribute.php',
         'BaconQrCode\\Common\\BitArray' => __DIR__ . '/..' . '/bacon/bacon-qr-code/src/Common/BitArray.php',
         'BaconQrCode\\Common\\BitMatrix' => __DIR__ . '/..' . '/bacon/bacon-qr-code/src/Common/BitMatrix.php',
@@ -4894,7 +5014,6 @@ class ComposerStaticInit968f73bcf5520ee401d641d0d79555ec
         'PhpParser\\Node\\Stmt\\Catch_' => __DIR__ . '/..' . '/nikic/php-parser/lib/PhpParser/Node/Stmt/Catch_.php',
         'PhpParser\\Node\\Stmt\\ClassConst' => __DIR__ . '/..' . '/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassConst.php',
         'PhpParser\\Node\\Stmt\\ClassLike' => __DIR__ . '/..' . '/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassLike.php',
-        'PhpParser\\Node\\Stmt\\ClassMethod' => __DIR__ . '/..' . '/nikic/php-parser/lib/PhpParser/Node/Stmt/ClassMethod.php',
         'PhpParser\\Node\\Stmt\\Class_' => __DIR__ . '/..' . '/nikic/php-parser/lib/PhpParser/Node/Stmt/Class_.php',
         'PhpParser\\Node\\Stmt\\Const_' => __DIR__ . '/..' . '/nikic/php-parser/lib/PhpParser/Node/Stmt/Const_.php',
         'PhpParser\\Node\\Stmt\\Continue_' => __DIR__ . '/..' . '/nikic/php-parser/lib/PhpParser/Node/Stmt/Continue_.php',

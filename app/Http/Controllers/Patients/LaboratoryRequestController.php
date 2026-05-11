@@ -7,7 +7,9 @@ use App\Models\Patients\LaboratoryRequest;
 use App\Http\Requests\Patients\LaboratoryFormRequest;
 use App\Models\Patients\Patient;
 use App\Models\Setting;
+use App\Models\Laboratory;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class LaboratoryRequestController extends Controller
 {
@@ -16,7 +18,8 @@ class LaboratoryRequestController extends Controller
      */
     public function index()
     {
-        $patients = Patient::latest()->get();
+        $patients = Patient::all()->unique('full_name');
+        
         return view('patients.laboratory-requests.index', compact('patients'));
     }
 
@@ -38,7 +41,14 @@ class LaboratoryRequestController extends Controller
 
         $validated['request_number'] = 'REQUEST'.$year.str_pad($count + 1, 6, '0', STR_PAD_LEFT);
         $validated['date_created'] = Carbon::now()->format('d-m-Y');
+        $diagnosticDate = $request->input('diagnostic_date');
 
+if ($diagnosticDate) {
+    $validated['diagnostic_date'] = date('Y-m-d', strtotime($diagnosticDate));
+} else {
+    $validated['diagnostic_date'] = null;
+}
+    
         $patient->laboratoryRequests()->create($validated);
 
         $patient->documentCount()->update([
@@ -53,9 +63,15 @@ class LaboratoryRequestController extends Controller
      */
     public function show(Patient $patient)
     {
+
+        $status = Laboratory::all()->unique('status');
+        $description = Laboratory::all()->unique('status');
+        $laboratoryRequest = DB::table('laboratory_requests')
+        ->orderBy('id', 'desc') // Sort by 'id' in descending order
+        ->first(); // Retrieve the first record from the sorted results
         $settings = Setting::first();
         $laboratoryRequests = $patient->laboratoryRequests()->latest()->get();
-        return view('patients.laboratory-requests.show', compact('laboratoryRequests', 'patient', 'settings'));
+        return view('patients.laboratory-requests.show', compact('laboratoryRequests','laboratoryRequest' ,'status', 'description', 'patient', 'settings'));
     }
 
     /**
@@ -70,6 +86,15 @@ class LaboratoryRequestController extends Controller
                 $validated[$key] = '';
             }
         }
+        $diagnosticDate = $request->input('diagnostic_date');
+
+        if ($diagnosticDate) {
+            $validated['diagnostic_date'] = date('Y-m-d', strtotime($diagnosticDate));
+        } else {
+            $validated['diagnostic_date'] = null;
+        }
+            
+        
 
         $laboratoryRequest->update($validated);
 

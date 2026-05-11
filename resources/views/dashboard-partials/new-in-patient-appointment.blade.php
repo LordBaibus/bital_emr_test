@@ -1,7 +1,7 @@
 <div class="modal fade" id="new-in-patient-appointment-modal" tabindex="-1">
     <div class="modal-dialog modal-dialog-scrollable">
         <div class="modal-content text-left">
-            <div class="modal-header bg-success p-2 text-white align-items-center">
+            <div class="modal-header  p-2 text-white align-items-center" style=" background-color:{{ $owner->background}}; color:white;">
                 <h5 class="modal-title">New Appointment</h5>
                 <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
                     <span aria-hidden="true" class="mr-1">&times;</span>
@@ -69,7 +69,7 @@
                         </div>
                     </div>
 
-                    <div class="form-group row mb-2">
+                    <div class="form-group row mb-2 d-none">
                         <label for="in-patient-appointment_start" class="col-sm-5 col-form-label col-form-label-sm"><span class="text-danger">*</span> Appointment Start:</label>
                         <div class="col-sm-12 input-group input-group-sm">
                             <div class="input-group-prepend">
@@ -79,7 +79,7 @@
                         </div>
                     </div>
 
-                    <div class="form-group row mb-2">
+                    <div class="form-group row mb-2 d-none">
                         <label for="in-patient-appointment_end" class="col-sm-5 col-form-label col-form-label-sm"><span class="text-danger">*</span> Appointment End:</label>
                         <div class="col-sm-12 input-group input-group-sm">
                             <div class="input-group-prepend">

@@ -6,8 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\ClinicalAbstractRequest;
 use App\Models\Patients\ClinicalAbstract;
 use App\Models\Patients\Patient;
+use App\Models\References\Diagnosis;
+use App\Models\References\Medications;
 use App\Models\Setting;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class ClinicalAbstractController extends Controller
 {
@@ -16,7 +19,7 @@ class ClinicalAbstractController extends Controller
      */
     public function index()
     {
-        $patients = Patient::latest()->get();
+        $patients = Patient::all()->unique('full_name');
         return view('patients.clinical-abstracts.index', compact('patients'));
     }
 
@@ -49,9 +52,14 @@ class ClinicalAbstractController extends Controller
      */
     public function show(Patient $patient)
     {
+        $clinic = DB::table('clinical_abstracts')
+        ->orderBy('id', 'desc') // Sort by 'id' in descending order
+        ->first(); // Retrieve the first record from the sorted results
+        $items = Diagnosis::all();
+        $items1 = Medications::all();
         $settings = Setting::first();
         $clinicalAbstracts = $patient->clinicalAbstracts()->latest()->get();
-        return view('patients.clinical-abstracts.show', compact('clinicalAbstracts', 'patient', 'settings'));
+        return view('patients.clinical-abstracts.show', compact('clinicalAbstracts','clinic', 'items','items1','patient', 'settings'));
     }
 
     /**

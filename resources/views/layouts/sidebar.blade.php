@@ -9,12 +9,14 @@
         </div>
     </div>
 
+
+    
     <nav>
         <ul class="nav nav-pills nav-sidebar flex-column nav-child-indent" data-widget="treeview" role="menu" data-accordion="false">
             <li class="nav-header font-weight-bold text-white-50">MAIN NAVIGATION</li>
 
             <li class="nav-item">
-                <a href="{{ route('dashboard') }}" class="nav-link {{ Request::path() === '/' ? 'active' : ''}}">
+                <a href="{{ route('dashboard') }}" class="nav-link {{ Request::path() === '/' ? 'active' : ''}}" >
                     <i class="nav-icon fas fa-th"></i>
                     <p>
                         Dashboard
@@ -42,14 +44,57 @@
                 <ul class="nav nav-treeview nav-child-indent">
                     <li class="nav-item">
                         <a href="{{ route('services.index') }}" class="nav-link {{ str_contains(Request::path(), 'services') ? 'active' : ''}}">
-                            <i class="nav-icon fas fa-wrench"></i>
+                            <i class="nav-icon fas fa-concierge-bell"></i>
                             <p>Services</p>
                         </a>
                     </li>
                     <li class="nav-item">
                         <a href="{{ route('goods.index') }}" class="nav-link {{ str_contains(Request::path(), 'goods') ? 'active' : ''}}">
-                            <i class="nav-icon fas fa-pills"></i>
+                            <i class="nav-icon fas fa-box"></i>
                             <p>Goods</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('medications.index') }}" class="nav-link {{ str_contains(Request::path(), 'medications') ? 'active' : ''}}">
+                            <i class="nav-icon	fas fa-pills"></i>
+                            <p>Medications</p>
+                        </a>
+                    </li>
+
+                   <li class="nav-item">
+                        <a href="{{ route('remarks.index') }}" class="nav-link {{ str_contains(Request::path(), 'remarks') ? 'active' : ''}}">
+                            <i class="nav-icon	fas fa-comments"></i>
+                            <p>Remarks</p>
+                        </a>
+                    </li>
+                <li class="nav-item">
+                        <a href="{{ route('diagnosis.index') }}" class="nav-link {{ str_contains(Request::path(), 'diagnosis') ? 'active' : ''}}">
+                            <i class="nav-icon 	fas fa-stethoscope"></i>
+                            <p>Diagnosis</p>
+                        </a>
+                    </li>
+                         <li class="nav-item">
+                        <a href="{{ route('laboratory-packages.index') }}" class="nav-link {{ str_contains(Request::path(), 'laboratory-packages') ? 'active' : ''}}">
+                            <i class="nav-icon 	fas fa-vial"></i>
+                            <p>Laboratory Packages</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('tabulated-list.index') }}" class="nav-link {{ str_contains(Request::path(), 'tabulated-list') ? 'active' : ''}}">
+                            <i class="nav-icon 	fas fa-table"></i>
+                            <p>Tabulated List</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('clearance.index') }}" class="nav-link {{ str_contains(Request::path(), 'clearance') ? 'active' : ''}}">
+                            <i class="nav-icon fas fa-clipboard-list"></i> <!-- New Icon -->
+                            <p>Clearance Recommendation</p>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="{{ route('remarkmedication.index') }}" class="nav-link {{ str_contains(Request::path(), 'remarkmedication') ? 'active' : ''}}">
+                            <i class="nav-icon fas fa-syringe"></i> <!-- Syringe Icon -->
+                            <p>Remarks Medication</p>
                         </a>
                     </li>
                 </ul>
@@ -127,3 +172,18 @@
         </ul>
     </nav>
 </div>
+
+<style>
+    .bg-alphamed, .sidebar-dark-primary .nav-sidebar > .nav-item > .nav-link.active {
+        background-color: {{ $owner->background ?? '#26619c' }}; /* Default to green if background is null */
+    }
+    
+    .card-alphamed.card-outline {
+        border-top: 3px solid {{ $owner->background ?? '#26619c' }}; /* Default to green if background is null */
+    }
+    
+    .dataTables_paginate .page-item.active .page-link {
+        background-color: {{ $owner->background ?? '#26619c' }}; /* Default to green if background is null */
+        border-color: {{ $owner->background ?? '#26619c' }}; /* Default to green if background is null */
+    }
+</style>

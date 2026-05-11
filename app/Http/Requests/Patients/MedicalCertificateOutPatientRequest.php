@@ -26,6 +26,7 @@ class MedicalCertificateOutPatientRequest extends FormRequest
         if($this->method() === 'POST') {
             return [
                 'date_of_consult' => 'required',
+                'date_of_med' => 'required',
                 'diagnosis' => 'required|string',
                 'operation' => 'required|string',
                 'remarks' => 'sometimes|nullable|string',
@@ -38,6 +39,7 @@ class MedicalCertificateOutPatientRequest extends FormRequest
         } else if ($this->method() === 'PUT') {
             return [
                 'date_of_consult' => 'required',
+                'date_of_med' => 'required',
                 'diagnosis' => 'required|string',
                 'operation' => 'required|string',
                 'remarks' => 'sometimes|nullable|string',

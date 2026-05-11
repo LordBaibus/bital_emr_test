@@ -77,7 +77,10 @@
                                         </td>
                                         <td>{{ $record->date_of_referral->format('m/d/Y') }}</td>
                                         <td>{{ $record->symptoms }}</td>
-                                        <td>{{ $record->impression }}</td>
+                                    
+                                        <td style="width: 50%; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+                                            {{ $record->impression }}
+                                        </td>
                                         <td class="text-center">
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="View Record" type="button" class="btn btn-primary btn-sm" 
                                             onclick="@can('view', $record) viewReferralFormModal({{$record->id}}) @else noAccess() @endcan">
@@ -108,6 +111,9 @@
     </div>
 </div>
 
+<a id="billing-link" class="d-none" href="{{ route('billings.view', $patient) }}"></a>
+<a id="prescription-link" class="d-none" href="{{ route('prescriptions.view', $patient) }}"></a>
+
 @endsection
 
 @section('scripts')
@@ -115,21 +121,52 @@
 
 @if (session('status') === 'saved')
 <script type="module">
-    $(function() {
-        Toast.fire({
-            icon: 'success',
-            text: 'New referral form has been saved!'
-        })
-    })
-</script>
-@elseif (session('status') === 'updated')
-<script type="module">
-    $(function() {
-        Toast.fire({
-            icon: 'success',
-            text: 'Referral form has been updated!'
-        })
-    })
+    Swal.fire({
+        title: 'Billing, Laboratory or Prescription',
+        text: 'Shall we bill the patient now or go to Laboratory or Prescriptions?',
+        icon: 'question',
+        showConfirmButton: false, // Hide default confirm button
+        allowOutsideClick: false,
+        footer: `
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+                <a href="{{ session()->has('patient') ? route('billings.view', session('patient')) : route('billings.index') }}"
+                   id="billing-button"
+                   class="custom-button"
+                   style="background-color: #28a745; color: white; margin: 1px; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                   Billing
+                </a>
+                <a href="{{ session()->has('patient') ? route('prescriptions.view', session('patient')) : route('prescriptions.index') }}"
+                   id="prescription-button"
+                   class="custom-button"
+                   style="background-color: #007bff; color: white; margin: 1px; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                   Prescription
+                </a>
+                <button onclick="$('#referral-form-document-{{$referral->id}}').print()" 
+                        style="background-color: #295F98; color: white; margin: 1px; padding: 10px 8px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                    <i class="fas fa-print px-1"></i>
+                    Print
+                </button>
+               <a href=""
+                   id="close-button"
+                   class="custom-button"
+                   style="background-color: #EE4E4E; color: white; margin: 5px; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                   Close
+                </a>
+          
+            </div>
+        `,
+    }).then(() => {
+        // Handle button clicks within the footer
+        document.querySelector('#swal2-footer').addEventListener('click', (event) => {
+            const target = event.target;
+            if (target.id === 'close-button') {
+                // Redirect to the previous page or a specific route
+                window.history.back(); // This will take the user back to the previous page
+                // Alternatively, you can use:
+                // window.location.href = 'YOUR_DESIRED_ROUTE'; // Replace with the route you want to redirect to
+            }
+        });
+    });
 </script>
 @elseif (session('status') === 'deleted')
 <script type="module">
@@ -137,6 +174,16 @@
         Toast.fire({
             icon: 'success',
             text: 'Referral form has been deleted!'
+        })
+    })
+</script>
+
+@elseif (session('status') === 'updated')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'Referral form has been updated!'
         })
     })
 </script>
@@ -264,17 +311,35 @@
     }
 
     function addAssessment() {
-        const  assessmentSelect = document.querySelector('#visit-record-assessment-container')
+        const  assessmentSelect = document.querySelector('#diagnosis1')
         let impressionInput = document.querySelector('#impression')
 
-        impressionInput.value += assessmentSelect.value
+        impressionInput.value += `${assessmentSelect.value}; `
     }
 
     function addUpdateAssessment(recordId) {
-        const  assessmentSelect = document.querySelector(`#visit-record-assessment-container-${recordId}`)
+        const  assessmentSelect = document.querySelector(`#diagnosis1-${recordId}`)
         let impressionInput = document.querySelector(`#impression_${recordId}`)
 
-        impressionInput.value += assessmentSelect.value
+        impressionInput.value += `${assessmentSelect.value}; `
+    }
+
+
+ 
+    function addRemarks() {
+        const remarksSelect = document.querySelector('#remarks1')
+        let remarksInput = document.querySelector('#remarks')
+
+        remarksInput.value += `${remarksSelect.value}; `
+    }
+
+
+
+    function addUpdateRemarks(recordId) {
+        const remarksSelect = document.querySelector(`#remarks1-${recordId}`)
+        let remarksInput = document.querySelector(`#remarks_${recordId}`)
+
+        remarksInput.value += `${remarksSelect.value}; `
     }
 </script>
 @endsection

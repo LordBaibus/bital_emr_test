@@ -9,10 +9,9 @@
         <div class="row">
             <div class="card col-12 mt-2 card-outline card-alphamed">
                 <div class="card-body py-2">
-                    <div class="row">
+                    <div class="row align-items-center">
                         <h2 class="m-0 p-0">{{ $owner ? "{$owner?->full_name}, {$owner?->title}," : 'No Owner Details Yet'}}</h2>
-                    </div>
-                    <div class="row">
+                        <span class="mx-3">--</span>
                         <h5 class="m-0 p-0">{{ $owner ? "{$owner?->specialty}" : 'No Owner Details Yet'}}</h5>
                     </div>
                 </div>
@@ -25,23 +24,59 @@
         
     </div>
 </div>
+<style>
+    .card-out-patient, .card-collection {
+    border: 2px solid {{ $owner->background ?? '#28a745' }};
+}
 
+    </style>
 @endsection
 
 @section('scripts')
+@if (session('status') === 'saved')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'Schedule has been saved!'
+        })
+    })
+</script>
+@elseif (session('status') === 'updated')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'Schedule has been updated!'
+        })
+    })
+</script>
+@elseif (session('status') === 'deleted')
+<script type="module">
+    $(function() {
+        Toast.fire({
+            icon: 'success',
+            text: 'Schedule has been deleted!'
+        })
+    })
+</script>
+@endif
 <script type="module">
     let outPatientCalendar
     let inPatientCalendar
 
     $(function() {
         $('#go-to-date-out').datepicker({
-            changeYear: true,
-            changeMonth: true,
-            showOn: 'button',
-            buttonText: 'Go To Date',
-            buttonId: 'btnDate',
-            dateFormat: 'yy-mm-dd'
-        }).next('.ui-datepicker-trigger').addClass('mb-1 btn btn-sm btn-danger')
+    changeYear: true,
+    changeMonth: true,
+    showOn: 'button',
+    buttonText: 'Go To Date',
+    buttonId: 'btnDate',
+    dateFormat: 'yy-mm-dd'
+}).next('.ui-datepicker-trigger').css({
+    'background-color': '{{ $owner->background }}',
+    'color': 'white'
+}).addClass('mb-1 btn btn-sm');
 
         $('#go-to-date-in').datepicker({
             changeYear: true,
@@ -49,7 +84,10 @@
             showOn: 'button',
             buttonText: 'Go To Date',
             dateFormat: 'yy-mm-dd'
-        }).next('.ui-datepicker-trigger').addClass('mb-1 btn btn-sm btn-success')
+        }).next('.ui-datepicker-trigger').css({
+    'background-color': '{{ $owner->background }}',
+    'color': 'white'
+}).addClass('mb-1 btn btn-sm');
 
         const outPatient = document.querySelector('#out-patient-calendar')
         outPatientCalendar = new FullCalendar.Calendar(outPatient, {
@@ -92,7 +130,7 @@
                 }
             },
             themeSystem: 'bootstrap5',
-            height: 200,
+            height: 300,
             dateClick: function(info) {
                 outPatientCalendar.changeView('timeGridDay', info.date)
             },
@@ -114,6 +152,10 @@
                         day: '2-digit',
                         weekday: 'long'
                     },
+                    slotDuration: '00:10:00',
+                    slotEventOverlap: false,
+                    slotMinTime: '06:00:00',
+                    slotMaxTime: '18:00:00',
                     eventMinHeight: 20,
                     allDaySlot: false,
                     eventClick: function(info) {
@@ -128,14 +170,23 @@
                                 console.log('session set successfuly')
                             }
                         })
-                        if (info.event.url) {
-                            setTimeout(() => {
-                                window.open(info.event.url, '_self')
-                            }, 2000);
-                        }
+                        console.log(info.event)
+                        $(`#appointment-choice-${info.event.extendedProps.appointment}`).modal('show')
+
+                        //$(`#edit-appointment-modal-${info.event.extendedProps.appointment}`).modal('show')
+                        // if (info.event.url) {
+                        //     setTimeout(() => {
+                        //         window.open(info.event.url, '_self')
+                        //     }, 2000);
+                        // }
                     }
                 },
                 timeGridWeek: {
+                    slotDuration: '00:10:00',
+                    slotEventOverlap: false,
+                    slotMinTime: '06:00:00',
+                    slotMaxTime: '18:00:00',
+                    eventMinHeight: 20,
                     allDaySlot: false,
                 }
 
@@ -151,16 +202,16 @@
         const inPatient = document.querySelector('#in-patient-calendar')
         inPatientCalendar = new FullCalendar.Calendar(inPatient, {
             headerToolbar: {
-                start: 'goToDateButtonIn,dayGridMonthCustomIn,timeGridWeekCustomIn,timeGridDayCustomIn',
+                start: 'goToDateButtonIn,dayGridMonthCustomIn,dayGridWeekCustomIn,dayGridDayCustomIn',
                 end: 'prev,next,addEventButton'
             },
             //headerToolbar: false,
-            initialView: 'timeGridDay',
+            initialView: 'dayGridDay',
             customButtons: {
                 goToDateButtonIn: {
                     text: 'Go To Date',
                     click: () => {
-                        inPatientCalendar.changeView('timeGridDay', $('#go-to-date-in').val())
+                        inPatientCalendar.changeView('dayGridDay', $('#go-to-date-in').val())
                     }
                 },
                 dayGridMonthCustomIn: {
@@ -169,16 +220,16 @@
                         inPatientCalendar.changeView('dayGridMonth', Date.now())
                     }
                 },
-                timeGridWeekCustomIn: {
+                dayGridWeekCustomIn: {
                     text: 'Week',
                     click: () => {
-                        inPatientCalendar.changeView('timeGridWeek', Date.now())
+                        inPatientCalendar.changeView('dayGridWeek', Date.now())
                     }
                 },
-                timeGridDayCustomIn: {
+                dayGridDayCustomIn: {
                     text: 'Day',
                     click: () => {
-                        inPatientCalendar.changeView('timeGridDay', Date.now())
+                        inPatientCalendar.changeView('dayGridDay', Date.now())
                     }
                 },
                 addEventButtonIn: {
@@ -189,28 +240,31 @@
                 }
             },
             themeSystem: 'bootstrap5',
-            height: 200,
+            height: 300,
             dateClick: function(info) {
-                inPatientCalendar.changeView('timeGridDay', info.date)
+                inPatientCalendar.changeView('dayGridDay', info.date)
             },
             views: {
                 dayGridMonth: {
+                    displayEventTime: false,
+                    eventMinHeight: 20,
                     fixedWeekCount: false,
                     showNonCurrentDates: false,
                     dayMaxEvents: 1,
                     eventClick: function(info) {
                         info.jsEvent.preventDefault()
-                        inPatientCalendar.changeView('timeGridDay', info.event.start)
+                        inPatientCalendar.changeView('dayGridDay', info.event.start)
                         $('.popover').remove();
                     }
                 },
-                timeGridDay: {
+                dayGridDay: {
                     dayHeaderFormat: {
                         year: 'numeric',
                         month: 'long',
                         day: '2-digit',
                         weekday: 'long'
                     },
+                    displayEventTime: false,
                     eventMinHeight: 20,
                     allDaySlot: false,
                     eventClick: function(info) {
@@ -225,14 +279,17 @@
                                 console.log('session set successfuly')
                             }
                         })
-                        if (info.event.url) {
-                            setTimeout(() => {
-                                window.open(info.event.url, '_self')
-                            }, 2000);
-                        }
+                        $(`#in-patient-appointment-choice-${info.event.extendedProps.appointment}`).modal('show')
+                        // if (info.event.url) {
+                        //     setTimeout(() => {
+                        //         window.open(info.event.url, '_self')
+                        //     }, 2000);
+                        // }
                     }
                 },
-                timeGridWeek: {
+                dayGridWeek: {
+                    displayEventTime: false,
+                    eventMinHeight: 20,
                     allDaySlot: false,
                 }
 
@@ -307,6 +364,49 @@
         }
     }
 
+    function sendUpdateAppointment(recordId) {
+        const updateAppointmentForm = $(`#edit-appointment-form-${recordId}`)
+
+        updateAppointmentForm.validate({
+            errorPlacement: $.noop
+        })
+        
+        if(updateAppointmentForm.valid()) {
+            updateAppointmentForm.submit()
+        } else {
+            Toast.fire({
+                icon: "error",
+                title: "Please fill the necessary information!"
+            })
+        }
+    }
+
+    function editAppointmentModal(recordId) {
+        $(`#edit-appointment-modal-${recordId}`).modal('show')
+    }
+
+    function editInPatientAppointmentModal(recordId) {
+        $(`#in-patient-edit-appointment-modal-${recordId}`).modal('show')
+    }
+
+    function deleteAppointmentModal(recordId) {
+        Swal.fire({
+            title: 'Delete Record?',
+            icon: 'warning',
+            text: 'Are you sure you want to delete this appointment record?',
+            allowOutsideClick: false,
+            showConfirmButton: true,
+            confirmButtonText: 'Delete',
+            confirmButtonColor: '#dc3545',
+            showCancelButton: true,
+            focusCancel: true,
+        }).then(result => {
+            if(result.isConfirmed) {
+                $(`#delete-appointment-form-${recordId}`).submit()
+            }
+        })
+    }
+
     function switchView(viewName) {
         if(viewName === 'fc-timeGridDayCustomOut-button') {
             $('.fc-timeGridDayCustomOut-button').trigger('click')
@@ -320,11 +420,11 @@
         } else if(viewName === 'go-to-date-out') {
             $('.fc-goToDateButtonOut-button').trigger('click')
 
-        } else if(viewName === 'fc-timeGridDayCustomIn-button') {
-            $('.fc-timeGridDayCustomIn-button').trigger('click')
+        } else if(viewName === 'fc-dayGridDayCustomIn-button') {
+            $('.fc-dayGridDayCustomIn-button').trigger('click')
 
-        } else if(viewName === 'fc-timeGridWeekCustomIn-button') {
-            $('.fc-timeGridWeekCustomIn-button').trigger('click')
+        } else if(viewName === 'fc-dayGridWeekCustomIn-button') {
+            $('.fc-dayGridWeekCustomIn-button').trigger('click')
 
         } else if(viewName === 'fc-dayGridMonthCustomIn-button') {
             $('.fc-dayGridMonthCustomIn-button').trigger('click')
@@ -334,5 +434,7 @@
 
         }
     }
+
+    
 </script>
 @endsection

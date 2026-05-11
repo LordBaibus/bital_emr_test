@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('document_counts', function (Blueprint $table) {
             $table->id();
             $table->foreignId('patient_id')->constrained()->cascadeOnUpdate()->cascadeOnDelete();
+            $table->bigInteger('tabulated_record_count')->default(0);
             $table->bigInteger('visiting_record_count')->default(0);
             $table->bigInteger('laboratory_record_count')->default(0);
             $table->bigInteger('prescription_count')->default(0);

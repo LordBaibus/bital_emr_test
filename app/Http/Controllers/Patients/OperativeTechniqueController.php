@@ -8,6 +8,7 @@ use App\Models\Patients\OperativeTechnique;
 use App\Models\Patients\Patient;
 use App\Models\Setting;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class OperativeTechniqueController extends Controller
 {
@@ -48,9 +49,12 @@ class OperativeTechniqueController extends Controller
      */
     public function show(Patient $patient)
     {
+        $operative = DB::table('operative_techniques')
+        ->orderBy('id', 'desc') // Sort by 'id' in descending order
+        ->first(); // Retrieve the first record from the sorted results
         $settings = Setting::first();
         $operativeTechniques = $patient->operativeTechniques()->latest()->get();
-        return view('patients.operative-techniques.show', compact('operativeTechniques', 'patient', 'settings'));
+        return view('patients.operative-techniques.show', compact('operativeTechniques', 'operative', 'patient', 'settings'));
     }
 
     /**

@@ -30,6 +30,36 @@
                 <form id="edit-laboratory-request-form-{{$record->id}}" method="POST" action="{{ route('laboratory_requests.update', $record) }}">
                     @csrf
                     @method('PUT')
+
+                    <div class="row px-3 mb-3" id="packages-fieldset-{{$record->id}}">
+                        <div class="col-12 d-flex">
+                            <span class="font-weight-bold text-uppercase">PACKAGES</span>
+                            <!-- <button type="button" class="btn btn-sm btn-success ml-auto" onclick="editUpdatePackages({{$record->id}})">-->
+                            <!--    Edit Packages-->
+                            <!--</button> -->
+                        </div>
+                        @foreach($status as $statuses)
+                        <div class="col-12">
+                            <fieldset id="package-{{$statuses->status}}-fieldset">
+                                <div class="form-check ml-4">
+                                    <!-- Value contains all names from collection $a -->
+                                    <input class="form-check-input" type="checkbox" 
+                                    value="{{ json_encode([$record->name]) }}" 
+                                           id="package-{{$statuses->status}}-{{$record->id}}" 
+                                           @checked($record->packages && array_key_exists('package-' . $statuses->status, $record->packages))>
+                                    <label class="form-check-label" for="package-{{$statuses->status}}-{{$record->id}}">
+                                        Package {{ strtoupper($statuses->status) }} 
+                                        <span id="for-package-{{$statuses->status}}-{{$record->id}}">
+                                                ({{$statuses->name}})
+                                        </span>
+                                    </label>
+                                </div>
+                            </fieldset>
+                        </div>
+                    @endforeach
+                        
+                    </div>
+
                     <div class="row g-2 justify-content-center px-3">
                         <div class="col-4">
                             <fieldset id="hematology-{{$record->id}}">
@@ -100,7 +130,7 @@
                                     <div class="form-check ml-4">
                                         <input class="form-check-input" type="checkbox" value="{{ array_key_exists('others', $record->chemistry) ? $record->chemistry['others'] : '' }}" id="chemistry-others-{{$record->id}}" onchange="updateChemistryOther({{$record->id}})" @checked(array_key_exists('others', $record->chemistry))>
                                         <label class="form-check-label" for="chemistry-others-{{$record->id}}">Others, please specify</label>
-                                        <textarea id="chemistry-others-textarea-{{$record->id}}" rows="3" class="d-block" {{ array_key_exists('others', $record->chemistry) ? '' : 'disabled' }} oninput="setUpdateChemistryOtherValue(this, {{$record->id}})">{{ array_key_exists('others', $record->chemistry) ? $record->chemistry['others'] : '' }}</textarea>
+                                        <textarea id="chemistry-others-textarea-{{$record->id}}" rows="3" class="d-block border border-dark" {{ array_key_exists('others', $record->chemistry) ? '' : 'disabled' }} oninput="setUpdateChemistryOtherValue(this, {{$record->id}})">{{ array_key_exists('others', $record->chemistry) ? $record->chemistry['others'] : '' }}</textarea>
                                     </div>
                                 </div>
                             </fieldset>
@@ -161,7 +191,7 @@
                                         <div class="form-check ml-4">
                                             <input class="form-check-input" type="checkbox" value="{{ array_key_exists('others', $record->imaging_studies) ? $record->imaging_studies['others'] : '' }}" id="imaging-studies-others-{{$record->id}}" onchange="updateImagingOther({{$record->id}})" @checked(array_key_exists('others', $record->imaging_studies))>
                                             <label class="form-check-label" for="imaging-studies-others-{{$record->id}}">Others</label>
-                                            <input id="imaging-studies-others-input-{{$record->id}}" {{ array_key_exists('others', $record->imaging_studies) ? '' : 'disabled' }} oninput="setUpdateImagingStudyOtherValue(this, {{$record->id}})" value="{{ array_key_exists('others', $record->imaging_studies) ? $record->imaging_studies['others'] : '' }}">
+                                            <input id="imaging-studies-others-input-{{$record->id}}" class="border border-dark" {{ array_key_exists('others', $record->imaging_studies) ? '' : 'disabled' }} oninput="setUpdateImagingStudyOtherValue(this, {{$record->id}})" value="{{ array_key_exists('others', $record->imaging_studies) ? $record->imaging_studies['others'] : '' }}">
                                         </div>
                                     </div>
                                 </div>
@@ -226,9 +256,9 @@
                     <div class="row px-4">
                         <span>
                             Please have this test done on/or before 
-                            <input type="text" id="diagnostic-date-{{$record->id}}" name="diagnostic_date" value="{{ $record->diagnostic_date->format('m/d/Y') }}">
+                            <input type="text" class="border border-dark" id="diagnostic-date-{{$record->id}}" name="diagnostic_date" value="{{ $record->diagnostic_date}}">
                             at 
-                            <input type="text" id="diagnostic-at-{{$record->id}}" name="diagnostic_at" value="{{ $record->diagnostic_at }}">
+                            <input type="text" class="border border-dark" id="diagnostic-at-{{$record->id}}" name="diagnostic_at" value="{{ $record->diagnostic_at }}">
                         </span>
 
                         <fieldset id="instruction-{{$record->id}}">
@@ -257,14 +287,14 @@
                                     </div>
                                 </fieldset>
                                 <div class="form-check ml-4">
-                                    <input class="form-check-input" type="checkbox" value="{{ str_contains($record->instruction, 'Nonfasting') ? '' : (str_contains($record->instruction, 'Fasting') ? '' : $record->instruction) }}" id="instructions-others-{{$record->id}}" 
-                                        @checked(str_contains($record->instruction, 'Nonfasting') ? false : (str_contains($record->instruction, 'Fasting') ? false : true) ) 
-                                        onclick="updateForInstruction(this, {{$record->id}})" onchange="updateInstructionChecks(this, {{$record->id}})">
+                                    <input class="form-check-input" type="checkbox" value=""
+                                     
+                                   onchange="updateInstructionChecks(this, {{$record->id}})">
                                     <label class="form-check-label" for="instructions-others-{{$record->id}}">Others</label>
                                     <input id="instructions-others-input-{{$record->id}}" 
-                                        {{ str_contains($record->instruction, 'Nonfasting') ? 'disabled' : (str_contains($record->instruction, 'Fasting') ? 'disabled' : '') }} 
-                                        class="d-block" oninput="setUpdateInstructionOtherValue(this, {{$record->id}})" 
-                                        value="{{ str_contains($record->instruction, 'Nonfasting') ? '' : (str_contains($record->instruction, 'Fasting') ? '' : $record->instruction) }}">
+                                       
+                                        class="d-block border border-dark" oninput="setUpdateInstructionOtherValue(this, {{$record->id}})" 
+                                        value="{{ str_contains($record->instruction, '') ? '' : (str_contains($record->instruction, '') ? '' : $record->instruction) }}">
                                 </div>
                             </div>
                         </fieldset>
@@ -277,7 +307,7 @@
                     <input type="hidden" name="renal_function_test" id="renal-function-test-input-{{$record->id}}" value="">
                     <input type="hidden" name="urine_exam" id="urine-exam-input-{{$record->id}}" value="">
                     <input type="hidden" name="instruction" id="instruction-input-{{$record->id}}" value="">
-                    
+                    <input type="hidden" name="packages" id="packages-input-{{$record->id}}" value="">
 
                 </form>
             </div>
@@ -285,6 +315,50 @@
                 <button onclick="sendUpdateLaboratoryRequest({{$record->id}})" class="btn btn-success btn-sm">
                     <i class="fas fa-check px-1"></i>
                     Save
+                </button>
+                <button class="btn btn-danger btn-sm" data-dismiss="modal">
+                    <i class="fas fa-times px-1"></i>
+                    Cancel
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="edit-packages-modal-{{$record->id}}" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content text-left">
+            <div class="modal-header bg-alphamed px-2 py-1 text-white align-items-center">
+                <h5 class="modal-title">Edit Packages</h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true" class="mr-1">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group row">
+                    <label for="package-selection-{{$record->id}}" class="col-form-label">Which package do you want to edit ?</label>
+                    <select id="package-selection-{{$record->id}}" class="form-control form-control-sm col-lg-6 col-sm-12" onchange="showUpdateAddButton(this, {{$record->id}})">
+                        <option disabled selected>Select package</option>
+                        <option value="package-a">Package A</option>
+                        <option value="package-b">Package B</option>
+                        <option value="package-c">Package C</option>
+                        <option value="package-d">Package D</option>
+                        <option value="package-e">Package E</option>
+                    </select>
+                    <button type="button" onclick="addUpdateInputItem({{$record->id}})" class="btn btn-sm btn-primary ml-auto" style="display: none;" id="add-package-item-btn-{{$record->id}}">
+                        Add Item
+                    </button>
+                </div>
+                <span id="item-count-{{$record->id}}" class="d-none">0</span>
+                <div class="row" id="input-container-{{$record->id}}">
+
+                </div>
+            </div>
+            <div class="modal-footer py-1">
+                <button onclick="applyUpdatePackage({{$record->id}})" class="btn btn-success btn-sm">
+                    <i class="fas fa-check px-1"></i>
+                    Apply Changes
                 </button>
                 <button class="btn btn-danger btn-sm" data-dismiss="modal">
                     <i class="fas fa-times px-1"></i>

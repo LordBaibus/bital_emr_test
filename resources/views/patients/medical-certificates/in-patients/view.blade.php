@@ -9,27 +9,42 @@
             </div>
             <div class="modal-body">
                 <div class="d-flex justify-content-around">
-                    <div class="text-center">
-                        <img src="{{ $settings->logo1_image }}" width="100" height="100" class="rounded-circle">
-                    </div>
-                    <div class="text-center d-flex flex-column justify-content-center">
-                        <h4 class="font-weight-bold m-0">{{ strtoupper($settings->header_report['header_title']) }}</h4>
-                        <h5 class="font-weight-bold m-0">{{ $settings->header_report['header_sub'] }}</h5>
-                        <div class="mt-2 text-center">
-                            <div>
-                                <span>Greencity Medical Center (room 29) Mon-Wed-Fri 2-5pm</span>
-                            </div>
-                            <div>
-                                <span>St. John Paul II Medical Center (OPD) every Tues 3-5pm</span>
-                            </div>
-                            <div>
-                                <span>Alphamed Building - every Thurs 3-5pm</span>
-                            </div>
+                      <div style="text-align: center;">
+                    @if($owner->left_logo==null)
+             <img src="{{ asset('images/white.jpg') }}" width="100" height="100" style="border-radius: 70%;">
+                    @else
+              <img src="{{ asset('storage/' . $owner->left_logo) }}" width="100" height="100" style="border-radius: 50%;">
+                    @endif
+                </div>
+                <div style="text-align: center; display: flex; flex-direction: column; justify-content: center;">
+                    <h2 style="font-weight: bold; margin: 0;">{{$owner->first_name }} {{$owner->middle_name}} {{$owner->last_name}}</h2>
+                    <p style="font-size: 1.3rem; margin: 0;">{{$owner->specialty }}</p>
+                    <div style="margin-top: 15px; font-size: 1rem; text-align: center;">
+                        @php
+                        $data = $owner->clinic;
+                        $itemCount = count($data);
+                    @endphp
+                    @foreach (range(0, $itemCount - 1) as $index)
+                        <div>
+                                <span> {{ $owner->clinic ? $owner->clinic[$index] : ''}} Room( {{$owner->clinic ? $owner->room_number[$index] : ''}} ) {{$owner->clinic ? $owner->schedule[$index] : ''}}
+                                </span>
                         </div>
-                    </div>
-                    <div class="text-center">
-                        <img src="{{ $settings->logo2_image }}" width="100" height="100" class="rounded-circle">
-                    </div>
+                        @endforeach
+                 
+                </div>
+             
+                </div>
+                <div style="text-align: center;">
+                   
+                
+                    @if($owner->right_logo==null)
+                    <img src="{{ asset('images/AlphamedLogo.png') }}" width="100" height="100" style="border-radius: 50%;">
+                    @else
+                  
+                    <img src="{{ asset('storage/' . $owner->right_logo) }}" width="100" height="100" style="border-radius: 50%;">
+                   
+                    @endif
+                </div>
                 </div>
                 <div class="row my-4 justify-content-center">
                     <h4 class="font-weight-bold"><u>MEDICAL CERTIFICATE</u></h4>
@@ -51,23 +66,25 @@
                         <p class="text-justify text-wrap">
                             This is to certify that <span class="border-bottom border-dark px-3">{{ $patient->full_name }}</span>, 
                             <span class="border-bottom border-dark px-3">{{ $patient->age }}</span>,
-                            resident at <span class="border-bottom border-dark px-3">{{ $patient->address }}</span> was confined in this institution
-                            from <span class="border-bottom border-dark px-3">{{ $record->date_of_admission->format('m/d/Y') }}</span>
-                            to <span class="border-bottom border-dark px-3">{{ $record->date_of_discharge->format('m/d/Y') }}</span>
-                            because of
+                            a resident at <span class="border-bottom border-dark px-3">{{ $patient->address }}</span> was confined at <span style="border-bottom: 1px solid black; padding: 0 10px;">{{ $record->confine}}</span>
+                            from <span class="border-bottom border-dark px-3">     {{ $record->date_of_admission->format('d F Y') }}</span>
+                            to <span class="border-bottom border-dark px-3">    {{ $record->date_of_discharge->format('d F Y') }}</span>
+                           due to
                         </p>
-                        <p class="text-justify text-wrap mb-0">
-                            <span class="font-weight-bold text-uppercase">Diagnosis:</span>
-                            <div class="border-bottom border-dark px-3">{{ $record->diagnosis }}</div>
+                      
+                        <p class="text-justify text-wrap mt-5 mb-0">
+                            Diagnosis:
+                            <span class="border-bottom border-dark px-3">{{ $record->diagnosis}}</span>
                         </p>
-                        <p class="text-justify text-wrap mb-0">
-                            <span class="font-weight-bold text-uppercase">Operation:</span>
-                            <div class="border-bottom border-dark px-3">{{ $record->operation }}</div>
+                        <p class="text-justify text-wrap mt-5 mb-0">
+                            Operation:
+                            <span class="border-bottom border-dark px-3">{{ $record->operation}}</span>
                         </p>
-                        <p class="text-justify text-wrap mb-0">
-                            <span class="font-weight-bold text-uppercase">Remarks:</span>
-                            <div class="border-bottom border-dark px-3">{{ $record->remarks }}</div>
+                        <p class="text-justify text-wrap mt-5 mb-0">
+                            Remarks:
+                            <span class="border-bottom border-dark px-3">{{ $record->remarks}}</span>
                         </p>
+                
                         <p class="text-justify text-wrap mt-5 mb-0">
                             This certification is issued upon the request of the patient
                             for whatever purpose/s it may serve

@@ -114,23 +114,51 @@
                                     <textarea type="text" id="edit_physical_findings_{{$record->id}}" name="physical_findings" required class="form-control @if($errors->has('update')) @error('physical_findings') is-invalid @enderror @endif" placeholder="Physical Findings" value="{{ $errors->has('update') ? old('physical_findings') : $record->physical_findings }}">{{ $errors->has('update') ? old('physical_findings') : $record->physical_findings }}</textarea>
                                 </div>
                             </div>
+                           
                             <div class="form-group row mb-0">
-                                <label for="edit_medications_{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Medications:</label>
-                                <div class="col-sm-12 input-group input-group-sm">
+                                <label for="diagnosis" class="col-sm-3 col-form-label col-form-label-sm">Medications:</label>
+                                <div class="col-auto">
+                                    <input class="form-control form-control-sm col-12 @if($errors->has('store')) @error('medications') is-invalid @enderror @endif" placeholder="Add Medications"  type="text" name="medications1" id="medications1-{{$record->id}}" oninput="this.value = this.value.toUpperCase()" autocomplete="off">
+                                    <div class="suggestions" id="medications-suggestions-{{$record->id}}"></div>
+                                    <div id="diagnosis-error-select" style="display: none; color: red;"></div>
+                                </div>
+                                <div class="col-auto px-0">
+                                    <button type="button" onclick="addUpdateMedications({{$record->id}})" class="btn btn-sm btn-success px-3">
+                                        Add
+                                    </button>
+                                </div>     
+                                <div class="col-sm-12 input-group input-group-sm" style="margin-top:10px;">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fas fa-file"></i></span>
                                     </div>
-                                    <textarea type="text" id="edit_medications_{{$record->id}}" name="medications" required class="form-control @if($errors->has('update')) @error('medications') is-invalid @enderror @endif" placeholder="Medications" value="{{ $errors->has('update') ? old('medications') : $record->medications }}">{{ $errors->has('update') ? old('medications') : $record->medications }}</textarea>
+                                    <textarea id="medications-{{$record->id}}" name="medications" placeholder="Medications"
+                                        class="form-control @if($errors->has('update')) @error('medications') is-invalid @enderror @endif"
+                                        value="{{ $errors->has('update') ? old('medications') : $record->medications }}">{{ $errors->has('update') ? old('medications') : $record->medications }}</textarea>
                                 </div>
+                      
                             </div>
+                    
                             <div class="form-group row mb-0">
-                                <label for="edit_final_diagnosis_{{$record->id}}" class="col-sm-12 col-form-label col-form-label-sm"><span class="text-danger">*</span> Final Diagnosis:</label>
-                                <div class="col-sm-12 input-group input-group-sm">
+                                <label for="diagnosis" class="col-sm-3 col-form-label col-form-label-sm"> Final Diagnosis:</label>
+                                <div class="col-auto">
+                                    <input class="form-control form-control-sm col-12 @if($errors->has('store')) @error('diagnosis') is-invalid @enderror @endif" placeholder="Add Diagnosis"  type="text" name="diagnosis1" id="diagnosis1-{{$record->id}}" oninput="this.value = this.value.toUpperCase()" autocomplete="off">
+                                    <div class="suggestions" id="diagnosis-suggestions-{{$record->id}}"></div>
+                                    <div id="diagnosis-error-select" style="display: none; color: red;"></div>
+                                </div>
+                                <div class="col-auto px-0">
+                                    <button type="button" onclick="addUpdateDiagnosis({{$record->id}})" class="btn btn-sm btn-success px-3">
+                                        Add
+                                    </button>
+                                </div>     
+                                <div class="col-sm-12 input-group input-group-sm" style="margin-top:10px;">
                                     <div class="input-group-prepend">
                                         <span class="input-group-text"><i class="fas fa-file"></i></span>
                                     </div>
-                                    <textarea type="text" id="edit_final_diagnosis_{{$record->id}}" name="final_diagnosis" required class="form-control @if($errors->has('update')) @error('final_diagnosis') is-invalid @enderror @endif" placeholder="Final Diagnosis" value="{{ $errors->has('update') ? old('final_diagnosis') : $record->final_diagnosis }}">{{ $errors->has('update') ? old('final_diagnosis') : $record->final_diagnosis }}</textarea>
+                                    <textarea id="diagnosis-{{$record->id}}" name="final_diagnosis" placeholder="Final diagnosis"
+                                        class="form-control @if($errors->has('update')) @error('final_diagnosis') is-invalid @enderror @endif"
+                                        value="{{ $errors->has('update') ? old('final_diagnosis') : $record->final_diagnosis }}">{{ $errors->has('update') ? old('final_diagnosis') : $record->final_diagnosis }}</textarea>
                                 </div>
+                      
                             </div>
                         </div>
                         <div class="col">
@@ -206,3 +234,95 @@
         </div>
     </div>
 </div>
+<script>
+    // Convert the entire collection of diagnosis and remarks to JavaScript variables
+  var diagnosisItems = @json($items->pluck('name'));
+  var medicationsItems = @json($items1->pluck('name'));
+  
+  // Function to process rows and display data in the table
+  function populateRows(dataType, cellClass, previousItems) {
+      document.querySelectorAll('tr').forEach((row, index) => {
+          if (index === 0) return; // Skip the header
+  
+          const jsonData = previousItems[index - 1]; // Adjust index for header row
+          if (jsonData) {
+              try {
+                  const dataArray = JSON.parse(jsonData);
+                  const cell = row.querySelector(cellClass);
+                  if (cell) {
+                      cell.innerHTML = Array.isArray(dataArray) ? dataArray.join('<br>') : jsonData;
+                  } else {
+                      console.warn(`No element with class '${cellClass}' found in row ${index}`);
+                  }
+              } catch (e) {
+                  console.error('Error parsing JSON:', e);
+              }
+          } else {
+              console.warn(`No data found for row ${index}`);
+          }
+      });
+  }
+  
+  // Ensure your HTML contains the correct classes in table cells
+  populateRows('diagnosis1', '.diagnosis-cell', diagnosisItems);
+  populateRows('medications1', '.medications-cell', medicationsItems);
+  
+  // Get unique inputs for autocomplete suggestions
+  var uniqueDiagnosisItems = [...new Set(diagnosisItems.flatMap(diagnosis => {
+      try {
+          return JSON.parse(diagnosis);
+      } catch {
+          return [];
+      }
+  }))];
+  
+  var uniqueMedicationsItems = [...new Set(medicationsItems.flatMap(medications=> {
+      try {
+          return JSON.parse(medications);
+      } catch {
+          return [];
+      }
+  }))];
+  
+  // Function to show suggestions
+  function displaySuggestions(inputField, suggestionsDiv, uniqueInputs) {
+    suggestionsDiv.innerHTML = ''; // Clear previous suggestions
+    const value = inputField.value.trim();
+    if (!value) return;
+
+    const filteredInputs = uniqueInputs.filter(input => input.toLowerCase().includes(value.toLowerCase()));
+
+    if (filteredInputs.length > 0) {
+        // If there are filtered inputs, display them
+        filteredInputs.forEach(input => {
+            const suggestionItem = document.createElement('div');
+            suggestionItem.className = 'suggestion-item';
+            suggestionItem.textContent = input;
+
+            suggestionItem.addEventListener('click', () => {
+                inputField.value = input;
+                suggestionsDiv.innerHTML = ''; // Clear suggestions
+            });
+
+            suggestionsDiv.appendChild(suggestionItem);
+        });
+    } else {
+        // If no results found, show the "No results" message
+        const noResultsMessage = document.createElement('div');
+        noResultsMessage.className = 'suggestion-item no-results';
+        noResultsMessage.textContent = 'No results found. Could you please input in the references?';
+        suggestionsDiv.appendChild(noResultsMessage);
+    }
+}
+
+  
+  // Add event listeners for input fields
+  document.getElementById('diagnosis1-{{$record->id}}').addEventListener('input', function() {
+      displaySuggestions(this, document.getElementById('diagnosis-suggestions-{{$record->id}}'), uniqueDiagnosisItems);
+  });
+  
+  document.getElementById('medications1-{{$record->id}}').addEventListener('input', function() {
+      displaySuggestions(this, document.getElementById('medications-suggestions-{{$record->id}}'), uniqueMedicationsItems);
+  });
+  
+  </script>

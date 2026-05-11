@@ -36,12 +36,24 @@ class DashboardController extends Controller
             $inPatientAppointments[$key] = $inPatientAppointments[$key]->count();
         }
 
-        return view('dashboard', compact('patients', 'outPatientAppointmentsToday', 'inPatientAppointmentsToday', 'outPatientAppointments', 'inPatientAppointments'));
+        $appointmentLatest = Appointment::where('appointment_for', 'Out-Patient')->whereDate('appointment_date', Carbon::now()->format('Y-m-d'))->latest()->first();
+
+        $endOfAppointment = $appointmentLatest?->appointment_date->format('Y-m-d') . ' ' . $appointmentLatest?->appointment_end;
+
+        if (Carbon::now()->lessThanOrEqualTo($endOfAppointment)) {
+            $outPatientLatestEndAppointmentTime = $appointmentLatest;
+        } else {
+            $outPatientLatestEndAppointmentTime = null;
+        }
+
+        return view('dashboard', compact('patients', 'outPatientAppointmentsToday', 'inPatientAppointmentsToday', 'outPatientAppointments', 'inPatientAppointments', 'outPatientLatestEndAppointmentTime'));
     }
 
     public function getOutPatientAppointments()
     {
         $appointments = Appointment::where('appointment_for', 'Out-Patient')->latest()->get();
+        $owner = OwnerProfile::latest()->first();
+        $background = $owner->background;
         $today = Carbon::now();
 
         $jsonData = [];
@@ -51,9 +63,10 @@ class DashboardController extends Controller
             $endOfAppointment = $appointment->appointment_date->format('Y-m-d') . ' ' . $appointment->appointment_end;
 
             if (Carbon::parse($endOfAppointment)->lessThanOrEqualTo($today)) {
-                $color = '#4f4f4f';
+                $color =  '#4f4f4f'; // This is a green color code
+               
             } else {
-                $color = '#bb2124';
+                $color = $background;
             }
 
             $jsonData[] = [
@@ -63,7 +76,8 @@ class DashboardController extends Controller
                 'color' => $color,
                 'display' => 'block',
                 'url' => '/patients/visiting-records/view/' . $patient->id,
-                'patient' => $patient->id
+                'patient' => $patient->id,
+                'appointment' => $appointment->id,
             ];
         }
 
@@ -74,6 +88,8 @@ class DashboardController extends Controller
     {
         $appointments = Appointment::where('appointment_for', 'In-Patient')->latest()->get();
         $today = Carbon::now();
+        $owner = OwnerProfile::latest()->first();
+        $background = $owner->background;
 
         $jsonData = [];
 
@@ -84,7 +100,7 @@ class DashboardController extends Controller
             if (Carbon::parse($endOfAppointment)->lessThanOrEqualTo($today)) {
                 $color = '#4f4f4f';
             } else {
-                $color = '#28a745';
+                $color =  $background;
             }
 
             $jsonData[] = [
@@ -94,7 +110,8 @@ class DashboardController extends Controller
                 'color' => $color,
                 'display' => 'block',
                 'url' => '/patients/visiting-records/view/' . $patient->id,
-                'patient' => $patient->id
+                'patient' => $patient->id,
+                'appointment' => $appointment->id,
             ];
         }
 

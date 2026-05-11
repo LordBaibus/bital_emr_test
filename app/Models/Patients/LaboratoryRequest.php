@@ -13,6 +13,7 @@ class LaboratoryRequest extends Model
     protected $fillable = [
         'request_number',
         'date_created',
+        'packages',
         'hematology',
         'chemistry',
         'imaging_studies',
@@ -27,12 +28,13 @@ class LaboratoryRequest extends Model
     {
         return [
             'date_created' => 'date',
+            'packages' => 'array',
             'hematology' => 'array',
             'chemistry' => 'array',
             'imaging_studies' => 'array',
             'renal_function_test' => 'array',
             'urine_exam' => 'array',
-            'diagnostic_date' => 'date'
+        
         ];
     }
 

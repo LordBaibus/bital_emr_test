@@ -25,7 +25,7 @@
                 <input type="hidden" id="clinic-input" name="clinic" value="">
                 <input type="hidden" id="schedule-input" name="schedule" value="">
                 <input type="hidden" id="room-number-input" name="room_number" value="">
-                <input type="file" class="d-none" id="logo-input" name="logo[]" multiple value="">
+           
                 <input type="hidden" id="in-patient-clinic-input" name="in_patient_clinic" value="">
                 <input type="hidden" id="hmo-list-input" name="list_of_hmo_accreditation" value="">
 
@@ -198,21 +198,21 @@
                 </div>
 
                 <div class="form-group row g-3 mb-1">
-                    <div class="col-lg-3 col-sm-12" id="clinic-col">
+                    <div class="col-lg-4 col-sm-12" id="clinic-col">
                         <label for="clinic1" class="col-form-label">Clinic<span class="text-danger"> *</span></label>
                         @if($errors->any())
-                            @foreach(json_decode(old('clinic'), true) as $index => $item)
+                        @foreach((array) json_decode(old('clinic'), true) as $index => $item)
+                            <input type="text" id="clinic{{$index+1}}" class="form-control mb-1" required placeholder="Clinic" value="{{$item}}">
+                        @endforeach
+                    @else
+                        @if ($owner && is_array($owner->clinic))
+                            @foreach ($owner->clinic as $index => $item)
                                 <input type="text" id="clinic{{$index+1}}" class="form-control mb-1" required placeholder="Clinic" value="{{$item}}">
                             @endforeach
                         @else
-                            @if ($owner)
-                                @foreach ($owner->clinic as $index => $item)
-                                    <input type="text" id="clinic{{$index+1}}" class="form-control mb-1" required placeholder="Clinic" value="{{$item}}">
-                                @endforeach
-                            @else
-                                <input type="text" id="clinic1" class="form-control mb-1" required placeholder="Clinic">
-                            @endif
+                            <input type="text" id="clinic1" class="form-control mb-1" required placeholder="Clinic">
                         @endif
+                    @endif
                     </div>
                     @error('clinic')
                     <span class="error invalid-feedback font-weight-bold">
@@ -220,7 +220,7 @@
                     </span>
                     @enderror
 
-                    <div class="col-lg-3 col-sm-12" id="schedule-col">
+                    <div class="col-lg-4 col-sm-12" id="schedule-col">
                         <label for="schedule1" class="col-form-label">Schedule<span class="text-danger"> *</span></label>
                         @if ($errors->any())
                             @foreach (json_decode(old('schedule'), true) as $index => $item)
@@ -242,7 +242,7 @@
                     </span>
                     @enderror
 
-                    <div class="col-lg-2 col-sm-12" id="room-number-col">
+                    <div class="col-lg-3 col-sm-12" id="room-number-col">
                         <label for="room_number1" class="col-form-label">Room Number<span class="text-danger"> *</span></label>
                         @if ($errors->any())
                             @foreach (json_decode(old('room_number'), true) as $index => $item)
@@ -264,7 +264,7 @@
                     </span>
                     @enderror
 
-                    <div class="col-lg-3 col-sm-12" id="logo-col">
+                    {{-- <div class="col-lg-3 col-sm-12" id="logo-col">
                         <label for="logo1" class="col-form-label">Logo<span class="text-danger"> *</span></label>
                         @if ($errors->any())
                             @foreach (json_decode(old('logo'), true) as $index => $item)
@@ -284,12 +284,37 @@
                     <span class="error invalid-feedback font-weight-bold">
                         {{ $message }}
                     </span>
-                    @enderror
+                    @enderror --}}
 
                     <div class="col-lg-1 col-sm-12 mt-2">
                         <button type="button" class="btn btn-dark btn-sm" onclick="addClinicField()">Add</button>
                     </div>
                 </div>
+                <fieldset id="med-school-fieldset">
+                    <div class="form-group row g-3 mb-1">
+                        <div class="col-lg-4 col-sm-12">
+                            <label for="left_logo" class="col-form-label">Left Logo</label>
+                            <input type="file" id="left_logo" name="left_logo" class="form-control mb-1"  value="{{ $errors->any() ? old('left_logo') : $owner?->left_logo }}" accept="image/png, image/jpeg" />
+
+                            @error('left_logo')
+                            <span class="error invalid-feedback font-weight-bold">
+                                {{ $message }}
+                            </span>
+                            @enderror
+                     
+                        </div>
+                        <div class="col-lg-4 col-sm-12">
+                            <label for="right_logo" class="col-form-label">Right Logo</label>
+                            <input type="file" id="right_logo" name="right_logo" class="form-control mb-1" value="{{ $errors->any() ? old('right_logo') : $owner?->right_logo }}" accept="image/png, image/jpeg" />
+                            @error('right_logo')
+                            <span class="error invalid-feedback font-weight-bold">
+                                {{ $message }}
+                            </span>
+                            @enderror
+                        
+                        </div>
+                    </div>
+                </fieldset>
 
                 <div class="form-group row mb-1">
                     <div class="col-lg-11 col-sm-12 mt-2" id="in-patient-clinic-col">
@@ -329,6 +354,30 @@
                         <button type="button" class="btn btn-dark btn-sm" onclick="addInPatientClinic()">Add</button>
                     </div>
                 </div>
+                <fieldset id="med-school-fieldset">
+                    <div class="form-group row g-3 mb-1">
+                        <div class="col-lg-4 col-sm-12">
+                            <label for="tag-name" class="col-form-label">Tag Name</label>
+                            <input type="text" id="tag-name" name="tag-name" class="form-control" placeholder="Tag-name" 
+                            value="{{ $errors->any() ? old('tag-name') : data_get($owner, 'tag-name') }}">
+                            @error('tag-name')
+                            <span class="error invalid-feedback font-weight-bold">
+                                {{ $message }}
+                            </span>
+                            @enderror
+                        </div>
+                        <div class="col-lg-4 col-sm-12">
+                            <label for="background" class="col-form-label">Background</label>
+                            <input type="text" id="background" name="background" class="form-control" placeholder="Background Color" 
+                                value="{{$errors->any() ? old('background') : $owner?->background }}">
+                            @error('background')
+                            <span class="error invalid-feedback font-weight-bold">
+                                {{ $message }}
+                            </span>
+                            @enderror
+                        </div>
+                    </div>
+                </fieldset>
 
                 <fieldset id="med-school-fieldset">
                     <div class="form-group row g-3 mb-1">
@@ -354,6 +403,9 @@
                         </div>
                     </div>
                 </fieldset>
+
+
+               
 
                 <fieldset id="others-fieldset">
                     <div class="form-group row g-3 mb-1">
@@ -439,6 +491,39 @@
                         <input type="text" id="philhealth_date_of_validity" name="philhealth_date_of_validity" class="form-control" required placeholder="mm/dd/yyyy" 
                             value="{{$errors->any() ? old('philhealth_date_of_validity') : $owner?->philhealth_date_of_validity?->format('m/d/Y') }}">
                         @error('philhealth_date_of_validity')
+                        <span class="error invalid-feedback font-weight-bold">
+                            {{ $message }}
+                        </span>
+                        @enderror
+                    </div>
+                </div>
+
+                <div class="form-group row g-3 mb-1">
+                    <div class="col-lg-4 col-sm-12">
+                        <label for="ptr_license" class="col-form-label"><span class="text-danger"> *</span>PTR License</label>
+                        <input type="text" id="ptr_license" name="ptr_license" class="form-control" required placeholder="PTR License" 
+                            value="{{$errors->any() ? old('ptr_license') : $owner?->ptr_license }}">
+                        @error('ptr_license')
+                        <span class="error invalid-feedback font-weight-bold">
+                            {{ $message }}
+                        </span>
+                        @enderror
+                    </div>
+                    <div class="col-lg-4 col-sm-12">
+                        <label for="ptr_date_of_issuance" class="col-form-label"><span class="text-danger"> *</span>Date of Issuance</label>
+                        <input type="text" id="ptr_date_of_issuance" name="ptr_date_of_issuance" class="form-control" required placeholder="mm/dd/yyyy" 
+                            value="{{$errors->any() ? old('ptr_date_of_issuance') : $owner?->ptr_date_of_issuance?->format('m/d/Y') }}">
+                        @error('ptr_date_of_issuance')
+                        <span class="error invalid-feedback font-weight-bold">
+                            {{ $message }}
+                        </span>
+                        @enderror
+                    </div>
+                    <div class="col-lg-4 col-sm-12">
+                        <label for="ptr_date_of_validity" class="col-form-label"><span class="text-danger"> *</span>Date of Validity</label>
+                        <input type="text" id="ptr_date_of_validity" name="ptr_date_of_validity" class="form-control" required placeholder="mm/dd/yyyy" 
+                            value="{{$errors->any() ? old('ptr_date_of_validity') : $owner?->ptr_date_of_validity?->format('m/d/Y') }}">
+                        @error('ptr_date_of_validity')
                         <span class="error invalid-feedback font-weight-bold">
                             {{ $message }}
                         </span>

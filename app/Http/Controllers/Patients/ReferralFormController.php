@@ -6,8 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\ReferralFormRequest;
 use App\Models\Patients\Patient;
 use App\Models\Patients\ReferralForm;
+use App\Models\References\Diagnosis;
+use App\Models\References\Remarks;
+use App\Models\References\Remarksmedication;
 use App\Models\Setting;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class ReferralFormController extends Controller
 {
@@ -16,7 +20,7 @@ class ReferralFormController extends Controller
      */
     public function index()
     {
-        $patients = Patient::latest()->get();
+        $patients = Patient::all()->unique('full_name');
         return view('patients.referral-forms.index', compact('patients'));
     }
 
@@ -52,9 +56,14 @@ class ReferralFormController extends Controller
      */
     public function show(Patient $patient)
     {
+        $referral = DB::table('referral_forms')
+        ->orderBy('id', 'desc') // Sort by 'id' in descending order
+        ->first(); // Retrieve the first record from the sorted results
+        $items = Diagnosis::all();
+        $items1 = Remarksmedication::all();
         $settings = Setting::first();
         $referralForms = $patient->referralForms()->latest()->get();
-        return view('patients.referral-forms.show', compact('referralForms', 'patient', 'settings'));
+        return view('patients.referral-forms.show', compact('referralForms','items','items1', 'referral', 'patient', 'settings'));
     }
 
     /**

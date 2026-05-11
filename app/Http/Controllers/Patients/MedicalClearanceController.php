@@ -6,8 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\MedicalClearanceRequest;
 use App\Models\Patients\MedicalClearance;
 use App\Models\Patients\Patient;
+use App\Models\References\Clearance;
+use App\Models\References\Diagnosis;
+use App\Models\References\Remarks;
 use App\Models\Setting;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class MedicalClearanceController extends Controller
 {
@@ -53,9 +57,16 @@ class MedicalClearanceController extends Controller
      */
     public function show(Patient $patient)
     {
+        $clearance = DB::table('medical_clearances')
+        ->orderBy('id', 'desc') // Sort by 'id' in descending order
+        ->first(); // Retrieve the first record from the sorted results
         $settings = Setting::first();
+        $items = Diagnosis::all();
+        $medical = MedicalClearance::all();
+        $items1 = Remarks::all();
+        $clearance_items = Clearance::all();
         $medicalClearances = $patient->medicalClearances()->latest()->get();
-        return view('patients.medical-clearances.show', compact('medicalClearances', 'patient', 'settings'));
+        return view('patients.medical-clearances.show', compact('medicalClearances','items','medical' ,'clearance_items','items1','clearance', 'patient', 'settings'));
     }
 
     /**

@@ -6,8 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Models\Patients\AdmittingOrder;
 use App\Http\Requests\Patients\AdmittingOrderRequest;
 use App\Models\Patients\Patient;
+use App\Models\References\Medications;
+use App\Models\References\Remarksmedication;
 use App\Models\Setting;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class AdmittingOrderController extends Controller
 {
@@ -16,7 +19,7 @@ class AdmittingOrderController extends Controller
      */
     public function index()
     {
-        $patients = Patient::latest()->get();
+        $patients = Patient::all()->unique('full_name');
         return view('patients.admitting-orders.index', compact('patients'));
     }
 
@@ -28,12 +31,13 @@ class AdmittingOrderController extends Controller
         $year = Carbon::now()->format('Y');
         $patient = Patient::findOrFail($request->patient);
         $count = $patient->documentCount->admitting_orders_count;
-        $validated = $request->Validated();
+        $validated = $request->validated();
 
         $validated['order_number'] = 'ORDER'.$year.str_pad($count + 1, 6, '0', STR_PAD_LEFT);
-        $validated['date_created'] = Carbon::now();
+        $validated['admission'] = $patient->appointments()->latest()->first()?->clinic ? $patient->appointments()->latest()->first()?->clinic : 'N/A';
 
         $patient->admittingOrders()->create($validated);
+
         
         $patient->documentCount()->update([
             'admitting_orders_count' => $count + 1
@@ -47,9 +51,15 @@ class AdmittingOrderController extends Controller
      */
     public function show(Patient $patient)
     {
+        $admitting = DB::table('admitting_orders')
+        ->orderBy('id', 'desc') // Sort by 'id' in descending order
+        ->first(); // Retrieve the first record from the sorted results
+        $items = Remarksmedication::all();
+        $medications = Medications::all();
+
         $settings = Setting::first();
         $admittingOrders = $patient->admittingOrders()->latest()->get();
-        return view('patients.admitting-orders.show', compact('admittingOrders', 'patient', 'settings'));
+        return view('patients.admitting-orders.show', compact('admittingOrders','admitting', 'patient', 'settings','medications','items'));
     }
 
     /**

@@ -74,7 +74,10 @@
                                             {{ $record->certificate_number }}
                                         </td>
                                         <td>{{ $record->date_of_consult->format('m/d/Y') }}</td>
-                                        <td>{{ $record->diagnosis }}</td>
+                                       
+                                        <td style="width: 50%; word-wrap: break-word; overflow-wrap: break-word; white-space: normal;">
+                                            {{ $record->diagnosis }}
+                                        </td>
                                         <td class="text-center">
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="View Record" type="button" class="btn btn-primary btn-sm" 
                                             onclick="@can('view', $record) viewOutPatientModal({{$record->id}}) @else noAccess() @endcan">
@@ -105,18 +108,114 @@
     </div>
 </div>
 
+
+<a id="billing-link" class="d-none" href="{{ route('billings.view', $patient) }}"></a>
+<a id="prescription-link" class="d-none" href="{{ route('prescriptions.view', $patient) }}"></a>
+<style>
+    .line-container {
+         /* Center the text and line container */
+        margin: 10px 0;    /* Vertical spacing around the line */
+        position: relative; /* Position context for the line */
+    }
+    
+    .custom-line {
+        display: inline-block; /* Treat the line as an inline-block to allow text centering */
+        position: relative;    /* Position context for the text overlay */
+        background-color: #212529; /* Line color */
+        color: white;     
+        width: 100%;
+        padding: 10px 10px 10px 0;
+        font-weight: bold;      /* Text color */
+        padding: 10px;        /* Padding to increase the area of the line */
+        margin: 0;            /* Remove default margin */
+    }
+    
+    .custom-line::before {
+        content: '';           /* Create an empty pseudo-element */
+        display: block;        /* Make the pseudo-element a block-level element */
+        height: 2px;           /* Line thickness */
+        background-color: #212529; /* Line color */
+        width: 100%;           /* Full width of the container */
+        position: absolute;    /* Position relative to the .custom-line */
+        top: 50%;              /* Center the line vertically */
+        left: 0;               /* Align with the left edge */
+        z-index: -1;           /* Place the line behind the text */
+    }
+    .button-grid {
+        display: grid;               /* Use grid layout */
+        grid-template-columns: repeat(2, 1fr); /* Create a 2-column layout */
+        gap: 10px;                   /* Spacing between buttons */
+        justify-content: center;     /* Center the grid within its container */
+        margin: 20px;                /* Margin around the grid container */
+    }
+    
+    .custom-button {
+        background-color: #295F98; /* Background color */
+        color: white;              /* Text color */
+        padding: 10px 20px;        /* Padding inside the button */
+        text-decoration: none;     /* Remove underline from links */
+        border-radius: 5px;        /* Rounded corners */
+        font-size: 14px;           /* Font size */
+        text-align: center;        /* Center text horizontally */
+        display: block;            /* Make button a block-level element */
+        border: 1px solid #295F98; /* Border matching the background color */
+        transition: background-color 0.3s; /* Smooth transition for hover effect */
+    }
+    
+    .custom-button:hover {
+        background-color: #ffffff; /* Darker background color on hover */
+    }
+    </style>
+
 @endsection
 
 @section('scripts')
 
 @if (session('status') === 'saved')
 <script type="module">
-    $(function() {
-        Toast.fire({
-            icon: 'success',
-            text: 'New medical certificate has been saved!'
-        })
-    })
+    Swal.fire({
+        title: 'Billing, Laboratory or Prescription',
+        text: 'Shall we bill the patient now or go to Laboratory or Prescriptions?',
+        icon: 'question',
+        showConfirmButton: false, // Hide default confirm button
+        allowOutsideClick: false,
+        footer: `
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+                <a href="{{ session()->has('patient') ? route('billings.view', session('patient')) : route('billings.index') }}"
+                   id="billing-button"
+                   class="custom-button"
+                   style="background-color: #28a745; color: white; margin: 1px; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                   Billing
+                </a>
+                <a href="{{ session()->has('patient') ? route('prescriptions.view', session('patient')) : route('prescriptions.index') }}"
+                   id="prescription-button"
+                   class="custom-button"
+                   style="background-color: #007bff; color: white; margin: 1px; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                   Prescription
+                </a>
+                <button onclick="$('#in-patient-document-{{$medical->id}}').print()" 
+                        style="background-color: #295F98; color: white; margin: 1px; padding: 10px 8px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                    <i class="fas fa-print px-1"></i>
+                    Print
+                </button>
+              <a href=""
+                   id="close-button"
+                   class="custom-button"
+                   style="background-color: #EE4E4E; color: white; margin: 5px; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; text-align: center;">
+                   Close
+                </a>
+            </div>
+        `,
+    }).then(() => {
+        // Handle button clicks within the footer
+        document.querySelector('#swal2-footer').addEventListener('click', (event) => {
+            const target = event.target;
+            if (target.id === 'close-button') {
+                Swal.close(); // Close the Swal dialog
+            }
+            // You can add more conditions for other buttons if needed
+        });
+    });
 </script>
 @elseif (session('status') === 'updated')
 <script type="module">
@@ -174,6 +273,10 @@
         })
     })
     $('#date_of_consult').datepicker({
+        changeYear: true,
+        changeMonth: true,
+    })
+    $('#date_of_med').datepicker({
         changeYear: true,
         changeMonth: true,
     })
@@ -238,6 +341,10 @@
             changeYear: true,
             changeMonth: true,
         })
+        $(`#date_of_med_${recordId}`).datepicker({
+            changeYear: true,
+            changeMonth: true,
+        })
 
         $(`#visit-record-diagnosis-container-${recordId}`).select2({
             width: 'resolve',
@@ -269,33 +376,34 @@
         })
         
     }
-
     function addDiagnosis() {
-        const diagnosisSelect = document.querySelector('#visit-record-diagnosis-container')
+        const diagnosisSelect = document.querySelector('#diagnosis1')
         let diagnosisInput = document.querySelector('#diagnosis')
 
-        diagnosisInput.value += diagnosisSelect.value
+        diagnosisInput.value += `${diagnosisSelect.value}; `
     }
 
     function addRemarks() {
-        const remarksSelect = document.querySelector('#visit-record-remarks-container')
+        const remarksSelect = document.querySelector('#remarks1')
         let remarksInput = document.querySelector('#remarks')
 
-        remarksInput.value += remarksSelect.value
+        remarksInput.value += `${remarksSelect.value}; `
     }
 
     function addUpdateDiagnosis(recordId) {
-        const diagnosisSelect = document.querySelector(`#visit-record-diagnosis-container-${recordId}`)
+        const diagnosisSelect = document.querySelector(`#diagnosis1-${recordId}`)
         let diagnosisInput = document.querySelector(`#diagnosis_${recordId}`)
 
-        diagnosisInput.value += diagnosisSelect.value
+        diagnosisInput.value += `${diagnosisSelect.value}; `
     }
 
     function addUpdateRemarks(recordId) {
-        const remarksSelect = document.querySelector(`#visit-record-remarks-container-${recordId}`)
+        const remarksSelect = document.querySelector(`#remarks1-${recordId}`)
         let remarksInput = document.querySelector(`#remarks_${recordId}`)
 
-        remarksInput.value += remarksSelect.value
+        remarksInput.value += `${remarksSelect.value}; `
     }
+
+    
 </script>
 @endsection

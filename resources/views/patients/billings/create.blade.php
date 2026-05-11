@@ -115,9 +115,12 @@
                                 <div class="col px-0">
                                     <label for="attending_physician" class="col-sm-12 col-form-label col-form-label-sm py-0"><span class="text-danger">*</span> Attending Physician:</label>
                                     <div class="col-sm-12 input-group input-group-sm">
-                                        <input type="text" id="attending_physician" name="attending_physician" required 
+                                        <input type="text" id="" name="" required 
+                                        class="form-control"
+                                        placeholder="Attening Physician" value=" {{$owner->first_name}} {{$owner->middle_name}} {{$owner->last_name}}" disabled>
+                                        <input type="hidden" id="attending_physician" name="attending_physician" required 
                                         class="form-control @if($errors->has('store')) @error('attending_physician') is-invalid @enderror @endif" 
-                                        placeholder="Attening Physician" value="{{ $errors->has('store') ? old('attending_physician') : '' }}">
+                                        placeholder="Attening Physician" value=" {{$owner->first_name}} {{$owner->middle_name}} {{$owner->last_name}}">
                                         <div class="input-group-append">
                                             <span class="input-group-text"><i class="fas fa-user-md"></i></span>
                                         </div>
@@ -382,14 +385,16 @@
             <div class="modal-body">
                 <div class="row px-2">
                     <label for="diagnosis-select-container" class="col-form-label">Select Diagnosis to Add</label>
-                    <select id="diagnosis-select-container" class="form-control form-control-sm" style="width: 100%;">
-                        <option></option>
-                        @if($patient->visitingRecords()->exists())
-                            @foreach ($patient->visitingRecords()->latest()->get() as $value)
-                                <option value="{{$value->assessment}}">{{ $value->assessment }}</option>
-                            @endforeach
-                        @endif
-                    </select>
+                    <input class="form-control form-control-sm" style="width: 100%;"  style="text-transform: uppercase;" type="text" name="diagnosisinput" id="diagnosis" oninput="this.value = this.value.toUpperCase()" autocomplete="off">
+                    <div class="suggestions" id="suggestions"></div>
+                    <div id="diagnosis-error-select" style="display: none; color: red;"></div>
+                                   
+
+
+            
+
+                                       
+                
                     <span class="error invalid-feedback text-center" id="diagnosis-error-select"></span>
                 </div>
             </div>
@@ -419,15 +424,107 @@
             </div>
             <div class="modal-body">
                 <div class="row px-2">
-                    <label for="remarks-select-container" class="col-form-label">Select Remarks to Add</label>
-                    <select id="remarks-select-container" class="form-control form-control-sm" style="width: 100%;">
-                        <option></option>
-                        @if($patient->visitingRecords()->exists())
-                            @foreach ($patient->visitingRecords()->latest()->get() as $value)
-                                <option value="{{$value->remarks}}">{{ $value->remarks }}</option>
-                            @endforeach
-                        @endif
-                    </select>
+                    
+                    <label for="remarks-select-container" class="col-form-label">Select remarks to Add</label>
+                    <input class="form-control form-control-sm" style="width: 100%;" type="text" name="remarksinput" id="remarks" oninput="this.value = this.value.toUpperCase()" autocomplete="off">
+                    <div class="remarks_data" id="remarks_data"></div>
+                    <div id="remarks-error-select" style="display: none; color: red;"></div>
+                                   
+                    <script>
+                        // Convert the entire collection of diagnosis and remarks to JavaScript variables
+                        const previousDiagnosisInputs = @json($items->pluck('name'));
+                        const previousRemarksInputs = @json($items1->pluck('name'));
+                    
+                        // Function to process rows and display data in the table
+                        function processRows(data, cellClass, previousInputs) {
+                            document.querySelectorAll('tr').forEach((row, index) => {
+                                if (index === 0) return; // Skip the header
+                    
+                                const jsonData = previousInputs[index - 1]; // Adjust index for header row
+                                if (jsonData) {
+                                    try {
+                                        const dataArray = JSON.parse(jsonData);
+                                        const cell = row.querySelector(cellClass);
+                                        if (cell) {
+                                            cell.innerHTML = Array.isArray(dataArray) ? dataArray.join('<br>') : jsonData;
+                                        } else {
+                                            console.warn(`No element with class '${cellClass}' found in row ${index}`);
+                                        }
+                                    } catch (e) {
+                                        console.error('Error parsing JSON:', e);
+                                    }
+                                } else {
+                                    console.warn(`No data found for row ${index}`);
+                                }
+                            });
+                        }
+                    
+                        // Process diagnosis and remarks rows
+                        processRows('diagnosis', '.diagnosis-cell', previousDiagnosisInputs);
+                        processRows('remarks', '.remarks-cell', previousRemarksInputs);
+                    
+                        // Get unique inputs for autocomplete suggestions
+                        const uniqueDiagnosisInputs = [...new Set(previousDiagnosisInputs.flatMap(diagnosis => {
+                            try {
+                                return JSON.parse(diagnosis);
+                            } catch {
+                                return [];
+                            }
+                        }))];
+                    
+                        const uniqueRemarksInputs = [...new Set(previousRemarksInputs.flatMap(remark => {
+                            try {
+                                return JSON.parse(remark);
+                            } catch {
+                                return [];
+                            }
+                        }))];
+                    
+                        // Function to show suggestions
+                        function showSuggestions(inputElement, suggestionsDiv, uniqueInputs) {
+    // Clear previous suggestions
+    suggestionsDiv.innerHTML = '';
+    
+    const value = inputElement.value.trim();
+    if (!value) return;
+
+    // Filter unique inputs to include any item containing the current input
+    const filteredInputs = uniqueInputs.filter(input => input.toLowerCase().includes(value.toLowerCase()));
+
+    if (filteredInputs.length > 0) {
+        // If there are filtered results, display them
+        filteredInputs.forEach(input => {
+            const suggestionItem = document.createElement('div');
+            suggestionItem.className = 'suggestion-item';
+            suggestionItem.textContent = input;
+            
+            // Add click event to suggestion item
+            suggestionItem.addEventListener('click', () => {
+                inputElement.value = input;
+                suggestionsDiv.innerHTML = ''; // Clear suggestions
+            });
+            
+            suggestionsDiv.appendChild(suggestionItem);
+        });
+    } else {
+        // If no results found, show the "No results" message
+        const noResultsMessage = document.createElement('div');
+        noResultsMessage.className = 'suggestion-item no-results';
+        noResultsMessage.textContent = 'No results found. Could you please input in the references?';
+        suggestionsDiv.appendChild(noResultsMessage);
+    }
+}
+                    
+                        // Add event listeners for input fields
+                        document.getElementById('diagnosis').addEventListener('input', function() {
+                            showSuggestions(this, document.getElementById('suggestions'), uniqueDiagnosisInputs);
+                        });
+                    
+                        document.getElementById('remarks').addEventListener('input', function() {
+                            showSuggestions(this, document.getElementById('remarks_data'), uniqueRemarksInputs);
+                        });
+                    </script>
+                    
                     <span class="error invalid-feedback text-center" id="remarks-error-select"></span>
                 </div>
             </div>

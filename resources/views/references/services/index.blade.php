@@ -5,7 +5,7 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-sm-6">
-                <h3 class="m-0 p-0 font-weight-bold"><i class="fas fa-wrench px-2"></i>{{ __('Services') }}</h3>
+                <h3 class="m-0 p-0 font-weight-bold"><i class="fas fa-concierge-bell"></i>{{ __('Services') }}</h3>
             </div>
             <div class="col-sm-6">
                 <ol class="breadcrumb float-sm-right">

@@ -27,18 +27,21 @@ class MedicalCertificateInPatientRequest extends FormRequest
                 'date_of_admission' => 'required',
                 'date_of_discharge' => 'required',
                 'diagnosis' => 'required',
+                'confine' => 'sometimes|nullable|string',
                 'operation' => 'sometimes|nullable|string',
                 'remarks' => 'sometimes|nullable|string',
                 'disclaimer' => 'sometimes|nullable|string',
                 'attending_physician' => 'required',
                 'license' => 'required',
                 'ptr' => 'required'
+                
             ];
         } else if($this->method() === 'PUT') {
             return [
                 'date_of_admission' => 'required',
                 'date_of_discharge' => 'required',
                 'diagnosis' => 'required',
+                'confine' => 'sometimes|nullable|string',
                 'operation' => 'sometimes|nullable|string',
                 'remarks' => 'sometimes|nullable|string',
                 'disclaimer' => 'sometimes|nullable|string',

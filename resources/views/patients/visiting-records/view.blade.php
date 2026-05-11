@@ -27,6 +27,10 @@
                     <h5 class="font-weight-bold"><u>VISITING RECORD</u></h5>
                 </div>
 
+                <div class="row font-weight-bold" style="font-size: 15px; display: flex; justify-content: center; align-items: center; width: 70%; gap:20%;">
+                    <u style="flex-grow: 1; text-align: right; ">{{ $patient->first_name }} {{ $patient->middle_name }} {{ $patient->last_name }}</u>
+                    <u style="font-size: 15px; text-align: right;">{{ \Carbon\Carbon::parse($record->entry_date)->format('F j, Y') }}</u>
+                </div>
                 <div class="row g-2 mb-2">
                     <div class="col-sm-6 px-0">
                         <div class="col-sm-12">

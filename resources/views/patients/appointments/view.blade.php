@@ -13,7 +13,7 @@
                         <span class="font-weight-bold">Name:</span>
                     </div>
                     <div class="col">
-                        <span class="border-bottom border-dark text-wrap px-2"> {{ $patient->full_name }} </span>
+                        <span class="border-bottom border-dark text-wrap px-2"> {{ $record->patient?->full_name }} </span>
                     </div>
                 </div>
                 <div class="row">
@@ -21,7 +21,7 @@
                         <span class="font-weight-bold">Age:</span>
                     </div>
                     <div class="col">
-                        <span class="border-bottom border-dark text-wrap px-2">{{ $patient->age }}</span>
+                        <span class="border-bottom border-dark text-wrap px-2">{{ $record->patient?->age }}</span>
                     </div>
                 </div>
                 <div class="row">
@@ -29,7 +29,7 @@
                         <span class="font-weight-bold">Address:</span>
                     </div>
                     <div class="col">
-                        <span class="border-bottom border-dark px-2"> {{ $patient->address }} </span>
+                        <span class="border-bottom border-dark px-2"> {{ $record->patient?->address }} </span>
                     </div>
                 </div>
                 <div class="row my-4 justify-content-center">
@@ -62,14 +62,16 @@
                     </div>
                 </div>
 
-                <div class="row mb-2">
-                    <div class="col-sm-12">
-                        <span class="font-weight-bold">Appointment Time:</span>
+                @if ($record->appointment_for === 'Out-Patient')
+                    <div class="row mb-2">
+                        <div class="col-sm-12">
+                            <span class="font-weight-bold">Appointment Time:</span>
+                        </div>
+                        <div class="col-sm-12">
+                            <span class="border-bottom border-dark text-wrap px-2">{{ $record->appointment_time }}</span>
+                        </div>
                     </div>
-                    <div class="col-sm-12">
-                        <span class="border-bottom border-dark text-wrap px-2">{{ $record->appointment_time }}</span>
-                    </div>
-                </div>
+                @endif
 
             </div>
             <div class="modal-footer py-1">

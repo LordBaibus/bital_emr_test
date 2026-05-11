@@ -13,6 +13,7 @@ class MedicalCertificateOutPatient extends Model
     protected $fillable = [
         'certificate_number',
         'date_of_consult',
+        'date_of_med',
         'diagnosis',
         'operation',
         'remarks',

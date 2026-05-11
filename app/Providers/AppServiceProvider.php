@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\OwnerProfile;
+use App\Models\Setting;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -30,6 +31,9 @@ class AppServiceProvider extends ServiceProvider
             }
         });
 
-        View::share('owner', OwnerProfile::first());
+        $settings = Setting::first();
+        $owner = OwnerProfile::first();
+
+        View::share(compact('settings', 'owner'));
     }
 }

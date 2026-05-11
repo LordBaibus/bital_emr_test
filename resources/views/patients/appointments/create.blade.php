@@ -72,7 +72,7 @@
                             </div>
                             {{-- <input type="text" id="appointment_for" name="appointment_for" required class="form-control @if($errors->has('store')) @error('appointment_for') is-invalid @enderror @endif" placeholder="Appointment For" value="{{ $errors->has('store') ? old('appointment_for') : '' }}"> --}}
                             <select name="appointment_for" id="appointment_for" class="form-control @if($errors->has('store')) @error('appointment_for') is-invalid @enderror @endif ">
-                                <option disabled>Select appointment for</option>
+                                <option disabled selected value="">Select appointment for</option>
                                 <option @selected($errors->has('store') ? (old('appointment_for') === 'Out-Patient') : false) value="Out-Patient">Out-Patient</option>
                                 <option @selected($errors->has('store') ? (old('appointment_for') === 'In-Patient') : false) value="In-Patient">In-Patient</option>
                             </select>
@@ -89,25 +89,27 @@
                         </div>
                     </div>
 
-                    <div class="form-group row mb-2">
-                        <label for="appointment_start" class="col-sm-5 col-form-label col-form-label-sm"><span class="text-danger">*</span> Appointment Start:</label>
-                        <div class="col-sm-12 input-group input-group-sm">
-                            <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                    <fieldset id="time-fieldset">
+                        <div class="form-group row mb-2">
+                            <label for="appointment_start" class="col-sm-5 col-form-label col-form-label-sm"><span class="text-danger">*</span> Appointment Start:</label>
+                            <div class="col-sm-12 input-group input-group-sm">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                </div>
+                                <input type="time" id="appointment_start" name="appointment_start" required class="form-control @if($errors->has('store')) @error('appointment_start') is-invalid @enderror @endif"  value="{{ $errors->has('store') ? old('appointment_start') : Carbon\Carbon::now()->format('H:i') }}">
                             </div>
-                            <input type="time" id="appointment_start" name="appointment_start" required class="form-control @if($errors->has('store')) @error('appointment_start') is-invalid @enderror @endif"  value="{{ $errors->has('store') ? old('appointment_start') : Carbon\Carbon::now()->format('H:i') }}">
                         </div>
-                    </div>
-
-                    <div class="form-group row mb-2">
-                        <label for="appointment_end" class="col-sm-5 col-form-label col-form-label-sm"><span class="text-danger">*</span> Appointment End:</label>
-                        <div class="col-sm-12 input-group input-group-sm">
-                            <div class="input-group-prepend">
-                                <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+    
+                        <div class="form-group row mb-2">
+                            <label for="appointment_end" class="col-sm-5 col-form-label col-form-label-sm"><span class="text-danger">*</span> Appointment End:</label>
+                            <div class="col-sm-12 input-group input-group-sm">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                                </div>
+                                <input type="time" id="appointment_end" name="appointment_end" required class="form-control @if($errors->has('store')) @error('appointment_end') is-invalid @enderror @endif"  value="{{ $errors->has('store') ? old('appointment_end') : Carbon\Carbon::now()->addMinutes(10)->format('H:i') }}">
                             </div>
-                            <input type="time" id="appointment_end" name="appointment_end" required class="form-control @if($errors->has('store')) @error('appointment_end') is-invalid @enderror @endif"  value="{{ $errors->has('store') ? old('appointment_end') : Carbon\Carbon::now()->addMinutes(5)->format('H:i') }}">
                         </div>
-                    </div>
+                    </fieldset>
                 </form>
             </div>
             <div class="modal-footer py-1">

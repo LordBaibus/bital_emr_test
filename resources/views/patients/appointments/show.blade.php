@@ -77,7 +77,7 @@
                                         </td>
                                         <td>{{ $record->appointment_for }}</td>
                                         <td>{{ $record->appointment_date->format('m/d/Y') }}</td>
-                                        <td>{{ $record->appointment_time }}</td>
+                                        <td>{{ $record->appointment_for === 'Out-Patient' ? $record->appointment_time : '' }}</td>
                                         <td class="text-center">
                                             <button data-toggle="tooltip" data-placement="bottom" data-title="View Record" type="button" class="btn btn-primary btn-sm" 
                                             onclick="@can('view', $record) viewAppointmentModal({{$record->id}}) @else noAccess() @endcan">
@@ -174,7 +174,15 @@
             autoWidth: false,
             responsive: true,
             order: [],
-            columnDefs: [{ orderable: false, targets: 3,}]
+            columnDefs: [{ orderable: false, targets: -1,}]
+        })
+
+        $('#appointment_for').on('change', function(event) {
+            if(event.target.value === 'In-Patient') {
+                $('#time-fieldset').css('display', 'none')
+            } else {
+                $('#time-fieldset').css('display', 'block')
+            }
         })
     })
 </script>
@@ -237,6 +245,14 @@
                 $(`#delete-appointment-form-${recordId}`).submit()
             }
         })
+    }
+
+    function appointmentForSelect(select, selectId) {
+        if(select.value === 'In-Patient') {
+            $(`#time-fieldset-${selectId}`).css('display', 'none')
+        } else {
+            $(`#time-fieldset-${selectId}`).css('display', 'block')
+        }
     }
 </script>
 @endsection

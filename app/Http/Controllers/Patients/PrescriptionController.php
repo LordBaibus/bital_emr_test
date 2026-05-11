@@ -6,8 +6,14 @@ use App\Http\Controllers\Controller;
 use App\Models\Patients\Prescription;
 use App\Http\Requests\Patients\PrescriptionRequest;
 use App\Models\Patients\Patient;
-use App\Models\Setting;
+
+use Illuminate\Http\Request;
+use App\Models\OwnerProfile;
+use App\Models\Prescriptions;
+use App\Models\References\Medications;
+use App\Models\Remarks;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 
 class PrescriptionController extends Controller
 {
@@ -16,7 +22,8 @@ class PrescriptionController extends Controller
      */
     public function index()
     {
-        $patients = Patient::latest()->get();
+        
+        $patients = Patient::all()->unique('full_name'); // Ensure uniqueness by patient ID
         return view('patients.prescriptions.index', compact('patients'));
     }
 
@@ -44,11 +51,23 @@ class PrescriptionController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(Patient $patient)
+    public function show(Patient $patient,Request $request)
     {
-        $settings = Setting::first();
+        $prescription = DB::table('prescriptions')
+        ->orderBy('id', 'desc') // Sort by 'id' in descending order
+        ->first(); // Retrieve the first record from the sorted results
+        $owner = OwnerProfile::first();
+        $items = Remarks::all();
+        $medications = Medications::all();
+     
+      
+
         $prescriptions = $patient->prescriptions()->latest()->get();
-        return view('patients.prescriptions.show', compact('prescriptions', 'patient', 'settings'));
+// dd($prescriptions);
+
+
+        return view('patients.prescriptions.show', compact('prescriptions','prescription', 'patient', 'owner','medications','items'));
+
     }
     
     /**

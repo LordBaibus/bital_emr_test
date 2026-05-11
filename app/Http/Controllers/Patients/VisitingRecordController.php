@@ -4,8 +4,11 @@ namespace App\Http\Controllers\Patients;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Patients\VisitingRecordRequest;
+use App\Models\Diagnosis;
 use App\Models\Patients\Patient;
 use App\Models\Patients\VisitingRecord;
+use App\Models\References\Remarksmedication;
+use App\Models\Remarks;
 use App\Models\Setting;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -18,7 +21,7 @@ class VisitingRecordController extends Controller
      */
     public function index()
     {
-        $patients = Patient::latest()->get();
+        $patients = Patient::all()->unique('full_name');
         return view('patients.visiting-records.index', compact('patients'));
     }
 
@@ -52,10 +55,16 @@ class VisitingRecordController extends Controller
      * Display the specified resource.
      */
     public function show(Patient $patient)
+    
     {
+        $visitingRecord = DB::table('visiting_records')
+        ->orderBy('id', 'desc') // Sort by 'id' in descending order
+        ->first(); // Retrieve the first record from the sorted results
+        $items = Diagnosis::all();
+        $items1 = Remarksmedication::all();
         $settings = Setting::first();
         $visitingRecords = $patient->visitingRecords()->latest()->get();
-        return view('patients.visiting-records.show', compact('visitingRecords', 'patient', 'settings'));
+        return view('patients.visiting-records.show', compact('visitingRecords','items','items1','visitingRecord', 'patient', 'settings'));
     }
 
     /**
